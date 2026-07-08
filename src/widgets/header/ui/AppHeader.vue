@@ -1,40 +1,30 @@
 <script setup lang="ts">
-import { RouterLink } from 'vue-router'
 import { AppButton } from '@/shared/ui'
-import { Routes } from '@/shared/lib'
-import { useAuth } from '@/shared/composables'
-import { useProfile, useLogout } from '@/entities/account'
+import {AppIcon} from "@/shared";
 
-const { isAuth } = useAuth()
-const { data: profile } = useProfile()
-const { mutateAsync: logout } = useLogout()
 </script>
 
 <template>
-  <header class="sticky top-0 z-50 border-b border-gray-200 bg-white/80 backdrop-blur-sm">
-    <div class="container mx-auto flex h-16 items-center justify-between px-4">
-      <router-link :to="Routes.home" class="text-xl font-bold text-brand">
-        Logo
-      </router-link>
-
-      <nav class="flex items-center gap-4">
-        <template v-if="isAuth">
-          <span v-if="profile" class="text-sm text-gray-600">
-            {{ profile.firstName }} {{ profile.lastName }}
-          </span>
-          <app-button variant="ghost" size="sm" @click="logout">
-            Выйти
-          </app-button>
-        </template>
-
-        <template v-else>
-          <router-link :to="Routes.login">
-            <app-button variant="primary" size="sm">
-              Войти
-            </app-button>
-          </router-link>
-        </template>
-      </nav>
+  <header class="flex items-center justify-around fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-transparent">
+    <div class="flex items-center">
+      <a href="/" class="flex w-35">
+        <img src="@/assets/images/logo.png" alt="логотип">
+      </a>
+      <a href="/" class="flex flex-col items-center font-semibold text-muted-foreground opacity-70 text-xl">
+        <span class="text-2xl font-second font-extrabold text-primary leading-tight">Мери Поппинс</span>
+        детский сад
+      </a>
     </div>
+    <nav class="flex text-xl font-semibold text-foreground-70 gap-6">
+      <a href="/">Главная</a>
+      <a href="/">Услуги</a>
+      <a href="/">Новости</a>
+      <a href="/">Отзывы</a>
+      <a href="/">О нас</a>
+    </nav>
+    <app-button class="flex" variant="primary" size="sm">
+      Записаться
+      <app-icon class="w-10" name="arrow-right"/>
+    </app-button>
   </header>
 </template>

@@ -1,26 +1,10 @@
 <script setup lang="ts">
-import {AppButton} from "@/shared";
 </script>
 
 <template>
-  <div class="container mx-auto px-4 py-8">
-    <h1 class="font-main mb-6 text-3xl font-bold text-accent">Главная страница</h1>
-
-    <div v-if="isLoading" class="text-gray-500">
-      Загрузка...
-    </div>
-
-    <div v-else-if="profile" class="rounded-lg border border-gray-200 bg-white p-6">
-      <h2 class="mb-4 text-xl font-semibold">
-        Добро пожаловать, {{ profile.firstName }}!
-      </h2>
-      <p class="text-gray-600">
-        Email: {{ profile.email }}
-      </p>
-    </div>
-
-    <div v-else class="text-gray-500 font-second">
-      Войдите в систему, чтобы увидеть свой профиль
-    </div>
+  <div class="relative bg-background">
+    <section class="background h-screen">
+    </section>
+    <section class="pt-16"></section>
   </div>
 </template>
