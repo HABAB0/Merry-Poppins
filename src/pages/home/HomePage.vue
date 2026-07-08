@@ -1,7 +1,5 @@
 <script setup lang="ts">
-import { useProfile } from '@/entities/account'
-
-const { data: profile, isLoading } = useProfile()
+import {AppButton} from "@/shared";
 </script>
 
 <template>
