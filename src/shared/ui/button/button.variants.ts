@@ -1,7 +1,7 @@
 import { tv, type VariantProps } from 'tailwind-variants'
 
 export const buttonVariants = tv({
-  base: 'class="flex items-center justify-center font-main gap-2 bg-primary text-white rounded-2xl text-base font-bold hover:bg-orange-600 transition-all duration-200 shadow-lg shadow-orange-200 cursor-pointer hover:-translate-y-0.5"',
+  base: 'flex items-center justify-center font-main gap-2 bg-primary text-white rounded-2xl text-base font-bold hover:bg-orange-600 transition-all duration-200 shadow-lg shadow-orange-200 cursor-pointer hover:-translate-y-0.5 disabled:bg-surface-soft disabled:text-muted-foreground disabled:cursor-not-allowed disabled:border-transparent',
   variants: {
     variant: {
       primary: '',

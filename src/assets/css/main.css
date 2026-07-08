@@ -3,6 +3,7 @@
 :root {
   --background: #fff8f0;
   --foreground: #2d2d2d;
+  --foreground-70: rgba(45, 45, 45, 0.70);;
   --card: #fff;
   --card-foreground: #2d2d2d;
   --popover: #fff;
@@ -40,6 +41,7 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-foreground-70: var(--foreground-70);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
   --color-popover: var(--popover);
@@ -85,4 +87,10 @@ body {
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
+}
+
+.background {
+  background-image: radial-gradient(circle, rgb(245, 124, 0) 1px, transparent 1px);
+  background-size: 40px 40px;
+  opacity: 0.20;
 }
