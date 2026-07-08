@@ -3,7 +3,7 @@
 :root {
   --background: #fff8f0;
   --foreground: #2d2d2d;
-  --foreground-70: rgba(45, 45, 45, 0.70);;
+  --foreground-70: rgba(45, 45, 45, 0.70);
   --card: #fff;
   --card-foreground: #2d2d2d;
   --popover: #fff;
@@ -14,28 +14,7 @@
   --secondary-foreground: #fff;
   --muted: #fff0dc;
   --muted-foreground: #8a7060;
-  --accent: #ffd580;
-  --accent-foreground: #2d2d2d;
-  --destructive: #d4183d;
-  --destructive-foreground: #fff;
-  --border: #f57c0033;
-  --input: transparent;
-  --input-background: #fff;
-  --switch-background: #cbced4;
-  --ring: #f57c00;
-  --chart-1: oklch(64.6% .222 41.116);
-  --chart-2: oklch(60% .118 184.704);
-  --chart-3: oklch(39.8% .07 227.392);
-  --chart-4: oklch(82.8% .189 84.429);
-  --chart-5: oklch(76.9% .188 70.08);
-  --sidebar: oklch(98.5% 0 0);
-  --sidebar-foreground: oklch(14.5% 0 0);
-  --sidebar-primary: #030213;
-  --sidebar-primary-foreground: oklch(98.5% 0 0);
-  --sidebar-accent: oklch(97% 0 0);
-  --sidebar-accent-foreground: oklch(20.5% 0 0);
-  --sidebar-border: oklch(92.2% 0 0);
-  --sidebar-ring: oklch(70.8% 0 0);
+  --white-80: rgba(255, 255, 255, 0.70);
 }
 
 @theme inline {
@@ -52,23 +31,7 @@
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-input-background: var(--input-background);
-  --color-switch-background: var(--switch-background);
-  --color-ring: var(--ring);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
+  --color-white-80: var(--white-80);
 
   --font-main: 'Inter', sans-serif;
   --font-second: 'Nunito', sans-serif;

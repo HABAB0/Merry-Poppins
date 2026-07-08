@@ -1,11 +1,19 @@
 <script setup lang="ts">
 import { AppButton } from '@/shared/ui'
 import {AppIcon} from "@/shared";
+import {computed, } from "vue";
+import {useWindowScroll} from "@vueuse/core";
+
+const { y } = useWindowScroll()
+const isPageOnTop = computed(() => y.value === 0)
 
 </script>
 
 <template>
-  <header class="flex items-center justify-around fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-transparent">
+  <header
+    class="flex items-center justify-around fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-transparent"
+    :class="!isPageOnTop ? 'transition-all duration-300 bg-white-80 shadow-md backdrop-blur-sm' : ''"
+  >
     <div class="flex items-center">
       <a href="/" class="flex w-35">
         <img src="@/assets/images/logo.png" alt="логотип">
