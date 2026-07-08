@@ -6,7 +6,7 @@ const { data: profile, isLoading } = useProfile()
 
 <template>
   <div class="container mx-auto px-4 py-8">
-    <h1 class="mb-6 text-3xl font-bold">Главная страница</h1>
+    <h1 class="font-main mb-6 text-3xl font-bold text-accent">Главная страница</h1>
 
     <div v-if="isLoading" class="text-gray-500">
       Загрузка...
@@ -21,7 +21,7 @@ const { data: profile, isLoading } = useProfile()
       </p>
     </div>
 
-    <div v-else class="text-gray-500">
+    <div v-else class="text-gray-500 font-second">
       Войдите в систему, чтобы увидеть свой профиль
     </div>
   </div>
