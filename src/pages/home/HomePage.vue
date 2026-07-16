@@ -4,7 +4,7 @@ import {AppButton, AppIcon} from "@/shared";
 
 <template>
   <div class="relative bg-background">
-    <section class="absolute background z-20 w-full h-full">
+    <section class="absolute background z-20 w-full h-full pointer-events-none">
     </section>
     <section class="relative max-w-7xl mx-auto w-full py-10">
         <div class="grid grid-cols-2 pt-30">
@@ -14,9 +14,11 @@ import {AppButton, AppIcon} from "@/shared";
               <p>Добро пожаловать в нашу семью</p>
             </div>
             <div class="flex flex-col gap font-black text-7xl font-second gap-6">
-              <p>Детский сад</p>
-              <p class="text-primary">«Мери</p>
-              <p class="text-secondary">Поппинс»</p>
+              <h1 class="flex flex-col">
+                Детский сад
+                <span class="text-primary">«Мери</span>
+                <span class="text-secondary">Поппинс»</span>
+              </h1>
             </div>
             <p class="text-lg text-muted-foreground leading-relaxed max-w-lg">Место, где каждый ребёнок раскрывает свой потенциал. Тёплая атмосфера, опытные педагоги и разнообразные программы развития.</p>
             <div class="flex gap-10">
@@ -44,13 +46,13 @@ import {AppButton, AppIcon} from "@/shared";
             </div>
           </div>
           <div class="relative rounded-3xl  shadow-2xl border-4 border-white">
-            <p class="absolute -top-6 -right-6 bg-white rounded-2xl shadow-xl p-4 flex items-center gap-3 border border-border">
-              <span>от 11000&#8381</span>
+            <p class="absolute flex flex-col -top-6 -right-6 rounded-2xl shadow-xl p-4 bg-primary items-start text-white">
+              <span class="text-2xl font-black">от 11000&#8381</span>
               в месяц
             </p>
-            <div class="absolute -bottom-6 -left-6 bg-white rounded-2xl shadow-xl p-4 flex items-center gap-3 border border-border">
+            <div class="absolute -bottom-6 -left-6 bg-white rounded-2xl shadow-xl p-4 flex items-center gap-3 border border-orange-100">
               <img class="w-12 h-12 bg-orange-100 rounded-xl flex items-center justify-center" src="@/assets/images/cup.png" alt="кубок">
-              <p class="text-xs text-muted-foreground">
+              <p class="flex flex-col items-center text-xs text-muted-foreground">
                 <span class="text-sm font-bold text-foreground">Лучший сад 2024</span>
                 по отзывам родителей
               </p>
