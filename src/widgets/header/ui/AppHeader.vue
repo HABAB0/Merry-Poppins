@@ -24,13 +24,13 @@ const isPageOnTop = computed(() => y.value === 0)
       </a>
     </div>
     <nav class="flex text-xl font-semibold text-foreground-70 gap-6">
-      <a href="/">Главная</a>
-      <a href="/">Услуги</a>
-      <a href="/">Новости</a>
-      <a href="/">Отзывы</a>
-      <a href="/">О нас</a>
+      <a class="text-gray-700 hover:text-orange-500" href="/">Главная</a>
+      <a class="text-gray-700 hover:text-orange-500" href="/">Услуги</a>
+      <a class="text-gray-700 hover:text-orange-500" href="/">Новости</a>
+      <a class="text-gray-700 hover:text-orange-500" href="/">Отзывы</a>
+      <a class="text-gray-700 hover:text-orange-500" href="/">О нас</a>
     </nav>
-    <app-button class="flex" variant="primary" size="sm">
+    <app-button  class="flex" variant="primary" size="sm">
       Записаться
       <app-icon class="w-10" name="arrow-right"/>
     </app-button>
