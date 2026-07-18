@@ -4,9 +4,9 @@ import {AppIcon} from "@/shared";
 
 <template>
   <footer class="bg-foreground text-background">
-    <div class="max-w-7xl mx-auto px-8 py-16">
-      <div class="grid grid-cols-4 gap-10 mb-12">
-        <div class="flex flex-col gap-4 col-span-2">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 mb-8 lg:mb-12">
+        <div class="flex flex-col gap-4 lg:col-span-2">
           <div class="flex items-center gap-3">
             <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-background text-xl font-black">М</div>
             <div class="text-xl font-second font-black">«Мери Поппинс»</div>
@@ -52,7 +52,7 @@ import {AppIcon} from "@/shared";
           </div>
         </div>
       </div>
-      <div class="border-t border-background/10 pt-8 flex items-center justify-between gap-4">
+      <div class="border-t border-background/10 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
         <p class="text-xs text-background/50">&copy; 2024 Детский сад «Мери Поппинс». Все права защищены.</p>
         <p class="text-xs text-background/50">Пн–Пт: 07:00 – 21:00</p>
       </div>
