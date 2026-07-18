@@ -36,21 +36,21 @@ const newsItems: NewsItem[] = [
 </script>
 
 <template>
-  <section class="py-28 bg-background">
-    <div class="max-w-7xl mx-auto px-8 flex flex-col gap-12">
+  <section class="py-16 lg:py-28 bg-background">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-8 lg:gap-12">
 
-      <div class="flex items-end justify-between gap-4">
-        <h2 class="text-5xl font-second font-black text-foreground">
+      <div class="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4">
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-second font-black text-foreground">
           Жизнь нашего сада
         </h2>
 
-        <app-button variant="secondary" size="sm">
+        <app-button variant="secondary" size="sm" class="w-full sm:w-auto">
           Все новости
           <app-icon name="arrow-right" class="w-4 h-4" />
         </app-button>
       </div>
 
-      <div class="grid grid-cols-3 gap-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-6">
         <article
           v-for="item in newsItems"
           :key="item.id"
@@ -65,11 +65,11 @@ const newsItems: NewsItem[] = [
             </div>
           </div>
 
-          <div class="p-5 flex flex-col gap-2 flex-1">
+          <div class="p-4 lg:p-5 flex flex-col gap-2 flex-1">
             <p class="text-xs text-muted-foreground">
               {{ item.date }}
             </p>
-            <h3 class="font-second text-xl font-black text-foreground group-hover:text-primary transition-colors">
+            <h3 class="font-second text-lg lg:text-xl font-black text-foreground group-hover:text-primary transition-colors">
               {{ item.title }}
             </h3>
             <p class="text-sm text-muted-foreground leading-relaxed">

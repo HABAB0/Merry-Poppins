@@ -15,28 +15,28 @@ const stats: StatItem[] = [
 </script>
 
 <template>
-  <section class="py-28 bg-background-dark overflow-hidden">
-    <div class="max-w-7xl mx-auto px-8">
-      <div class="grid grid-cols-2 gap-20 items-center">
-        <div class="relative grid grid-cols-2 gap-4">
-          <div class="rounded-2xl overflow-hidden shadow-lg bg-border h-96 flex items-center justify-center text-muted-foreground">
+  <section class="py-16 lg:py-28 bg-background-dark overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-20 items-center">
+        <div class="relative grid grid-cols-2 gap-3 lg:gap-4">
+          <div class="rounded-2xl overflow-hidden shadow-lg bg-border h-64 sm:h-80 lg:h-96 flex items-center justify-center text-muted-foreground">
             Фото 1
           </div>
-          <div class="flex flex-col gap-4 pt-8">
-            <div class="rounded-2xl overflow-hidden shadow-lg bg-border h-48 flex items-center justify-center text-muted-foreground">
+          <div class="flex flex-col gap-3 lg:gap-4 pt-6 lg:pt-8">
+            <div class="rounded-2xl overflow-hidden shadow-lg bg-border h-36 sm:h-40 lg:h-48 flex items-center justify-center text-muted-foreground">
               Фото 2
             </div>
-            <div class="rounded-2xl overflow-hidden shadow-lg bg-border h-48 flex items-center justify-center text-muted-foreground">
+            <div class="rounded-2xl overflow-hidden shadow-lg bg-border h-36 sm:h-40 lg:h-48 flex items-center justify-center text-muted-foreground">
               Фото 3
             </div>
           </div>
-          <div class="absolute -bottom-4 left-1/2 -translate-x-1/2 bg-secondary text-background rounded-2xl px-6 py-3 shadow-xl text-center whitespace-nowrap">
-            <div class="text-xl font-black font-second">15 лет</div>
+          <div class="absolute -bottom-3 sm:-bottom-4 left-1/2 -translate-x-1/2 bg-secondary text-background rounded-xl sm:rounded-2xl px-4 sm:px-6 py-2 sm:py-3 shadow-xl text-center whitespace-nowrap">
+            <div class="text-lg sm:text-xl font-black font-second">15 лет</div>
             <div class="text-xs opacity-80">на рынке образования</div>
           </div>
         </div>
-        <div class="flex flex-col gap-6">
-          <h2 class="text-5xl font-second font-black text-foreground leading-tight">
+        <div class="flex flex-col gap-4 lg:gap-6">
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-second font-black text-foreground leading-tight">
             Место, где дети <span class="text-primary">растут счастливыми</span>
           </h2>
           <p class="text-foreground/70 leading-relaxed">
@@ -45,7 +45,7 @@ const stats: StatItem[] = [
           <p class="text-foreground/70 leading-relaxed">
             Наши педагоги — это настоящие профессионалы с многолетним опытом, которые искренне любят детей.
           </p>
-          <div class="grid grid-cols-2 gap-4 pt-2">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 lg:gap-4 pt-2">
             <div
               v-for="(stat, index) in stats"
               :key="index"
