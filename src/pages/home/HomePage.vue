@@ -1,10 +1,13 @@
-<script setup lang="ts">
+<script setup lang="ts" xmlns="http://www.w3.org/1999/html">
+import {HeroSection, ServicesSection, PriceSection, NewsSection, AboutSection, ReviewsSection, ContactSection} from "@/widgets";
 </script>
 
 <template>
-  <div class="relative bg-background">
-    <section class="background h-screen">
-    </section>
-    <section class="pt-16"></section>
-  </div>
+  <HeroSection />
+  <services-section />
+  <price-section />
+  <news-section />
+  <about-section />
+  <reviews-section />
+  <contact-section />
 </template>

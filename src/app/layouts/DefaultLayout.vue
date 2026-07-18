@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AppHeader } from '@/widgets'
+import { AppHeader, AppFooter } from '@/widgets'
 </script>
 
 <template>
@@ -9,5 +9,7 @@ import { AppHeader } from '@/widgets'
     <main class="flex-1">
       <slot />
     </main>
+
+    <app-footer />
   </div>
 </template>
