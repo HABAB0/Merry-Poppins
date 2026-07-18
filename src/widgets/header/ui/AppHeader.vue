@@ -1,38 +1,58 @@
 <script setup lang="ts">
-import { AppButton } from '@/shared/ui'
-import {AppIcon} from "@/shared";
-import {computed, } from "vue";
+import {AppIcon, AppButton} from "@/shared";
+import {computed, ref} from "vue";
 import {useWindowScroll} from "@vueuse/core";
 
 const { y } = useWindowScroll()
+const menuOpen = ref(false)
 const isPageOnTop = computed(() => y.value === 0)
 
 </script>
 
 <template>
   <header
-    class="flex items-center justify-around fixed top-0 left-0 right-0 z-50 transition-all duration-300"
-    :class="!isPageOnTop ? 'transition-all duration-300 bg-background/90 shadow-md backdrop-blur-md' : ''"
+    class="flex p-3 items-center justify-between lg:justify-around fixed top-0 left-0 right-0 z-50 transition-all duration-300"
+    :class="[
+      !isPageOnTop ? 'transition-all duration-300 bg-background/90 shadow-md backdrop-blur-md' : '',
+      menuOpen ? 'bg-background' : ''
+    ]"
   >
-    <div class="flex items-center">
-      <a href="/" class="flex w-35">
-        <img src="@/assets/images/logo.png" alt="логотип">
+    <div class="flex items-center gap-2 lg:gap-3">
+      <a href="/" class="flex">
+        <img src="@/assets/images/logo.png" alt="логотип" class="w-20 lg:w-24">
       </a>
-      <a href="/" class="flex flex-col items-center font-semibold text-muted-foreground/70 text-xl">
-        <span class="text-2xl font-second font-extrabold text-primary leading-tight">Мери Поппинс</span>
-        детский сад
+      <a href="/" class="flex flex-col items-start font-semibold text-muted-foreground/70">
+        <span class="text-lg lg:text-2xl font-second font-extrabold text-primary leading-tight">Мери Поппинс</span>
+        <span class="text-xs lg:text-base hidden sm:block">детский сад</span>
       </a>
     </div>
-    <nav class="flex text-2xl font-semibold text-foreground/70 gap-6">
+    <nav class="hidden lg:flex text-xl font-semibold text-foreground/70 gap-6">
       <a class="text-foreground/70 hover:text-primary" href="/">Главная</a>
       <a class="text-foreground/70 hover:text-primary" href="/">Услуги</a>
       <a class="text-foreground/70 hover:text-primary" href="/">Новости</a>
       <a class="text-foreground/70 hover:text-primary" href="/">Отзывы</a>
       <a class="text-foreground/70 hover:text-primary" href="/">О нас</a>
     </nav>
-    <app-button class="flex" variant="primary" size="sm">
-      Записаться
-      <app-icon class="w-10" name="arrow-right"/>
-    </app-button>
+    <div class="flex items-center gap-2">
+      <app-button class="!hidden lg:!flex" variant="primary" size="sm">
+        Записаться
+        <app-icon class="w-4 lg:w-10" name="arrow-right"/>
+      </app-button>
+      <button class="lg:hidden p-2" @click="menuOpen = !menuOpen">
+        <app-icon :name="menuOpen ? '' : 'menu'" class="w-6 h-6 text-foreground" />
+      </button>
+    </div>
+    <div v-if="menuOpen" class="absolute top-full left-0 right-0 bg-background/95 backdrop-blur-md shadow-lg lg:hidden">
+      <nav class="flex flex-col p-4 gap-4 text-lg font-semibold text-foreground/70">
+        <a class="text-foreground/70 hover:text-primary" href="/">Главная</a>
+        <a class="text-foreground/70 hover:text-primary" href="/">Услуги</a>
+        <a class="text-foreground/70 hover:text-primary" href="/">Новости</a>
+        <a class="text-foreground/70 hover:text-primary" href="/">Отзывы</a>
+        <a class="text-foreground/70 hover:text-primary" href="/">О нас</a>
+        <app-button variant="primary" size="sm-block" class="lg:hidden" @click="menuOpen = false">
+          Записаться
+        </app-button>
+      </nav>
+    </div>
   </header>
 </template>
