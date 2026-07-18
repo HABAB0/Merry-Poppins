@@ -2,6 +2,7 @@
 
 :root {
   --background: #ffffff;
+  --background-dark: #fff8f0;
   --foreground: #111827;
   --primary: #f57c00;
   --secondary: #1a4bdd;
@@ -21,6 +22,7 @@
 
 @theme inline {
   --color-background: var(--background);
+  --color-background-dark: var(--background-dark);
   --color-foreground: var(--foreground);
   --color-primary: var(--primary);
   --color-secondary: var(--secondary);

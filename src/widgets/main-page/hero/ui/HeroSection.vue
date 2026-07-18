@@ -4,31 +4,31 @@ import {AppButton, AppIcon} from "@/shared";
 </script>
 
 <template>
-  <section class="relative min-h-screen flex items-center overflow-hidden pt-20 bg-gradient-to-br from-orange-50 via-amber-50 to-blue-50" >
-    <div class="absolute top-[5%] left-[8%] w-20 h-20 opacity-60 bg-[#FFD580] rounded-full" />
+  <section class="relative min-h-screen flex items-center overflow-hidden pt-20 bg-gradient-to-br from-primary/10 via-accent/10 to-secondary/10">
+    <div class="absolute top-[5%] left-[8%] w-20 h-20 opacity-60 bg-primary/30 rounded-full" />
 
-    <div class="absolute top-[15%] right-[5%] w-0 h-0 opacity-40 border-l-[30px] border-r-[30px] border-b-[60px] border-l-transparent border-r-transparent border-b-[#1A4BDD]" />
+    <div class="absolute top-[15%] right-[5%] w-0 h-0 opacity-40 border-l-[30px] border-r-[30px] border-b-[60px] border-l-transparent border-r-transparent border-b-secondary" />
 
-    <div class="absolute top-[40%] left-[3%] w-[50px] h-[50px] opacity-30 bg-[#F57C00] rounded-lg rotate-[20deg]" />
+    <div class="absolute top-[40%] left-[3%] w-[50px] h-[50px] opacity-30 bg-primary rounded-lg rotate-[20deg]" />
 
-    <div class="absolute top-[60%] right-[8%] w-[90px] h-[90px] opacity-50 bg-[#FFD580] rounded-full" />
+    <div class="absolute top-[60%] right-[8%] w-[90px] h-[90px] opacity-50 bg-primary/30 rounded-full" />
 
-    <div class="absolute left-[12%] bottom-[20%] w-10 h-10 opacity-30 bg-[#1A4BDD] rounded-full" />
-    <div class="absolute inset-0  background" />
+    <div class="absolute left-[12%] bottom-[20%] w-10 h-10 opacity-30 bg-secondary rounded-full" />
+    <div class="absolute inset-0 background" />
 
     <div class="relative max-w-7xl mx-auto px-8 w-full py-20">
       <div class="grid grid-cols-2 gap-16 items-center">
         <div class="flex flex-col gap-6">
-          <div class="flex items-center mr-auto justify-start gap-2 bg-orange-100 text-orange-600 px-4 py-2 rounded-full text-sm font-semibold">
+          <div class="flex items-center mr-auto justify-start gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full text-sm font-semibold">
             <img class="max-w-8" src="@/assets/images/medal-star.png" alt="медаль">
             Добро пожаловать в нашу семью
           </div>
-          <h1 class="flex flex-col text-6xl font-black text-gray-900 leading-tight">
+          <h1 class="flex flex-col text-7xl font-second font-black text-foreground leading-tight">
             Детский сад<br>
-            <span class="text-orange-500">«Мери</span>
-            <span class="text-blue-600">Поппинс»</span>
+            <span class="text-primary">«Мери</span>
+            <span class="text-secondary">Поппинс»</span>
           </h1>
-          <p class="text-lg text-gray-600 leading-relaxed max-w-lg">
+          <p class="text-lg text-foreground/70 leading-relaxed max-w-lg">
             Место, где каждый ребёнок раскрывает свой потенциал. Тёплая атмосфера, опытные педагоги и разнообразные программы развития.
           </p>
           <div class="flex gap-4">
@@ -55,13 +55,13 @@ import {AppButton, AppIcon} from "@/shared";
             </p>
           </div>
         </div>
-        <div class="relative rounded-3xl  shadow-2xl border-4 border-white">
-          <p class="absolute flex flex-col -top-6 -right-6 rounded-2xl shadow-xl p-4 bg-primary items-start text-white">
-            <span class="text-2xl font-black">от 11000&#8381</span>
+        <div class="relative rounded-3xl shadow-2xl border-4 border-background">
+          <p class="absolute flex flex-col -top-6 -right-6 rounded-2xl shadow-xl p-4 bg-primary items-start text-background">
+            <span class="text-2xl font-black font-second">от 11000&#8381</span>
             в месяц
           </p>
-          <div class="absolute -bottom-6 -left-6 bg-white rounded-2xl shadow-xl p-4 flex items-center gap-3 border border-orange-100">
-            <img class="w-12 h-12 bg-orange-100 rounded-xl flex items-center justify-center" src="@/assets/images/cup.png" alt="кубок">
+          <div class="absolute -bottom-6 -left-6 bg-background rounded-2xl shadow-xl p-4 flex items-center gap-3 border border-primary/10">
+            <img class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center" src="@/assets/images/cup.png" alt="кубок">
             <p class="flex flex-col items-center text-xs text-muted-foreground">
               <span class="text-sm font-bold text-foreground">Лучший сад 2024</span>
               по отзывам родителей

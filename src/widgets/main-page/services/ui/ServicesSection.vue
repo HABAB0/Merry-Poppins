@@ -42,15 +42,15 @@ const services: ServiceItem[] = [
 </script>
 
 <template>
-  <section class="py-28 bg-white">
+  <section class="py-28 bg-background">
 
     <div class="max-w-7xl mx-auto px-8 flex flex-col gap-14">
 
       <div class="flex flex-col items-center gap-4 text-center">
-        <h2 class="text-5xl font-black text-gray-900">
-          Всё для развития вашего <span class="text-orange-500">ребёнка</span>
+        <h2 class="text-5xl font-second font-black text-foreground">
+          Всё для развития вашего <span class="text-primary">ребёнка</span>
         </h2>
-        <p class="text-gray-500 max-w-xl">
+        <p class="text-muted-foreground max-w-xl">
           Комплексные программы, которые помогают каждому малышу расти счастливым и умным
         </p>
       </div>
@@ -59,13 +59,13 @@ const services: ServiceItem[] = [
         <div
           v-for="(service, index) in services"
           :key="index"
-          class="group flex flex-col gap-4 p-6 rounded-2xl border border-gray-200 bg-white hover:border-orange-500 hover:shadow-lg hover:shadow-orange-100 transition-all duration-300 cursor-pointer"
+          class="group flex flex-col gap-4 p-6 rounded-2xl border border-border bg-background hover:border-primary hover:shadow-lg hover:shadow-primary/20 transition-all duration-300 cursor-pointer"
         >
           <img class="w-12" :src="`/src/assets/images/${service.icon}.png`" :alt="service.title">
-          <h3 class="text-lg font-bold text-gray-900 group-hover:text-orange-500 transition-colors">
+          <h3 class="text-lg font-bold text-foreground group-hover:text-primary transition-colors">
             {{ service.title }}
           </h3>
-          <p class="text-sm text-gray-500 leading-relaxed">
+          <p class="text-sm text-muted-foreground leading-relaxed">
             {{ service.description }}
           </p>
         </div>

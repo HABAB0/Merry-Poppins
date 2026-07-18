@@ -36,13 +36,13 @@ const newsItems: NewsItem[] = [
 </script>
 
 <template>
-  <section class="py-28 bg-white">
+  <section class="py-28 bg-background">
     <div class="max-w-7xl mx-auto px-8 flex flex-col gap-12">
 
       <div class="flex items-end justify-between gap-4">
-          <h2 class="text-4xl font-black text-gray-900">
-            Жизнь нашего сада
-          </h2>
+        <h2 class="text-5xl font-second font-black text-foreground">
+          Жизнь нашего сада
+        </h2>
 
         <app-button variant="secondary" size="sm">
           Все новости
@@ -54,25 +54,25 @@ const newsItems: NewsItem[] = [
         <article
           v-for="item in newsItems"
           :key="item.id"
-          class="group flex flex-col h-full rounded-2xl overflow-hidden border border-gray-200 bg-white hover:shadow-lg hover:shadow-orange-100 transition-all duration-300 cursor-pointer"
+          class="group flex flex-col h-full rounded-2xl overflow-hidden border border-border bg-background hover:shadow-lg hover:shadow-primary/20 transition-all duration-300 cursor-pointer"
         >
-          <div class="relative overflow-hidden bg-gray-200 h-48 flex items-center justify-center text-gray-400">
+          <div class="relative overflow-hidden bg-muted h-48 flex items-center justify-center text-muted-foreground">
             <span>Изображение удалено</span>
             <div class="absolute top-3 left-3">
-              <span class="bg-orange-500 text-white text-xs font-bold px-3 py-1.5 rounded-full">
+              <span class="bg-primary text-background text-xs font-bold px-3 py-1.5 rounded-full">
                 {{ item.category }}
               </span>
             </div>
           </div>
 
           <div class="p-5 flex flex-col gap-2 flex-1">
-            <p class="text-xs text-gray-500">
+            <p class="text-xs text-muted-foreground">
               {{ item.date }}
             </p>
-            <h3 class="font-black text-gray-900 group-hover:text-orange-500 transition-colors">
+            <h3 class="font-second text-xl font-black text-foreground group-hover:text-primary transition-colors">
               {{ item.title }}
             </h3>
-            <p class="text-sm text-gray-500 leading-relaxed">
+            <p class="text-sm text-muted-foreground leading-relaxed">
               {{ item.description }}
             </p>
           </div>
