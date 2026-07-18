@@ -3,7 +3,7 @@ import { computed, defineAsyncComponent, type Component } from 'vue'
 
 interface Props {
   name: string
-  size?: string
+  size?: string | number
 }
 
 const props = defineProps<Props>()
