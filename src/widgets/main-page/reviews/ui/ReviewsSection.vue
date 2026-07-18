@@ -36,20 +36,20 @@ const reviews: Review[] = [
 </script>
 
 <template>
-  <section class="py-28 bg-background">
-    <div class="max-w-7xl mx-auto px-8 flex flex-col gap-14">
+  <section class="py-16 lg:py-28 bg-background">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-8 lg:gap-14">
 
       <div class="flex flex-col items-center gap-4 text-center">
-        <h2 class="text-6xl font-second font-black text-foreground">
+        <h2 class="text-3xl sm:text-4xl lg:text-6xl font-second font-black text-foreground">
           Что говорят <span class="text-primary">родители</span>
         </h2>
       </div>
 
-      <div class="grid grid-cols-3 gap-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-6">
         <div
           v-for="review in reviews"
           :key="review.id"
-          class="flex flex-col h-full gap-4 p-6 rounded-2xl bg-muted border border-border hover:border-primary hover:shadow-md transition-all duration-300"
+          class="flex flex-col h-full gap-4 p-4 lg:p-6 rounded-2xl bg-muted border border-border hover:border-primary hover:shadow-md transition-all duration-300"
         >
           <div class="flex items-center gap-1">
             <app-icon
