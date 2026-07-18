@@ -1,37 +1,41 @@
 @import 'tailwindcss';
 
 :root {
-  --background: #fff8f0;
-  --foreground: #2d2d2d;
-  --foreground-70: rgba(45, 45, 45, 0.70);
-  --card: #fff;
-  --card-foreground: #2d2d2d;
-  --popover: #fff;
-  --popover-foreground: #2d2d2d;
+  --background: #ffffff;
+  --foreground: #111827;
   --primary: #f57c00;
-  --primary-foreground: #fff;
   --secondary: #1a4bdd;
-  --secondary-foreground: #fff;
-  --muted: #fff0dc;
-  --muted-foreground: #8a7060;
-  --white-80: rgba(255, 255, 255, 0.70);
+  --muted: #f3f4f6;
+  --muted-foreground: #6b7280;
+  --accent: #fbbf24;
+  --destructive: #ef4444;
+  --success: #22c55e;
+  --border: #e5e7eb;
+  --ring: #f57c00;
+
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-foreground-70: var(--foreground-70);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
-  --color-white-80: var(--white-80);
+  --color-accent: var(--accent);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+  --shadow-xl: var(--shadow-xl);
 
   --font-main: 'Inter', sans-serif;
   --font-second: 'Nunito', sans-serif;
