@@ -190,9 +190,6 @@ const history = [
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col items-center gap-14 text-center">
           <div class="flex flex-col items-center gap-4">
-            <div class="inline-flex items-center gap-2 bg-secondary/10 text-secondary px-4 py-2 rounded-full text-sm font-semibold">
-              💡 Наши принципы
-            </div>
             <h2 class="text-3xl sm:text-4xl lg:text-5xl font-second font-black text-foreground">
               Почему родители выбирают <span class="text-primary">нас</span>
             </h2>
@@ -213,9 +210,6 @@ const history = [
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col items-center gap-14 text-center">
           <div class="flex flex-col items-center gap-4">
-            <div class="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full text-sm font-semibold">
-              👥 Познакомьтесь
-            </div>
             <h2 class="text-3xl sm:text-4xl lg:text-5xl font-second font-black text-foreground">
               Наша <span class="text-secondary">команда</span>
             </h2>
@@ -254,9 +248,6 @@ const history = [
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col items-center gap-14 text-center">
           <div class="flex flex-col items-center gap-4">
-            <div class="inline-flex items-center gap-2 bg-secondary/10 text-secondary px-4 py-2 rounded-full text-sm font-semibold">
-              📅 История
-            </div>
             <h2 class="text-3xl sm:text-4xl font-second font-black text-foreground">
               15 лет вместе с <span class="text-primary">вами</span>
             </h2>
@@ -293,7 +284,6 @@ const history = [
           <div class="absolute right-[6%] bottom-[15%] w-0 h-0 opacity-15 border-l-[20px] border-r-[20px] border-b-[40px] border-l-transparent border-r-transparent border-b-background"></div>
 
           <div class="relative z-10 flex flex-col items-center gap-8">
-            <div class="text-5xl">👋</div>
             <h2 class="text-2xl lg:text-4xl font-second font-black text-background">Хотите познакомиться лично?</h2>
             <p class="text-background/85 mb-8 max-w-lg leading-relaxed">
               Запишитесь на бесплатную экскурсию — покажем сад, познакомим с командой и ответим на все вопросы

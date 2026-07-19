@@ -52,9 +52,6 @@ const newsList = [
     <section class="relative pt-32 pb-16 overflow-hidden bg-gradient-to-br from-primary/10 via-accent/10 to-secondary/10">
       <background-shapes/>
       <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center gap-4 text-center">
-        <div class="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full text-sm font-semibold">
-          📰 Жизнь нашего сада
-        </div>
         <h1 class="text-4xl sm:text-5xl lg:text-6xl font-second font-black text-foreground">
           Новости <span class="text-primary">«Мери Поппинс»</span>
         </h1>
@@ -153,7 +150,6 @@ const newsList = [
           <div class="absolute right-[5%] bottom-[10%] w-10 h-10 opacity-15 bg-background rounded-lg rotate-[20deg]"></div>
 
           <div class="relative z-10 flex flex-col items-center gap-4">
-            <div class="text-4xl">✉️</div>
             <h2 class="text-2xl lg:text-3xl font-second font-black text-background mb-1">Не пропустите важные новости</h2>
             <p class="text-background/80 max-w-lg text-sm leading-relaxed">
               Подпишитесь на обновления — первыми узнавайте о мероприятиях, акциях и жизни детского сада

@@ -91,9 +91,6 @@ const submitReview = () => {
       <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid lg:grid-cols-2 gap-12 items-center">
           <div class="flex flex-col gap-6">
-            <div class="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full text-sm font-semibold w-fit">
-              ⭐ Мнения родителей
-            </div>
             <h1 class="text-4xl sm:text-5xl lg:text-6xl font-second font-black text-foreground leading-tight">
               Отзывы о <span class="text-primary">«Мери Поппинс»</span>
             </h1>
@@ -177,9 +174,6 @@ const submitReview = () => {
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-start">
           <div class="lg:sticky lg:top-28 flex flex-col gap-6">
-            <div class="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full text-sm font-semibold w-fit">
-              ✍️ Поделитесь мнением
-            </div>
             <h2 class="text-3xl sm:text-4xl lg:text-5xl font-second font-black text-foreground leading-tight">
               Ваш <span class="text-primary">отзыв</span> важен для нас
             </h2>
