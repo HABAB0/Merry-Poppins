@@ -1,5 +1,5 @@
 <script setup lang="ts" xmlns="http://www.w3.org/1999/html">
-import {HeroSection, ServicesSection, PriceSection, NewsSection, AboutSection, ReviewsSection, ContactSection} from "@/widgets";
+import {HeroSection, ServicesSection, PriceSection, NewsSection, AboutSection, ReviewsSection, ContactSection} from "@/widgets/main-page";
 </script>
 
 <template>
