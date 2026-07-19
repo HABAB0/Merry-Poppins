@@ -31,7 +31,7 @@ const isPageOnTop = computed(() => y.value === 0)
       <router-link :to="{ name: 'services' }" class="text-foreground/70 hover:text-primary">Услуги</router-link>
       <a class="text-foreground/70 hover:text-primary" href="/">Новости</a>
       <a class="text-foreground/70 hover:text-primary" href="/">Отзывы</a>
-      <a class="text-foreground/70 hover:text-primary" href="/">О нас</a>
+      <router-link :to="{ name: 'aboutUs' }" class="text-foreground/70 hover:text-primary">О нас</router-link>
     </nav>
     <div class="flex items-center gap-2">
       <app-button class="!hidden lg:!flex" variant="primary" size="sm">
@@ -48,7 +48,7 @@ const isPageOnTop = computed(() => y.value === 0)
         <router-link :to="{ name: 'services' }" class="text-foreground/70 hover:text-primary">Услуги</router-link>
         <a class="text-foreground/70 hover:text-primary" href="/">Новости</a>
         <a class="text-foreground/70 hover:text-primary" href="/">Отзывы</a>
-        <a class="text-foreground/70 hover:text-primary" href="/">О нас</a>
+        <router-link :to="{ name: 'aboutUs' }" class="text-foreground/70 hover:text-primary">О нас</router-link>
         <app-button variant="primary" size="sm-block" class="lg:hidden" @click="menuOpen = false">
           Записаться
         </app-button>

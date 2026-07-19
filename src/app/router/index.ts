@@ -15,6 +15,11 @@ const router = createRouter({
       component: () => import('@/pages/services/ServicersPage.vue'),
     },
     {
+      path: Routes.aboutUs,
+      name: 'aboutUs',
+      component: () => import('@/pages/aboutUs/AboutUsPage.vue'),
+    },
+    {
       path: '/:pathMatch(.*)*',
       name: 'not-found',
       redirect: Routes.home,
