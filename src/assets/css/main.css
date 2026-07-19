@@ -60,6 +60,6 @@ body {
 
 .background {
   background-image: radial-gradient(circle, rgb(245, 124, 0) 1px, transparent 1px);
-  background-size: 40px 40px;
+  background-size: 30px 30px;
   opacity: 0.20;
 }
