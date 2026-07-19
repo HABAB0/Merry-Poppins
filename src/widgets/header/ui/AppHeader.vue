@@ -18,19 +18,19 @@ const isPageOnTop = computed(() => y.value === 0)
     ]"
   >
     <div class="flex items-center gap-2 lg:gap-3">
-      <a href="/" class="flex">
+      <router-link :to="{ name: 'home' }">
         <img src="@/assets/images/logo.png" alt="логотип" class="w-20 lg:w-24">
-      </a>
-      <a href="/" class="flex flex-col items-start font-semibold text-muted-foreground/70">
+      </router-link>
+      <router-link :to="{ name: 'home' }" class="flex flex-col items-start font-semibold text-muted-foreground/70">
         <span class="text-lg lg:text-2xl font-second font-extrabold text-primary leading-tight">Мери Поппинс</span>
         <span class="text-xs lg:text-base hidden sm:block">детский сад</span>
-      </a>
+      </router-link>
     </div>
     <nav class="hidden lg:flex text-xl font-semibold text-foreground/70 gap-6">
       <router-link :to="{ name: 'home' }" class="text-foreground/70 hover:text-primary">Главная</router-link>
       <router-link :to="{ name: 'services' }" class="text-foreground/70 hover:text-primary">Услуги</router-link>
       <router-link :to="{ name: 'news' }" class="text-foreground/70 hover:text-primary">Новости</router-link>
-      <a class="text-foreground/70 hover:text-primary" href="/">Отзывы</a>
+      <router-link :to="{ name: 'reviews' }" class="text-foreground/70 hover:text-primary">Отзывы</router-link>
       <router-link :to="{ name: 'aboutUs' }" class="text-foreground/70 hover:text-primary">О нас</router-link>
     </nav>
     <div class="flex items-center gap-2">
