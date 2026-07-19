@@ -47,7 +47,7 @@ const isPageOnTop = computed(() => y.value === 0)
         <router-link :to="{ name: 'home' }" class="text-foreground/70 hover:text-primary">Главная</router-link>
         <router-link :to="{ name: 'services' }" class="text-foreground/70 hover:text-primary">Услуги</router-link>
         <router-link :to="{ name: 'news' }" class="text-foreground/70 hover:text-primary">Новости</router-link>
-        <a class="text-foreground/70 hover:text-primary" href="/">Отзывы</a>
+        <router-link :to="{ name: 'reviews' }" class="text-foreground/70 hover:text-primary">Отзывы</router-link>
         <router-link :to="{ name: 'aboutUs' }" class="text-foreground/70 hover:text-primary">О нас</router-link>
         <app-button variant="primary" size="sm-block" class="lg:hidden" @click="menuOpen = false">
           Записаться
