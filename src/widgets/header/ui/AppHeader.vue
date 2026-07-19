@@ -44,11 +44,11 @@ const isPageOnTop = computed(() => y.value === 0)
     </div>
     <div v-if="menuOpen" class="absolute top-full left-0 right-0 bg-background/95 backdrop-blur-md shadow-lg lg:hidden">
       <nav class="flex flex-col p-4 gap-4 text-lg font-semibold text-foreground/70">
-        <router-link :to="{ name: 'home' }" class="text-foreground/70 hover:text-primary">Главная</router-link>
-        <router-link :to="{ name: 'services' }" class="text-foreground/70 hover:text-primary">Услуги</router-link>
-        <router-link :to="{ name: 'news' }" class="text-foreground/70 hover:text-primary">Новости</router-link>
-        <router-link :to="{ name: 'reviews' }" class="text-foreground/70 hover:text-primary">Отзывы</router-link>
-        <router-link :to="{ name: 'aboutUs' }" class="text-foreground/70 hover:text-primary">О нас</router-link>
+        <router-link @click="menuOpen = !menuOpen" :to="{ name: 'home' }" class="text-foreground/70 hover:text-primary">Главная</router-link>
+        <router-link @click="menuOpen = !menuOpen" :to="{ name: 'services' }" class="text-foreground/70 hover:text-primary">Услуги</router-link>
+        <router-link @click="menuOpen = !menuOpen" :to="{ name: 'news' }" class="text-foreground/70 hover:text-primary">Новости</router-link>
+        <router-link @click="menuOpen = !menuOpen" :to="{ name: 'reviews' }" class="text-foreground/70 hover:text-primary">Отзывы</router-link>
+        <router-link @click="menuOpen = !menuOpen" :to="{ name: 'aboutUs' }" class="text-foreground/70 hover:text-primary">О нас</router-link>
         <app-button variant="primary" size="sm-block" class="lg:hidden" @click="menuOpen = false">
           Записаться
         </app-button>
