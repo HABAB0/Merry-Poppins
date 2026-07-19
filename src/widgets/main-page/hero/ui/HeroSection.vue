@@ -1,21 +1,12 @@
 <script setup lang="ts">
 
 import {AppButton, AppIcon} from "@/shared";
+import {BackgroundShapes} from "@/widgets/background-shapes";
 </script>
 
 <template>
   <section class="relative min-h-screen flex items-center overflow-hidden pt-16 lg:pt-20 bg-gradient-to-br from-primary/10 via-accent/10 to-secondary/10">
-    <div class="absolute top-[5%] left-[8%] w-12 h-12 sm:w-20 sm:h-20 opacity-60 bg-primary/30 rounded-full" />
-
-    <div class="absolute top-[15%] right-[5%] w-0 h-0 opacity-40 border-l-[20px] border-r-[20px] border-b-[40px] sm:border-l-[30px] sm:border-r-[30px] sm:border-b-[60px] border-l-transparent border-r-transparent border-b-secondary" />
-
-    <div class="absolute top-[40%] left-[3%] w-8 h-8 sm:w-[50px] sm:h-[50px] opacity-30 bg-primary rounded-lg rotate-[20deg]" />
-
-    <div class="absolute top-[60%] right-[8%] w-14 h-14 sm:w-[90px] sm:h-[90px] opacity-50 bg-primary/30 rounded-full" />
-
-    <div class="absolute left-[12%] bottom-[20%] w-8 h-8 sm:w-10 sm:h-10 opacity-30 bg-secondary rounded-full" />
-    <div class="absolute inset-0 background" />
-
+    <background-shapes/>
     <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-12 lg:py-20">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
         <div class="flex flex-col gap-4 lg:gap-6">

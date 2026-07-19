@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import {AppButton, AppIcon} from "@/shared";
+import {BackgroundShapes} from "@/widgets/background-shapes";
 
 const newsList = [
   {
@@ -49,10 +50,7 @@ const newsList = [
   <div class="min-h-screen bg-background text-foreground">
 
     <section class="relative pt-32 pb-16 overflow-hidden bg-gradient-to-br from-primary/10 via-accent/10 to-secondary/10">
-      <div class="absolute inset-0 opacity-15 background"/>
-      <div class="absolute top-[8%] right-[6%] w-16 h-16 opacity-50 bg-primary/30 rounded-full"/>
-      <div class="absolute left-[3%] bottom-[10%] w-0 h-0 opacity-30 border-l-[22px] border-r-[22px] border-b-[44px] border-l-transparent border-r-transparent border-b-secondary"/>
-
+      <background-shapes/>
       <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center gap-4 text-center">
         <div class="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full text-sm font-semibold">
           📰 Жизнь нашего сада

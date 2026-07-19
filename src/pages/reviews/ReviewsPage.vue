@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import {AppButton, AppIcon} from "@/shared";
+import {BackgroundShapes} from "@/widgets/background-shapes";
 
 const ratingDistribution = [
   { stars: 5, count: 42, width: '87%' },
@@ -85,10 +86,7 @@ const submitReview = () => {
   <div class="min-h-screen bg-background text-foreground">
 
     <section class="relative pt-32 pb-20 overflow-hidden bg-gradient-to-br from-primary/10 via-accent/10 to-secondary/10">
-      <div class="absolute inset-0 opacity-15 background"/>
-      <div class="absolute top-[8%] right-[6%] w-16 h-16 opacity-50 bg-primary/30 rounded-full"/>
-      <div class="absolute left-[3%] bottom-[10%] w-0 h-0 opacity-30 border-l-[22px] border-r-[22px] border-b-[44px] border-l-transparent border-r-transparent border-b-secondary"/>
-      <div class="absolute top-[50%] right-[3%] w-9 h-9 opacity-20 bg-primary rounded-lg rotate-[20deg]"/>
+      <background-shapes/>
 
       <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid lg:grid-cols-2 gap-12 items-center">
