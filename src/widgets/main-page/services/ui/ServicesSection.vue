@@ -39,6 +39,15 @@ const services: ServiceItem[] = [
     description: 'Специально подобранные дидактические игры для каждого возраста.'
   }
 ]
+
+const images = import.meta.glob('@/assets/images/*.png', {
+  eager: true,
+  import: 'default'
+})
+
+const getImageUrl = (iconName: string) => {
+  return images[`/src/assets/images/${iconName}.png`] || ''
+}
 </script>
 
 <template>
@@ -61,7 +70,7 @@ const services: ServiceItem[] = [
           :key="index"
           class="group flex flex-col gap-4 p-4 lg:p-6 rounded-2xl border border-border bg-background hover:border-primary hover:shadow-lg hover:shadow-primary/20 transition-all duration-300 cursor-pointer"
         >
-          <img class="w-12" :src="`/src/assets/images/${service.icon}.png`" :alt="service.title">
+          <img class="w-12" :src="getImageUrl(service.icon)"  :alt="service.title">
           <h3 class="text-base lg:text-lg font-bold text-foreground group-hover:text-primary transition-colors">
             {{ service.title }}
           </h3>

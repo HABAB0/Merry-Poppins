@@ -14,7 +14,7 @@ import {AppIcon} from "@/shared";
           <p class="text-sm text-background/60 leading-relaxed max-w-xs">Детский сад с любовью к каждому ребёнку. Создаём безопасное и радостное пространство для роста.</p>
           <div class="flex gap-3">
             <a class="flex items-center justify-center hover:scale-90 transition duration-300" href="/">
-              <img class="w-9 h-9" src="@/assets/images/MAX-64x64.png" alt="MAX">
+              <img class="w-9 h-9" src="@/assets/images/MAX.png" alt="MAX">
             </a>
             <a class="hover:scale-90 transition duration-300" href="/">
               <img src="@/assets/images/VK.png" alt="ВК">
@@ -27,11 +27,11 @@ import {AppIcon} from "@/shared";
         <div class="flex flex-col gap-4">
           <h4 class="text-md font-second font-bold text-background">Навигация</h4>
           <div class="flex flex-col gap-2 text-sm text-background/60">
-            <a class="hover:text-primary transition-colors cursor-pointer">Главная</a>
-            <a class="hover:text-primary transition-colors cursor-pointer">Услуги</a>
-            <a class="hover:text-primary transition-colors cursor-pointer">Новости</a>
-            <a class="hover:text-primary transition-colors cursor-pointer">Отзывы</a>
-            <a class="hover:text-primary transition-colors cursor-pointer">О нас</a>
+            <router-link  :to="{ name: 'home' }" class="hover:text-primary transition-colors cursor-pointer">Главная</router-link>
+            <router-link  :to="{ name: 'services' }" class="hover:text-primary transition-colors cursor-pointer">Услуги</router-link>
+            <router-link  :to="{ name: 'news' }" class="hover:text-primary transition-colors cursor-pointer">Новости</router-link>
+            <router-link  :to="{ name: 'reviews' }" class="hover:text-primary transition-colors cursor-pointer">Отзывы</router-link>
+            <router-link  :to="{ name: 'aboutUs' }" class="hover:text-primary transition-colors cursor-pointer">О нас</router-link>
           </div>
         </div>
         <div class="flex flex-col gap-4">
