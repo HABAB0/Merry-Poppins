@@ -29,7 +29,7 @@ const isPageOnTop = computed(() => y.value === 0)
     <nav class="hidden lg:flex text-xl font-semibold text-foreground/70 gap-6">
       <router-link :to="{ name: 'home' }" class="text-foreground/70 hover:text-primary">Главная</router-link>
       <router-link :to="{ name: 'services' }" class="text-foreground/70 hover:text-primary">Услуги</router-link>
-      <a class="text-foreground/70 hover:text-primary" href="/">Новости</a>
+      <router-link :to="{ name: 'news' }" class="text-foreground/70 hover:text-primary">Новости</router-link>
       <a class="text-foreground/70 hover:text-primary" href="/">Отзывы</a>
       <a class="text-foreground/70 hover:text-primary" href="/">О нас</a>
     </nav>
@@ -46,7 +46,7 @@ const isPageOnTop = computed(() => y.value === 0)
       <nav class="flex flex-col p-4 gap-4 text-lg font-semibold text-foreground/70">
         <router-link :to="{ name: 'home' }" class="text-foreground/70 hover:text-primary">Главная</router-link>
         <router-link :to="{ name: 'services' }" class="text-foreground/70 hover:text-primary">Услуги</router-link>
-        <a class="text-foreground/70 hover:text-primary" href="/">Новости</a>
+        <router-link :to="{ name: 'news' }" class="text-foreground/70 hover:text-primary">Новости</router-link>
         <a class="text-foreground/70 hover:text-primary" href="/">Отзывы</a>
         <a class="text-foreground/70 hover:text-primary" href="/">О нас</a>
         <app-button variant="primary" size="sm-block" class="lg:hidden" @click="menuOpen = false">
