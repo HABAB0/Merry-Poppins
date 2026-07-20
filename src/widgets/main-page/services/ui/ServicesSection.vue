@@ -43,9 +43,9 @@ const services: ServiceItem[] = [
 const images = import.meta.glob('@/assets/images/*.png', {
   eager: true,
   import: 'default'
-})
+}) as Record<string, string>
 
-const getImageUrl = (iconName: string) => {
+const getImageUrl = (iconName: string): string => {
   return images[`/src/assets/images/${iconName}.png`] || ''
 }
 </script>

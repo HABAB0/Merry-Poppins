@@ -50,9 +50,7 @@ const handleSubmit = () => {
             Приходите на бесплатную экскурсию — покажем группы, расскажем о программах и ответим на все вопросы.
           </p>
 
-          <div class="rounded-2xl overflow-hidden shadow-lg border border-border bg-border h-48 sm:h-64 flex items-center justify-center text-muted-foreground">
-            Фото экскурсии
-          </div>
+          <img class="rounded-2xl object-cover overflow-hidden shadow-lg border border-border bg-border h-48 sm:h-64 flex items-center justify-center text-muted-foreground" src="@/assets/images/kids-on-floor.png" alt="фото экскурсии" />
         </div>
 
         <div class="bg-background rounded-3xl border-2 border-border shadow-lg p-6 sm:p-8 lg:p-10 flex flex-col gap-4 lg:gap-6">

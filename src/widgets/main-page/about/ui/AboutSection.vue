@@ -19,16 +19,10 @@ const stats: StatItem[] = [
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-20 items-center">
         <div class="relative grid grid-cols-2 gap-3 lg:gap-4">
-          <div class="rounded-2xl overflow-hidden shadow-lg bg-border h-64 sm:h-80 lg:h-96 flex items-center justify-center text-muted-foreground">
-            Фото 1
-          </div>
+          <img class="rounded-2xl overflow-hidden shadow-lg bg-border h-64 sm:h-80 lg:h-96 flex items-center justify-center text-muted-foreground" src="@/assets/images/kids-on-yard.png" alt="дети на площадке"/>
           <div class="flex flex-col gap-3 lg:gap-4 pt-6 lg:pt-8">
-            <div class="rounded-2xl overflow-hidden shadow-lg bg-border h-36 sm:h-40 lg:h-48 flex items-center justify-center text-muted-foreground">
-              Фото 2
-            </div>
-            <div class="rounded-2xl overflow-hidden shadow-lg bg-border h-36 sm:h-40 lg:h-48 flex items-center justify-center text-muted-foreground">
-              Фото 3
-            </div>
+            <img class="rounded-2xl overflow-hidden shadow-lg bg-border h-36 sm:h-40 lg:h-48 flex items-center justify-center text-muted-foreground" src="@/assets/images/playing-kids.png" alt="играющие дети" />
+            <img class="rounded-2xl overflow-hidden shadow-lg bg-border h-36 sm:h-40 lg:h-48 flex items-center justify-center text-muted-foreground" src="@/assets/images/kid-with-book.png" alt="ребёнок с книгой" />
           </div>
           <div class="absolute -bottom-3 sm:-bottom-4 left-1/2 -translate-x-1/2 bg-secondary text-background rounded-xl sm:rounded-2xl px-4 sm:px-6 py-2 sm:py-3 shadow-xl text-center whitespace-nowrap">
             <div class="text-lg sm:text-xl font-black font-second">15 лет</div>

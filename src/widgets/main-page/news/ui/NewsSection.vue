@@ -1,6 +1,5 @@
 <script setup lang="ts">
-
-import {AppButton, AppIcon} from "@/shared";
+import { AppButton, AppIcon } from "@/shared";
 
 interface NewsItem {
   id: number
@@ -8,6 +7,7 @@ interface NewsItem {
   date: string
   title: string
   description: string
+  imageKey: string
 }
 
 const newsItems: NewsItem[] = [
@@ -16,23 +16,35 @@ const newsItems: NewsItem[] = [
     category: 'Проект',
     date: '23 сентября 2024',
     title: 'Проект «Мир вокруг нас»',
-    description: 'Дети узнали много нового о природе и животных в ходе увлекательного исследовательского проекта.'
+    description: 'Дети узнали много нового о природе и животных в ходе увлекательного исследовательского проекта.',
+    imageKey: 'news-world-around'
   },
   {
     id: 2,
     category: 'Праздник',
     date: '10 октября 2024',
     title: 'Осенний бал в саду',
-    description: 'Яркий праздник с театральными костюмами, танцами и осенними поделками от наших малышей.'
+    description: 'Яркий праздник с театральными костюмами, танцами и осенними поделками от наших малышей.',
+    imageKey: 'news-autumn-dance'
   },
   {
     id: 3,
     category: 'Мероприятие',
     date: '2 ноября 2024',
     title: 'День открытых дверей',
-    description: 'Приглашаем родителей познакомиться с нашими воспитателями и посетить занятия вместе с детьми.'
+    description: 'Приглашаем родителей познакомиться с нашими воспитателями и посетить занятия вместе с детьми.',
+    imageKey: 'news-open-doors'
   }
 ]
+
+const newsImages = import.meta.glob('@/assets/images/news-*.png', {
+  eager: true,
+  import: 'default'
+}) as Record<string, string>
+
+const getImageUrl = (key: string): string => {
+  return newsImages[`/src/assets/images/${key}.png`] || ''
+}
 </script>
 
 <template>
@@ -56,8 +68,12 @@ const newsItems: NewsItem[] = [
           :key="item.id"
           class="group flex flex-col h-full rounded-2xl overflow-hidden border border-border bg-background hover:shadow-lg hover:shadow-primary/20 transition-all duration-300 cursor-pointer"
         >
-          <div class="relative overflow-hidden bg-muted h-48 flex items-center justify-center text-muted-foreground">
-            <span>Изображение удалено</span>
+          <div class="relative overflow-hidden bg-muted h-48">
+            <img
+              :src="getImageUrl(item.imageKey)"
+              :alt="item.title"
+              class="w-full h-full object-cover"
+            >
             <div class="absolute top-3 left-3">
               <span class="bg-primary text-background text-xs font-bold px-3 py-1.5 rounded-full">
                 {{ item.category }}
