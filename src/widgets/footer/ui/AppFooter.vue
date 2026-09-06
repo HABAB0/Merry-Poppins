@@ -7,9 +7,8 @@ import {AppIcon} from "@/shared";
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 mb-8 lg:mb-12">
         <div class="flex flex-col gap-4 lg:col-span-2">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-background text-xl font-black">М</div>
-            <div class="text-xl font-second font-black">«Мери Поппинс»</div>
+          <div class="flex items-center ">
+            <div class="text-2xl font-second font-black">«Мери Поппинс»</div>
           </div>
           <p class="text-sm text-background/60 leading-relaxed max-w-xs">Детский сад с любовью к каждому ребёнку. Создаём безопасное и радостное пространство для роста.</p>
           <div class="flex gap-3">

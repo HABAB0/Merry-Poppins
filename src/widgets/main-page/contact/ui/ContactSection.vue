@@ -35,7 +35,7 @@ const handleSubmit = () => {
 </script>
 
 <template>
-  <section class="py-16 lg:py-28 bg-muted">
+  <section id="contactForm" class="py-16 lg:py-28 bg-muted">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
