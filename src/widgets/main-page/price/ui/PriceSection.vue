@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {PriceCard} from "@/widgets";
+import {PriceCard} from "@/widgets/price-card";
 
 interface PricingFeature {
   text: string

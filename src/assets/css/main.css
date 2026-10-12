@@ -63,3 +63,14 @@ body {
   background-size: 30px 30px;
   opacity: 0.20;
 }
+
+.link{
+  transition: all 0.3s;
+  &:hover {
+    color: var(--primary);
+  }
+
+  &:active {
+    scale: 0.95;
+  }
+}
