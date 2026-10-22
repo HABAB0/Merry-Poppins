@@ -1,0 +1,74 @@
+services:
+  nginx:
+    container_name: nginx
+    image: nginx:alpine
+    volumes:
+      - ./nginx/conf.d/:/etc/nginx/conf.d/:ro
+      - ../backend:/var/www
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+      - frontend
+    networks:
+      - network
+
+
+  db:
+    container_name: db
+    image: mysql
+    volumes:
+      - dbdata:/var/lib/mysql
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_DATABASE: ${DB_DATABASE}
+      MYSQL_USER: ${DB_USERNAME}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+    networks:
+      - db_network
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: phpmyadmin
+    ports:
+      - "8080:80"
+    environment:
+      - PMA_HOST=db
+      - PMA_PORT=3306
+    depends_on:
+      - db
+    networks:
+      - db_network
+
+  backend:
+    build:
+      context: ..
+      dockerfile: php/Dockerfile
+    volumes:
+      - ../backend:/var/www
+    working_dir: /var/www
+    container_name: backend
+    networks:
+      - network
+      - db_network
+
+  frontend:
+    container_name: frontend
+    build:
+      context: ../frontend
+      dockerfile: deploy/frontend/Dockerfile
+    volumes:
+      - ./frontend/conf/:/etc/nginx/conf.d/
+      - ../frontend:/app
+      - /app/node_modules
+    networks:
+      - network
+
+networks:
+  network:
+  db_network:
+
+volumes:
+  dbdata:
