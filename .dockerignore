@@ -1,0 +1,14 @@
+.git
+.gitignore
+.idea
+.vscode
+*.log
+
+backend
+deploy/.env
+
+frontend/node_modules
+frontend/dist
+frontend/dist-ssr
+frontend/coverage
+frontend/.eslintcache
