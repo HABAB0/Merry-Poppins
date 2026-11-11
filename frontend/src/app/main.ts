@@ -1,17 +1,14 @@
-import { createApp } from 'vue'
+import { createInertiaApp } from '@inertiajs/vue3'
 import { createPinia } from 'pinia'
 import { PiniaColada } from '@pinia/colada'
 
-import App from './App.vue'
-import router from './router'
-
 import '@/assets/css/main.css'
 
-const app = createApp(App)
+createInertiaApp({
+  pages: '../pages',
 
-const pinia = createPinia()
-app.use(pinia)
-app.use(PiniaColada)
-app.use(router)
-
-app.mount('#app')
+  withApp(app) {
+    app.use(createPinia())
+    app.use(PiniaColada)
+  },
+})

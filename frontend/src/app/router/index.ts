@@ -12,7 +12,7 @@ const router = createRouter({
     {
       path: Routes.services,
       name: 'services',
-      component: () => import('@/pages/services/ServicersPage.vue'),
+      component: () => import('@/pages/services/ServicesPage.vue'),
     },
     {
       path: Routes.aboutUs,

@@ -19,7 +19,7 @@ import {AppIcon} from "@/shared";
               <img src="@/assets/images/VK.png" alt="ВК">
             </a>
             <a class="hover:scale-90 transition duration-300" href="/">
-              <img src="@/assets/images/Odnoklassninki.png" alt="Одноклассники">
+              <img src="@/assets/images/odnoklassninki.png" alt="Одноклассники">
             </a>
           </div>
         </div>
