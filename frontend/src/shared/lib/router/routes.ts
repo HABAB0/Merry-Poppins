@@ -1,7 +1,7 @@
 export const Routes = {
   home: '/',
   services: '/services',
-  aboutUs: '/aboutUs',
+  aboutUs: '/about',
   news: '/news',
   reviews: '/reviews',
   login: '/login',
