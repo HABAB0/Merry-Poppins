@@ -1,8 +1,11 @@
 <script setup lang="ts">
 import { AppIcon, AppButton } from '@/shared'
+import { Routes } from '@/shared/lib'
 import { computed, ref } from 'vue'
 import { useWindowScroll } from '@vueuse/core'
+import { useRouter } from 'vue-router'
 
+const router = useRouter()
 const { y } = useWindowScroll()
 const menuOpen = ref(false)
 const isPageOnTop = computed(() => y.value === 0)
@@ -66,13 +69,25 @@ const isPageOnTop = computed(() => y.value === 0)
     </nav>
     <div class="flex items-center gap-2">
       <app-button
-        class="!hidden lg:!flex"
+        class="hidden lg:flex"
+        variant="secondary"
+        size="sm"
+        @click="router.push(Routes.login)"
+      >
+        <app-icon
+          class="w-3 lg:w-6"
+          name="profile"
+        />
+        Войти
+      </app-button>
+      <app-button
+        class="hidden lg:flex"
         variant="primary"
         size="sm"
       >
         Записаться
         <app-icon
-          class="w-4 lg:w-10"
+          class="w-4 lg:w-8"
           name="arrow-right"
         />
       </app-button>
@@ -88,7 +103,7 @@ const isPageOnTop = computed(() => y.value === 0)
     </div>
     <div
       v-if="menuOpen"
-      class="absolute top-full left-0 right-0 bg-background/95 backdrop-blur-md shadow-lg lg:hidden"
+      class="absolute h-screen top-full left-0 right-0 bg-background/95 backdrop-blur-md shadow-lg lg:hidden"
     >
       <nav class="flex flex-col p-4 gap-4 text-lg font-semibold text-foreground/70">
         <router-link
@@ -126,6 +141,15 @@ const isPageOnTop = computed(() => y.value === 0)
         >
           О нас
         </router-link>
+
+        <app-button
+          variant="secondary"
+          size="sm-block"
+          class="lg:hidden"
+          @click="menuOpen = false; router.push(Routes.login)"
+        >
+          Войти
+        </app-button>
         <app-button
           variant="primary"
           size="sm-block"

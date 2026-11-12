@@ -25,9 +25,14 @@ const router = createRouter({
       component: () => import('@/pages/news/NewsPage.vue'),
     },
     {
-      path: Routes.news,
+      path: Routes.reviews,
       name: 'reviews',
       component: () => import('@/pages/reviews/ReviewsPage.vue'),
+    },
+    {
+      path: Routes.login,
+      name: 'login',
+      component: () => import('@/pages/auth/AuthPage.vue'),
     },
     {
       path: '/:pathMatch(.*)*',
