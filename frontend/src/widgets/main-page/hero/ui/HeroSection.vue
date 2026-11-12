@@ -9,7 +9,7 @@ import {BackgroundShapes} from "@/widgets/background-shapes";
     <background-shapes/>
     <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-12 lg:py-20">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
-        <div class="flex flex-col gap-4 lg:gap-6">
+        <div v-reveal class="flex flex-col gap-4 lg:gap-6">
           <div class="flex items-center mr-auto justify-start gap-2 bg-primary/10 text-primary px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs sm:text-sm font-semibold">
             <img class="max-w-6 sm:max-w-8" src="@/assets/images/medal-star.png" alt="медаль">
             Добро пожаловать в нашу семью
@@ -46,9 +46,9 @@ import {BackgroundShapes} from "@/widgets/background-shapes";
             </p>
           </div>
         </div>
-        <div class="relative rounded-2xl lg:rounded-3xl shadow-2xl border-4 border-background">
+        <div v-reveal="{ direction: 'right', delay: 150 }" class="relative rounded-2xl lg:rounded-3xl shadow-2xl border-4 border-background">
           <p class="absolute flex flex-col -top-3 -right-3 sm:-top-6 sm:-right-6 rounded-xl sm:rounded-2xl shadow-xl p-3 sm:p-4 bg-primary items-start text-background">
-            <span class="text-lg sm:text-2xl font-black font-second">от 11000&#8381</span>
+            <span class="text-lg sm:text-2xl font-black font-second">от 11000&#8381;</span>
             <span class="text-xs opacity-80">в месяц</span>
           </p>
           <div class="absolute -bottom-3 -left-3 sm:-bottom-6 sm:-left-6 bg-background rounded-xl sm:rounded-2xl shadow-xl p-3 sm:p-4 flex items-center gap-2 sm:gap-3 border border-primary/10">

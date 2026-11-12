@@ -108,7 +108,7 @@ const history = [
       <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
 
-          <div class="flex flex-col gap-10">
+          <div v-reveal="{ direction: 'left' }" class="flex flex-col gap-10">
             <h1 class="text-4xl sm:text-5xl lg:text-6xl font-second font-black text-foreground leading-tight">
               Мы рядом — <span class="text-primary">приходите</span> в гости
             </h1>
@@ -159,7 +159,7 @@ const history = [
             </div>
           </div>
 
-          <div class="relative">
+          <div v-reveal="{ direction: 'right', delay: 100 }" class="relative">
             <div class="rounded-3xl overflow-hidden shadow-2xl border-4 border-background" style="aspect-ratio: 4 / 3;">
               <iframe
                 title="Карта — детский сад Мери Поппинс"
@@ -189,14 +189,14 @@ const history = [
     <section class="py-20 bg-background">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col items-center gap-14 text-center">
-          <div class="flex flex-col items-center gap-4">
+          <div v-reveal class="flex flex-col items-center gap-4">
             <h2 class="text-3xl sm:text-4xl lg:text-5xl font-second font-black text-foreground">
               Почему родители выбирают <span class="text-primary">нас</span>
             </h2>
           </div>
 
           <div class="w-full grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div v-for="principle in principles" :key="principle.title" class="group flex flex-col p-6 rounded-2xl border border-border bg-background hover:border-primary hover:shadow-lg hover:shadow-primary/20 transition-all duration-300">
+            <div v-for="(principle, index) in principles" :key="principle.title" v-reveal="{ delay: index * 80 }" class="group flex flex-col p-6 rounded-2xl border border-border bg-background hover:border-primary hover:shadow-lg hover:shadow-primary/20 transition-all duration-300">
               <div class="text-4xl mb-4">{{ principle.emoji }}</div>
               <h3 class="font-second font-black text-foreground mb-2 group-hover:text-primary transition-colors">{{ principle.title }}</h3>
               <p class="text-sm text-muted-foreground leading-relaxed">{{ principle.description }}</p>
@@ -209,7 +209,7 @@ const history = [
     <section class="py-20 lg:py-28 bg-muted">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col items-center gap-14 text-center">
-          <div class="flex flex-col items-center gap-4">
+          <div v-reveal class="flex flex-col items-center gap-4">
             <h2 class="text-3xl sm:text-4xl lg:text-5xl font-second font-black text-foreground">
               Наша <span class="text-secondary">команда</span>
             </h2>
@@ -219,7 +219,7 @@ const history = [
           </div>
 
           <div class="w-full grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-            <div v-for="member in team" :key="member.name" class="group relative flex flex-col h-full rounded-3xl overflow-hidden border border-border bg-background hover:shadow-xl hover:shadow-primary/20 hover:-translate-y-1 transition-all duration-300 cursor-pointer">
+            <div v-for="(member, index) in team" :key="member.name" v-reveal="{ delay: index * 80 }" class="group relative flex flex-col h-full rounded-3xl overflow-hidden border border-border bg-background hover:shadow-xl hover:shadow-primary/20 hover:-translate-y-1 transition-all duration-300 cursor-pointer">
               <div class="relative overflow-hidden" style="aspect-ratio: 1 / 1;">
                 <img :src="member.image" :alt="member.name" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
                 <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent transition-opacity duration-300 opacity-0 group-hover:opacity-100"></div>
@@ -247,7 +247,7 @@ const history = [
     <section class="py-20 bg-background overflow-hidden">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col items-center gap-14 text-center">
-          <div class="flex flex-col items-center gap-4">
+          <div v-reveal class="flex flex-col items-center gap-4">
             <h2 class="text-3xl sm:text-4xl font-second font-black text-foreground">
               15 лет вместе с <span class="text-primary">вами</span>
             </h2>
@@ -257,7 +257,7 @@ const history = [
             <div class="absolute left-1/2 -translate-x-px top-0 bottom-0 w-0.5 bg-border hidden md:block"></div>
 
             <div class="flex flex-col gap-8 md:gap-0">
-              <div v-for="(event, index) in history" :key="event.year" class="md:flex md:items-center md:gap-8" :class="{ 'md:flex-row-reverse': index % 2 !== 0 }">
+              <div v-for="(event, index) in history" :key="event.year" v-reveal="{ delay: index * 80 }" class="md:flex md:items-center md:gap-8" :class="{ 'md:flex-row-reverse': index % 2 !== 0 }">
                 <div class="md:w-1/2" :class="index % 2 === 0 ? 'md:pr-12 md:text-right' : 'md:pl-12'">
                   <div class="inline-block mb-2 text-3xl font-second font-black" :class="index % 2 === 0 ? 'md:ml-auto' : ''" style="color: var(--color-primary);">
                     {{ event.year }}
@@ -278,7 +278,7 @@ const history = [
 
     <section class="py-16 bg-muted">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="relative flex flex-col items-center rounded-3xl overflow-hidden bg-gradient-to-br from-primary to-orange-600 p-10 lg:p-16 text-center shadow-xl">
+        <div v-reveal class="relative flex flex-col items-center rounded-3xl overflow-hidden bg-gradient-to-br from-primary to-orange-600 p-10 lg:p-16 text-center shadow-xl">
           <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle, white 1px, transparent 1px); background-size: 24px 24px;"></div>
           <div class="absolute top-[15%] left-[5%] w-[55px] h-[55px] opacity-15 bg-background rounded-full"></div>
           <div class="absolute right-[6%] bottom-[15%] w-0 h-0 opacity-15 border-l-[20px] border-r-[20px] border-b-[40px] border-l-transparent border-r-transparent border-b-background"></div>

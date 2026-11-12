@@ -51,7 +51,7 @@ const getImageUrl = (key: string): string => {
   <section class="py-16 lg:py-28 bg-background">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-8 lg:gap-12">
 
-      <div class="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4">
+      <div v-reveal class="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4">
         <h2 class="text-3xl sm:text-4xl lg:text-5xl font-second font-black text-foreground">
           Жизнь нашего сада
         </h2>
@@ -64,8 +64,9 @@ const getImageUrl = (key: string): string => {
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-6">
         <article
-          v-for="item in newsItems"
+          v-for="(item, index) in newsItems"
           :key="item.id"
+          v-reveal="{ delay: index * 80 }"
           class="group flex flex-col h-full rounded-2xl overflow-hidden border border-border bg-background hover:shadow-lg hover:shadow-primary/20 transition-all duration-300 cursor-pointer"
         >
           <div class="relative overflow-hidden bg-muted h-48">
