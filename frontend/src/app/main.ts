@@ -1,11 +1,13 @@
 import { createInertiaApp } from '@inertiajs/vue3'
 import { createPinia } from 'pinia'
 import { PiniaColada } from '@pinia/colada'
+import DefaultLayout from '@/app/layouts/DefaultLayout.vue'
 
 import '@/assets/css/main.css'
 
 createInertiaApp({
   pages: '../pages',
+  layout: () => DefaultLayout,
 
   withApp(app) {
     app.use(createPinia())

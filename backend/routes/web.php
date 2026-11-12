@@ -23,3 +23,7 @@ Route::get('/reviews', function () {
 Route::get('/services', function () {
     return Inertia::render('services/ServicesPage');
 })->name('services');
+
+Route::get('/login', function () {
+    return Inertia::render('auth/AuthPage');
+})->name('login');

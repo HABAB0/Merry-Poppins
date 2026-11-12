@@ -1,11 +1,10 @@
 <script setup lang="ts">
+import { Link, router } from '@inertiajs/vue3'
 import { AppIcon, AppButton } from '@/shared'
 import { Routes } from '@/shared/lib'
 import { computed, ref } from 'vue'
 import { useWindowScroll } from '@vueuse/core'
-import { useRouter } from 'vue-router'
 
-const router = useRouter()
 const { y } = useWindowScroll()
 const menuOpen = ref(false)
 const isPageOnTop = computed(() => y.value === 0)
@@ -20,59 +19,59 @@ const isPageOnTop = computed(() => y.value === 0)
     ]"
   >
     <div class="flex items-center gap-2 lg:gap-3">
-      <router-link :to="{ name: 'home' }">
+      <Link :href="Routes.home">
         <img
           src="@/assets/images/logo.png"
           alt="логотип"
           class="w-20 lg:w-24"
         >
-      </router-link>
-      <router-link
-        :to="{ name: 'home' }"
+      </Link>
+      <Link
+        :href="Routes.home"
         class="flex flex-col items-start font-semibold text-muted-foreground/70"
       >
         <span class="text-lg lg:text-2xl font-second font-extrabold text-primary leading-tight">Мери Поппинс</span>
         <span class="text-xs lg:text-base hidden sm:block">детский сад</span>
-      </router-link>
+      </Link>
     </div>
     <nav class="hidden lg:flex text-xl font-semibold text-foreground/70 gap-6">
-      <router-link
-        :to="{ name: 'home' }"
+      <Link
+        :href="Routes.home"
         class="text-foreground/70 link"
       >
         Главная
-      </router-link>
-      <router-link
-        :to="{ name: 'services' }"
+      </Link>
+      <Link
+        :href="Routes.services"
         class="text-foreground/70 link"
       >
         Услуги
-      </router-link>
-      <router-link
-        :to="{ name: 'news' }"
+      </Link>
+      <Link
+        :href="Routes.news"
         class="text-foreground/70 link"
       >
         Новости
-      </router-link>
-      <router-link
-        :to="{ name: 'reviews' }"
+      </Link>
+      <Link
+        :href="Routes.reviews"
         class="text-foreground/70 link"
       >
         Отзывы
-      </router-link>
-      <router-link
-        :to="{ name: 'aboutUs' }"
+      </Link>
+      <Link
+        :href="Routes.aboutUs"
         class="text-foreground/70 link"
       >
         О нас
-      </router-link>
+      </Link>
     </nav>
     <div class="flex items-center gap-2">
       <app-button
         class="hidden lg:flex"
         variant="secondary"
         size="sm"
-        @click="router.push(Routes.login)"
+        @click="router.visit(Routes.login)"
       >
         <app-icon
           class="w-3 lg:w-6"
@@ -106,47 +105,47 @@ const isPageOnTop = computed(() => y.value === 0)
       class="absolute h-screen top-full left-0 right-0 bg-background/95 backdrop-blur-md shadow-lg lg:hidden"
     >
       <nav class="flex flex-col p-4 gap-4 text-lg font-semibold text-foreground/70">
-        <router-link
-          :to="{ name: 'home' }"
+        <Link
+          :href="Routes.home"
           class="text-foreground/70 hover:text-primary"
           @click="menuOpen = !menuOpen"
         >
           Главная
-        </router-link>
-        <router-link
-          :to="{ name: 'services' }"
+        </Link>
+        <Link
+          :href="Routes.services"
           class="text-foreground/70 hover:text-primary"
           @click="menuOpen = !menuOpen"
         >
           Услуги
-        </router-link>
-        <router-link
-          :to="{ name: 'news' }"
+        </Link>
+        <Link
+          :href="Routes.news"
           class="text-foreground/70 hover:text-primary"
           @click="menuOpen = !menuOpen"
         >
           Новости
-        </router-link>
-        <router-link
-          :to="{ name: 'reviews' }"
+        </Link>
+        <Link
+          :href="Routes.reviews"
           class="text-foreground/70 hover:text-primary"
           @click="menuOpen = !menuOpen"
         >
           Отзывы
-        </router-link>
-        <router-link
-          :to="{ name: 'aboutUs' }"
+        </Link>
+        <Link
+          :href="Routes.aboutUs"
           class="text-foreground/70 hover:text-primary"
           @click="menuOpen = !menuOpen"
         >
           О нас
-        </router-link>
+        </Link>
 
         <app-button
           variant="secondary"
           size="sm-block"
           class="lg:hidden"
-          @click="menuOpen = false; router.push(Routes.login)"
+          @click="menuOpen = false; router.visit(Routes.login)"
         >
           Войти
         </app-button>

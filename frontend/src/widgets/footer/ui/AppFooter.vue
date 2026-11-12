@@ -1,5 +1,7 @@
 <script setup lang="ts">
+import { Link } from '@inertiajs/vue3'
 import {AppIcon} from "@/shared";
+import { Routes } from '@/shared/lib'
 </script>
 
 <template>
@@ -26,11 +28,11 @@ import {AppIcon} from "@/shared";
         <div class="flex flex-col gap-4">
           <h4 class="text-md font-second font-bold text-background">Навигация</h4>
           <div class="flex flex-col gap-2 text-sm text-background/60">
-            <router-link  :to="{ name: 'home' }" class="hover:text-primary transition-colors cursor-pointer">Главная</router-link>
-            <router-link  :to="{ name: 'services' }" class="hover:text-primary transition-colors cursor-pointer">Услуги</router-link>
-            <router-link  :to="{ name: 'news' }" class="hover:text-primary transition-colors cursor-pointer">Новости</router-link>
-            <router-link  :to="{ name: 'reviews' }" class="hover:text-primary transition-colors cursor-pointer">Отзывы</router-link>
-            <router-link  :to="{ name: 'aboutUs' }" class="hover:text-primary transition-colors cursor-pointer">О нас</router-link>
+            <Link  :href="Routes.home" class="hover:text-primary transition-colors cursor-pointer">Главная</Link>
+            <Link  :href="Routes.services" class="hover:text-primary transition-colors cursor-pointer">Услуги</Link>
+            <Link  :href="Routes.news" class="hover:text-primary transition-colors cursor-pointer">Новости</Link>
+            <Link  :href="Routes.reviews" class="hover:text-primary transition-colors cursor-pointer">Отзывы</Link>
+            <Link  :href="Routes.aboutUs" class="hover:text-primary transition-colors cursor-pointer">О нас</Link>
           </div>
         </div>
         <div class="flex flex-col gap-4">
