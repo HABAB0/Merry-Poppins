@@ -1,23 +1,19 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { AppButton, AppIcon, AppInput } from '@/shared'
-import { useLogin } from '@/entities'
+import { useForm } from '@inertiajs/vue3'
 
-const { mutate: login, isLoading, error } = useLogin()
+const showPassword = ref(false)
 
-const form = ref({
+const form = useForm({
   login: '',
   password: '',
 })
 
-const showPassword = ref(false)
-
-function handleSubmit() {
-  login({
-    email: form.value.login,
-    password: form.value.password,
-  })
+const submit = () => {
+  form.post('/login')
 }
+
 </script>
 
 <template>
@@ -46,7 +42,7 @@ function handleSubmit() {
 
     <form
       class="space-y-5"
-      @submit.prevent="handleSubmit"
+      @submit.prevent="submit"
     >
       <div>
         <label
@@ -105,7 +101,6 @@ function handleSubmit() {
         type="submit"
         variant="primary"
         size="md-block"
-        :disabled="isLoading"
       >
         Войти в аккаунт
         <app-icon
@@ -115,7 +110,6 @@ function handleSubmit() {
       </app-button>
 
       <p
-        v-if="error"
         class="text-center text-sm font-semibold text-destructive"
       >
         Неверный логин или пароль. Проверьте данные и попробуйте ещё раз.

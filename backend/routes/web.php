@@ -3,6 +3,8 @@
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
+// Pages
+
 Route::get('/', function () {
     return Inertia::render('home/HomePage');
 })->name('home');
@@ -26,3 +28,8 @@ Route::get('/services', function () {
 Route::get('/login', function () {
     return Inertia::render('auth/AuthPage');
 })->name('login');
+
+
+// Auth
+
+Route::post('/login', [\App\Http\Controllers\Auth\AuthController::class, 'login']);
