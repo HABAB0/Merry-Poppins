@@ -52,7 +52,7 @@ const handleSubmit = () => {
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid sm:grid-cols-2 gap-6 max-w-3xl mx-auto">
 
-          <div class="relative rounded-3xl p-8 lg:p-10 border-2 border-primary shadow-xl shadow-primary/20 bg-background transition-all duration-300">
+          <div v-reveal class="relative rounded-3xl p-8 lg:p-10 border-2 border-primary shadow-xl shadow-primary/20 bg-background transition-all duration-300">
             <div class="absolute -top-4 left-8 bg-primary text-background text-xs font-bold px-5 py-2 rounded-full shadow">
               Популярный выбор
             </div>
@@ -76,7 +76,7 @@ const handleSubmit = () => {
             <app-button variant="primary" size="md-block">Записаться</app-button>
           </div>
 
-          <div class="relative rounded-3xl p-8 lg:p-10 border-2 border-border bg-background hover:border-primary hover:shadow-lg transition-all duration-300">
+          <div v-reveal="{ delay: 100 }" class="relative rounded-3xl p-8 lg:p-10 border-2 border-border bg-background hover:border-primary hover:shadow-lg transition-all duration-300">
             <div class="w-16 h-16 rounded-2xl flex items-center justify-center mb-6 bg-muted text-primary">
               <app-icon name="sun" class="w-8 h-8" />
             </div>
@@ -103,7 +103,7 @@ const handleSubmit = () => {
 
     <section class="py-6 bg-muted">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="relative rounded-3xl overflow-hidden shadow-xl min-h-[260px]">
+        <div v-reveal class="relative rounded-3xl overflow-hidden shadow-xl min-h-[260px]">
           <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=1200&h=400&fit=crop&auto=format" alt="Изучение языков" class="absolute inset-0 w-full h-full object-cover">
           <div class="absolute inset-0 bg-gradient-to-r from-secondary/90 via-secondary/70 to-transparent"></div>
           <div class="relative z-10 p-10 lg:p-14 max-w-lg">
@@ -125,7 +125,7 @@ const handleSubmit = () => {
 
     <section class="py-20 lg:py-28 bg-background">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-14">
+        <div v-reveal class="text-center mb-14">
           <h2 class="text-3xl sm:text-4xl lg:text-5xl font-second font-black text-foreground mb-4">
             Дополнительные <span class="text-primary">услуги</span>
           </h2>
@@ -135,7 +135,7 @@ const handleSubmit = () => {
         </div>
 
         <div class="grid sm:grid-cols-2 gap-6 lg:gap-8">
-          <div v-for="(service, index) in additionalServices" :key="index" class="rounded-3xl overflow-hidden border border-border bg-background hover:shadow-lg hover:shadow-primary/20 transition-all duration-300" :class="{ 'sm:mt-8': index % 2 !== 0 }">
+          <div v-for="(service, index) in additionalServices" :key="index" v-reveal="{ delay: index * 100 }" class="rounded-3xl overflow-hidden border border-border bg-background hover:shadow-lg hover:shadow-primary/20 transition-all duration-300" :class="{ 'sm:mt-8': index % 2 !== 0 }">
             <div class="relative overflow-hidden" style="aspect-ratio: 16 / 7;">
               <img :src="service.image" :alt="service.title" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
               <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
@@ -177,7 +177,7 @@ const handleSubmit = () => {
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
 
-          <div class="flex flex-col gap-6">
+          <div v-reveal="{ direction: 'left' }" class="flex flex-col gap-6">
             <div class="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full text-sm font-semibold w-fit">
               📋 Записаться
             </div>
@@ -221,7 +221,7 @@ const handleSubmit = () => {
             </div>
           </div>
 
-          <div class="bg-background rounded-3xl border-2 border-border shadow-lg p-8 lg:p-10">
+          <div v-reveal="{ direction: 'right', delay: 100 }" class="bg-background rounded-3xl border-2 border-border shadow-lg p-8 lg:p-10">
             <h3 class="text-2xl font-second font-black text-foreground mb-2">Оставьте заявку</h3>
             <p class="text-sm text-muted-foreground mb-8">Расскажем обо всех программах подробно</p>
 

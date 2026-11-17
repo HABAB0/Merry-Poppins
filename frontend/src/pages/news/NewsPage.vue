@@ -51,7 +51,7 @@ const newsList = [
 
     <section class="relative pt-32 pb-16 overflow-hidden bg-gradient-to-br from-primary/10 via-accent/10 to-secondary/10">
       <background-shapes/>
-      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center gap-4 text-center">
+      <div v-reveal class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center gap-4 text-center">
         <h1 class="text-4xl sm:text-5xl lg:text-6xl font-second font-black text-foreground">
           Новости <span class="text-primary">«Мери Поппинс»</span>
         </h1>
@@ -63,7 +63,7 @@ const newsList = [
 
     <section class="py-12 bg-background">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="group relative rounded-3xl overflow-hidden shadow-xl border border-border cursor-pointer hover:shadow-2xl transition-shadow duration-300">
+        <div v-reveal class="group relative rounded-3xl overflow-hidden shadow-xl border border-border cursor-pointer hover:shadow-2xl transition-shadow duration-300">
           <div class="grid lg:grid-cols-2">
             <div class="relative overflow-hidden" style="min-height: 280px;">
               <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=900&h=500&fit=crop&auto=format" alt="Проект «Мир вокруг нас»" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
@@ -99,7 +99,7 @@ const newsList = [
 
     <section class="py-12 lg:py-20 bg-muted">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-wrap gap-2 mb-10">
+        <div v-reveal class="flex flex-wrap gap-2 mb-10">
           <app-button variant="primary" size="sm" class="rounded-full">Все</app-button>
           <app-button variant="outline" size="sm" class="rounded-full">Проект</app-button>
           <app-button variant="outline" size="sm" class="rounded-full">Праздник</app-button>
@@ -109,7 +109,7 @@ const newsList = [
         </div>
 
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          <article v-for="news in newsList" :key="news.title" class="group flex flex-col h-full rounded-2xl overflow-hidden border border-border bg-background hover:shadow-lg hover:shadow-primary/20 hover:-translate-y-1 transition-all duration-300 cursor-pointer">
+          <article v-for="(news, index) in newsList" :key="news.title" v-reveal="{ delay: index * 80 }" class="group flex flex-col h-full rounded-2xl overflow-hidden border border-border bg-background hover:shadow-lg hover:shadow-primary/20 hover:-translate-y-1 transition-all duration-300 cursor-pointer">
             <div class="relative overflow-hidden" style="aspect-ratio: 3 / 2;">
               <img :src="news.image" :alt="news.title" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
               <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
@@ -133,7 +133,7 @@ const newsList = [
           </article>
         </div>
 
-        <div class="flex justify-center mt-12">
+        <div v-reveal class="flex justify-center mt-12">
           <app-button variant="outline" size="md">
             Загрузить ещё
             <app-icon name="arrow-right" class="w-4 h-4" />
@@ -144,7 +144,7 @@ const newsList = [
 
     <section class="py-16 bg-background">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="relative rounded-3xl overflow-hidden bg-gradient-to-br from-secondary to-secondary-active p-10 lg:p-16 text-center">
+        <div v-reveal class="relative rounded-3xl overflow-hidden bg-gradient-to-br from-secondary to-secondary-active p-10 lg:p-16 text-center">
           <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle, white 1px, transparent 1px); background-size: 24px 24px;"></div>
           <div class="absolute top-[10%] left-[5%] w-[50px] h-[50px] opacity-30 bg-accent/50 rounded-full"></div>
           <div class="absolute right-[5%] bottom-[10%] w-10 h-10 opacity-15 bg-background rounded-lg rotate-[20deg]"></div>

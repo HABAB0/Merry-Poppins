@@ -18,7 +18,7 @@ const stats: StatItem[] = [
   <section class="py-16 lg:py-28 bg-background-dark overflow-hidden">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-20 items-center">
-        <div class="relative grid grid-cols-2 gap-3 lg:gap-4">
+        <div v-reveal="{ direction: 'left' }" class="relative grid grid-cols-2 gap-3 lg:gap-4">
           <img class="rounded-2xl overflow-hidden shadow-lg bg-border h-64 sm:h-80 lg:h-96 flex items-center justify-center text-muted-foreground" src="@/assets/images/kids-on-yard.png" alt="дети на площадке"/>
           <div class="flex flex-col gap-3 lg:gap-4 pt-6 lg:pt-8">
             <img class="rounded-2xl overflow-hidden shadow-lg bg-border h-36 sm:h-40 lg:h-48 flex items-center justify-center text-muted-foreground" src="@/assets/images/playing-kids.png" alt="играющие дети" />
@@ -29,7 +29,7 @@ const stats: StatItem[] = [
             <div class="text-xs opacity-80">на рынке образования</div>
           </div>
         </div>
-        <div class="flex flex-col gap-4 lg:gap-6">
+        <div v-reveal="{ direction: 'right', delay: 100 }" class="flex flex-col gap-4 lg:gap-6">
           <h2 class="text-3xl sm:text-4xl lg:text-5xl font-second font-black text-foreground leading-tight">
             Место, где дети <span class="text-primary">растут счастливыми</span>
           </h2>

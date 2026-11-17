@@ -55,7 +55,7 @@ const getImageUrl = (iconName: string): string => {
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-8 lg:gap-14">
 
-      <div class="flex flex-col items-center gap-3 lg:gap-4 text-center">
+      <div v-reveal class="flex flex-col items-center gap-3 lg:gap-4 text-center">
         <h2 class="text-3xl sm:text-4xl lg:text-5xl font-second font-black text-foreground">
           Всё для развития вашего <span class="text-primary">ребёнка</span>
         </h2>
@@ -68,6 +68,7 @@ const getImageUrl = (iconName: string): string => {
         <div
           v-for="(service, index) in services"
           :key="index"
+          v-reveal="{ delay: index * 80 }"
           class="group flex flex-col gap-4 p-4 lg:p-6 rounded-2xl border border-border bg-background hover:border-primary hover:shadow-lg hover:shadow-primary/20 transition-all duration-300 cursor-pointer"
         >
           <img class="w-12" :src="getImageUrl(service.icon)"  :alt="service.title">
@@ -80,7 +81,7 @@ const getImageUrl = (iconName: string): string => {
         </div>
       </div>
 
-      <div class="flex justify-center">
+      <div v-reveal="{ delay: 100 }" class="flex justify-center">
         <app-button variant="secondary" size="md" class="w-full sm:w-auto">
           Все услуги и цены
           <app-icon name="arrow-right" class="w-4 h-4" />

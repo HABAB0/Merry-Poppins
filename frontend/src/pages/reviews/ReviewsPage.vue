@@ -90,7 +90,7 @@ const submitReview = () => {
 
       <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid lg:grid-cols-2 gap-12 items-center">
-          <div class="flex flex-col gap-6">
+          <div v-reveal="{ direction: 'left' }" class="flex flex-col gap-6">
             <h1 class="text-4xl sm:text-5xl lg:text-6xl font-second font-black text-foreground leading-tight">
               Отзывы о <span class="text-primary">«Мери Поппинс»</span>
             </h1>
@@ -99,7 +99,7 @@ const submitReview = () => {
             </p>
           </div>
 
-          <div class="bg-background rounded-3xl border border-border shadow-lg p-8 lg:p-10">
+          <div v-reveal="{ direction: 'right', delay: 100 }" class="bg-background rounded-3xl border border-border shadow-lg p-8 lg:p-10">
             <div class="flex items-center gap-6 mb-8">
               <div class="text-center flex flex-col gap-2">
                 <div class="text-6xl font-second font-black text-primary">4.8</div>
@@ -129,7 +129,7 @@ const submitReview = () => {
 
     <section class="py-16 lg:py-24 bg-background">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-wrap items-center gap-3 mb-10">
+        <div v-reveal class="flex flex-wrap items-center gap-3 mb-10">
           <span class="text-sm font-semibold text-muted-foreground">Фильтр:</span>
           <app-button
             v-for="f in filters"
@@ -144,7 +144,7 @@ const submitReview = () => {
         </div>
 
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          <div v-for="review in reviews" :key="review.id" class="group flex flex-col h-full rounded-2xl border border-border bg-background p-6 hover:border-primary hover:shadow-lg hover:shadow-primary/20 transition-all duration-300">
+          <div v-for="(review, index) in reviews" :key="review.id" v-reveal="{ delay: index * 70 }" class="group flex flex-col h-full rounded-2xl border border-border bg-background p-6 hover:border-primary hover:shadow-lg hover:shadow-primary/20 transition-all duration-300">
             <div class="flex items-center gap-1 mb-4">
               <app-icon v-for="n in 5" :key="n" name="star" :class="n <= review.rating ? 'fill-accent text-accent' : 'text-muted-foreground/30'" class="w-4 h-4" />
               <div v-if="review.verified" class="ml-auto flex items-center gap-1 text-xs font-semibold text-success bg-success/10 px-2 py-0.5 rounded-full">
@@ -173,7 +173,7 @@ const submitReview = () => {
     <section id="write-review" class="py-20 lg:py-28 bg-muted">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-start">
-          <div class="lg:sticky lg:top-28 flex flex-col gap-6">
+          <div v-reveal="{ direction: 'left' }" class="lg:sticky lg:top-28 flex flex-col gap-6">
             <h2 class="text-3xl sm:text-4xl lg:text-5xl font-second font-black text-foreground leading-tight">
               Ваш <span class="text-primary">отзыв</span> важен для нас
             </h2>
@@ -207,7 +207,7 @@ const submitReview = () => {
             </div>
           </div>
 
-          <div class="bg-background rounded-3xl border-2 border-border shadow-lg p-8 lg:p-10 flex flex-col gap-6">
+          <div v-reveal="{ direction: 'right', delay: 100 }" class="bg-background rounded-3xl border-2 border-border shadow-lg p-8 lg:p-10 flex flex-col gap-6">
             <div class="flex flex-col gap-2">
               <h3 class="text-2xl font-second font-black text-foreground">Ваш отзыв</h3>
               <p class="text-sm text-muted-foreground">Расскажите о вашем опыте с нами</p>
