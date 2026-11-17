@@ -25,6 +25,8 @@ const DEFAULT_OPTIONS: Required<RevealOptions> = {
 
 const observers = new WeakMap<HTMLElement, IntersectionObserver>()
 const cleanupTimers = new WeakMap<HTMLElement, number>()
+/** Элементы, которые ещё ждут появления во viewport. */
+const pending = new WeakSet<HTMLElement>()
 
 function resolveOptions(value: RevealOptions | undefined): Required<RevealOptions> {
   return { ...DEFAULT_OPTIONS, ...value }
@@ -35,6 +37,13 @@ function prefersReducedMotion(): boolean {
     typeof window !== 'undefined' &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches
   )
+}
+
+function applyReveal(el: HTMLElement, options: Required<RevealOptions>) {
+  el.classList.add('reveal', `reveal--${options.direction}`)
+  el.style.setProperty('--reveal-delay', `${options.delay}ms`)
+  el.style.setProperty('--reveal-duration', `${options.duration}ms`)
+  el.style.setProperty('--reveal-distance', `${options.distance}px`)
 }
 
 function resetElement(el: HTMLElement, options: Required<RevealOptions>) {
@@ -53,24 +62,22 @@ function resetElement(el: HTMLElement, options: Required<RevealOptions>) {
  * <div v-reveal="{ direction: 'left', distance: 40 }">Слева</div>
  */
 export const vReveal: Directive<HTMLElement, RevealOptions | undefined> = {
-  created(el, binding: DirectiveBinding<RevealOptions | undefined>) {
+  // Именно beforeMount, а не created: Vue патчит атрибут class уже после
+  // created, и `el.className = '...'` стирает добавленные там классы.
+  beforeMount(el, binding: DirectiveBinding<RevealOptions | undefined>) {
     if (typeof window === 'undefined' || prefersReducedMotion()) return
 
-    const options = resolveOptions(binding.value)
-
-    el.classList.add('reveal', `reveal--${options.direction}`)
-    el.style.setProperty('--reveal-delay', `${options.delay}ms`)
-    el.style.setProperty('--reveal-duration', `${options.duration}ms`)
-    el.style.setProperty('--reveal-distance', `${options.distance}px`)
+    applyReveal(el, resolveOptions(binding.value))
+    pending.add(el)
   },
 
   mounted(el, binding: DirectiveBinding<RevealOptions | undefined>) {
-    if (typeof window === 'undefined' || prefersReducedMotion()) return
-    if (!el.classList.contains('reveal')) return
+    if (!pending.has(el)) return
 
     const options = resolveOptions(binding.value)
 
     if (!('IntersectionObserver' in window)) {
+      pending.delete(el)
       resetElement(el, options)
       return
     }
@@ -81,6 +88,7 @@ export const vReveal: Directive<HTMLElement, RevealOptions | undefined> = {
           if (!entry.isIntersecting) continue
 
           el.classList.add('reveal--visible')
+          pending.delete(el)
           observer.unobserve(el)
 
           // После завершения анимации убираем служебные классы, чтобы они
@@ -102,7 +110,16 @@ export const vReveal: Directive<HTMLElement, RevealOptions | undefined> = {
     observers.set(el, observer)
   },
 
+  // Если компонент перерисовался до появления, Vue снова перезапишет class —
+  // возвращаем служебные классы, чтобы блок не мигнул видимым.
+  updated(el, binding: DirectiveBinding<RevealOptions | undefined>) {
+    if (!pending.has(el)) return
+
+    applyReveal(el, resolveOptions(binding.value))
+  },
+
   unmounted(el) {
+    pending.delete(el)
     observers.get(el)?.disconnect()
     observers.delete(el)
 
