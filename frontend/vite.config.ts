@@ -22,7 +22,20 @@ export default defineConfig({
     vue(),
     vueDevTools(),
     tailwindcss(),
-    svgLoader(),
+    svgLoader({
+      svgoConfig: {
+        plugins: [
+          {
+            name: 'preset-default',
+            params: {
+              overrides: {
+                cleanupIds: false,
+              },
+            },
+          },
+        ],
+      },
+    }),
   ],
 
   resolve: {

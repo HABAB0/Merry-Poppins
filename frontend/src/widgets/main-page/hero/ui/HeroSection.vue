@@ -1,37 +1,45 @@
 <script setup lang="ts">
-
-import {AppButton, AppIcon} from "@/shared";
-import {BackgroundShapes} from "@/widgets/background-shapes";
+import { AppButton, AppIcon, Routes } from '@/shared'
+import { BackgroundShapes } from '@/widgets/background-shapes'
 </script>
 
 <template>
-  <section class="relative min-h-screen flex items-center overflow-hidden pt-16 lg:pt-20 bg-gradient-to-br from-primary/10 via-accent/10 to-secondary/10">
-    <background-shapes/>
+  <section
+    class="relative min-h-screen flex items-center overflow-hidden pt-16 lg:pt-20 bg-gradient-to-br from-primary/10 via-accent/10 to-secondary/10"
+  >
+    <background-shapes />
     <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-12 lg:py-20">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
         <div v-reveal class="flex flex-col gap-4 lg:gap-6">
-          <div class="flex items-center mr-auto justify-start gap-2 bg-primary/10 text-primary px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs sm:text-sm font-semibold">
-            <img class="max-w-6 sm:max-w-8" src="@/assets/images/medal-star.png" alt="медаль">
+          <div
+            class="flex items-center mr-auto justify-start gap-2 bg-primary/10 text-primary px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs sm:text-sm font-semibold"
+          >
+            <img class="max-w-6 sm:max-w-8" src="@/assets/images/medal-star.png" alt="медаль" />
             Добро пожаловать в нашу семью
           </div>
-          <h1 class="flex flex-col text-4xl sm:text-5xl lg:text-7xl font-second font-black text-foreground leading-tight">
-            Детский сад<br>
+          <h1
+            class="flex flex-col text-4xl sm:text-5xl lg:text-7xl font-second font-black text-foreground leading-tight"
+          >
+            Детский сад<br />
             <span class="text-primary">«Мери</span>
             <span class="text-secondary">Поппинс»</span>
           </h1>
           <p class="text-base sm:text-lg text-foreground/70 leading-relaxed max-w-lg">
-            Место, где каждый ребёнок раскрывает свой потенциал. Тёплая атмосфера, опытные педагоги и разнообразные программы развития.
+            Место, где каждый ребёнок раскрывает свой потенциал. Тёплая атмосфера, опытные педагоги
+            и разнообразные программы развития.
           </p>
           <div class="flex flex-col sm:flex-row gap-3 lg:gap-4">
             <app-button variant="primary" size="md" class="w-full sm:w-auto">
-              Записаться на экскурсию
-              <app-icon class="w-10" name="arrow-right"/>
+              <a href="#form">Записаться на экскурсию</a>
+              <app-icon class="w-10" name="arrow-right" />
             </app-button>
-            <app-button variant="secondary" size="md" class="w-full sm:w-auto">
+            <app-button :to="Routes.services" variant="secondary" size="md" class="w-full sm:w-auto">
               Наши услуги
             </app-button>
           </div>
-          <div class="grid grid-cols-3 w-full gap-2 sm:gap-4 text-center text-xs text-muted-foreground font-black">
+          <div
+            class="grid grid-cols-3 w-full gap-2 sm:gap-4 text-center text-xs text-muted-foreground font-black"
+          >
             <p class="statistics">
               <span class="text-xl sm:text-2xl text-primary">15+</span>
               лет работы
@@ -46,19 +54,34 @@ import {BackgroundShapes} from "@/widgets/background-shapes";
             </p>
           </div>
         </div>
-        <div v-reveal="{ direction: 'right', delay: 150 }" class="relative rounded-2xl lg:rounded-3xl shadow-2xl border-4 border-background">
-          <p class="absolute flex flex-col -top-3 -right-3 sm:-top-6 sm:-right-6 rounded-xl sm:rounded-2xl shadow-xl p-3 sm:p-4 bg-primary items-start text-background">
+        <div
+          v-reveal="{ direction: 'right', delay: 150 }"
+          class="relative rounded-2xl lg:rounded-3xl shadow-2xl border-4 border-background"
+        >
+          <p
+            class="absolute flex flex-col -top-3 -right-3 sm:-top-6 sm:-right-6 rounded-xl sm:rounded-2xl shadow-xl p-3 sm:p-4 bg-primary items-start text-background"
+          >
             <span class="text-lg sm:text-2xl font-black font-second">от 11000&#8381;</span>
             <span class="text-xs opacity-80">в месяц</span>
           </p>
-          <div class="absolute -bottom-3 -left-3 sm:-bottom-6 sm:-left-6 bg-background rounded-xl sm:rounded-2xl shadow-xl p-3 sm:p-4 flex items-center gap-2 sm:gap-3 border border-primary/10">
-            <img class="w-10 h-10 sm:w-12 sm:h-12 bg-primary/10 rounded-xl flex items-center justify-center" src="@/assets/images/cup.png" alt="кубок">
+          <div
+            class="absolute -bottom-3 -left-3 sm:-bottom-6 sm:-left-6 bg-background rounded-xl sm:rounded-2xl shadow-xl p-3 sm:p-4 flex items-center gap-2 sm:gap-3 border border-primary/10"
+          >
+            <img
+              class="w-10 h-10 sm:w-12 sm:h-12 bg-primary/10 rounded-xl flex items-center justify-center"
+              src="@/assets/images/cup.png"
+              alt="кубок"
+            />
             <p class="flex flex-col items-center text-xs text-muted-foreground">
               <span class="text-xs sm:text-sm font-bold text-foreground">Лучший сад 2024</span>
               по отзывам родителей
             </p>
           </div>
-          <img class="w-full h-64 sm:h-80 lg:h-full rounded-2xl lg:rounded-3xl object-cover" src="@/assets/images/kids-in-kindergarten.png" alt="дети в саду Мерри Поппинс">
+          <img
+            class="w-full h-64 sm:h-80 lg:h-full rounded-2xl lg:rounded-3xl object-cover"
+            src="@/assets/images/kids-in-kindergarten.png"
+            alt="дети в саду Мерри Поппинс"
+          />
         </div>
       </div>
     </div>
