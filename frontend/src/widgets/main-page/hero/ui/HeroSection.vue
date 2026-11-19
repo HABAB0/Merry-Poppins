@@ -29,11 +29,16 @@ import { BackgroundShapes } from '@/widgets/background-shapes'
             и разнообразные программы развития.
           </p>
           <div class="flex flex-col sm:flex-row gap-3 lg:gap-4">
-            <app-button variant="primary" size="md" class="w-full sm:w-auto">
-              <a href="#form">Записаться на экскурсию</a>
+            <app-button :to="'#form'" variant="primary" size="md" class="w-full sm:w-auto">
+              Записаться на экскурсию
               <app-icon class="w-10" name="arrow-right" />
             </app-button>
-            <app-button :to="Routes.services" variant="secondary" size="md" class="w-full sm:w-auto">
+            <app-button
+              :to="Routes.services"
+              variant="secondary"
+              size="md"
+              class="w-full sm:w-auto"
+            >
               Наши услуги
             </app-button>
           </div>

@@ -11,7 +11,7 @@ import {
 </script>
 
 <template>
-  <HeroSection />
+  <hero-section />
   <services-section />
   <price-section />
   <news-section />

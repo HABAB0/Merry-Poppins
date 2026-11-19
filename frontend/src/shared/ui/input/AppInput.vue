@@ -7,7 +7,7 @@ const slots = useSlots()
 
 interface Props {
   size?: InputVariants['size']
-  error?: InputVariants['error']
+  error?: string | boolean
   disabled?: boolean
   modelValue?: string
   type?: 'text' | 'email' | 'password' | 'tel' | 'number'
@@ -16,6 +16,7 @@ interface Props {
   id?: string
   autocomplete?: string
   leadingIcon?: string
+  required?: boolean
 }
 
 withDefaults(defineProps<Props>(), {
@@ -24,6 +25,8 @@ withDefaults(defineProps<Props>(), {
   disabled: false,
   size: 'md',
   error: false,
+  required: false,
+  error: undefined,
 })
 
 defineEmits<{
@@ -48,11 +51,54 @@ defineEmits<{
       :placeholder="placeholder"
       :disabled="disabled"
       :autocomplete="autocomplete"
-      :class="
-        inputVariants({ size, error, disabled, leading: !!leadingIcon, trailing: !!slots.trailing })
-      "
+      :required="required"
+      :error="error"
+      :class="[
+        error ? 'border-destructive focus:border-destructive focus:ring-destructive/20' : '',
+
+        inputVariants({
+          size,
+          disabled,
+          leading: !!leadingIcon,
+          trailing: !!slots.trailing,
+        }),
+      ]"
       @input="$emit('update:modelValue', ($event.target as HTMLInputElement).value)"
-    >
+    />
     <slot name="trailing" />
   </div>
+  <transition
+    name="errorShow"
+    class="text-primary-orange pl-5 text-xs transition duration-500 pb-2"
+  >
+    <p class="text-destructive" v-if="error">
+      {{ error }}
+    </p>
+  </transition>
 </template>
+
+<style lang="scss" scoped>
+.errorShow-enter-active {
+  max-height: 15px;
+  transition: 0.2s ease-in-out;
+  transform: translateY(15px);
+}
+.errorShow-enter-from {
+  max-height: 0;
+  padding-bottom: 0;
+  opacity: 0;
+  transform: translateY(10px);
+}
+.errorShow-leave-active {
+  max-height: 15px;
+  padding-bottom: 8px;
+  transition: 0.5s ease-in-out;
+}
+.errorShow-leave-to {
+  max-height: 0;
+  padding-bottom: 0;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: 0.3s;
+}
+</style>
