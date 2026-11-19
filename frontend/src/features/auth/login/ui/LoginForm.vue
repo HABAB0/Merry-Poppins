@@ -108,7 +108,7 @@ const submit = () => {
           :size="18"
         />
       </app-button>
-
+      <p>{{ errors }}</p>
       <p
         class="text-center text-sm font-semibold text-destructive"
       >

@@ -275,11 +275,6 @@ const handleSubmit = () => {
           v-reveal="{ direction: 'left' }"
           class="flex flex-col gap-6"
         >
-          <div
-            class="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full text-sm font-semibold w-fit"
-          >
-            📋 Записаться
-          </div>
           <h2
             class="text-3xl sm:text-4xl lg:text-5xl font-second font-black text-foreground leading-tight"
           >
