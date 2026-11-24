@@ -9,6 +9,8 @@ use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
@@ -27,6 +29,22 @@ class User extends Authenticatable
     public function role(): BelongsTo
     {
         return $this->belongsTo(Role::class);
+    }
+
+    /**
+     * @return BelongsToMany<Kid, $this>
+     */
+    public function kids(): BelongsToMany
+    {
+        return $this->belongsToMany(Kid::class, 'user_kids');
+    }
+
+    /**
+     * @return HasMany<Commentary, $this>
+     */
+    public function commentaries(): HasMany
+    {
+        return $this->hasMany(Commentary::class);
     }
 
     /**
