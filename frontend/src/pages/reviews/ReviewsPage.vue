@@ -1,72 +1,60 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-import {AppButton, AppIcon} from "@/shared";
-import {BackgroundShapes} from "@/widgets/background-shapes";
+import { computed, ref } from 'vue'
+import { AppButton, AppIcon } from '@/shared'
+import { BackgroundShapes } from '@/widgets/background-shapes'
 
-const ratingDistribution = [
-  { stars: 5, count: 42, width: '87%' },
-  { stars: 4, count: 5, width: '10%' },
-  { stars: 3, count: 1, width: '2%' },
-  { stars: 2, count: 0, width: '0%' },
-  { stars: 1, count: 1, width: '1%' }
-]
+interface Review {
+  id: number
+  author: string
+  date: string
+  rating: number
+  text: string
+}
 
-const reviews = [
+const reviews = ref<Review[]>([
   {
     id: 1,
     author: 'Олег',
     date: '3 октября 2024',
     rating: 5,
-    verified: true,
     text: 'Мы с женой ходим в детский сад с 12 месяцев, с октября 2020. В сад попали случайно — друзья посоветовали другой сад. За время посещения нам всё очень нравилось, хотя иногда бывали замечания. С радостью с сада, идёт вместе. Всем рекомендуем этот сад.',
-    avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&h=80&fit=crop&auto=format'
   },
   {
     id: 2,
     author: 'Инна',
     date: '15 сентября 2024',
     rating: 5,
-    verified: true,
     text: 'Мой ребёнок уже 2 месяца посещает детский сад. Очень нравится. С 2 лет с занятиями: в группе с воспитателем несколько занятий — с ними занимаются и с развитием чтения. Разнообразные занятия и хорошая кормёжка, помогли раскрыться моему ребёнку. Я рада, что нашла этот сад.',
-    avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop&auto=format'
   },
   {
     id: 3,
     author: 'Анжелика',
     date: '1 сентября 2024',
     rating: 5,
-    verified: true,
     text: 'Я забираю каждого ребёнка довольной и счастливой. У нас в группе постоянно проводятся мероприятия. Я часто отправляю дочку в Большой, помогу Насте Максимовой в образовательный и культурный центр. Своё уже, что ты занимаешься любимым делом!',
-    avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=80&h=80&fit=crop&auto=format'
   },
   {
     id: 4,
     author: 'Дмитрий',
     date: '20 августа 2024',
     rating: 5,
-    verified: false,
     text: 'Очень доволен выбором детского сада. Дочка ходит с удовольствием, развивается на глазах. Педагоги внимательные и любящие детей. Рекомендую всем родителям!',
-    avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop&auto=format'
   },
   {
     id: 5,
     author: 'Марина',
     date: '5 августа 2024',
     rating: 5,
-    verified: true,
     text: 'Замечательный коллектив, чистота и порядок, вкусное питание. Сын с удовольствием идёт в сад каждый день. Особенно нравятся занятия по рисованию и хореография.',
-    avatar: 'https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=80&h=80&fit=crop&auto=format'
   },
   {
     id: 6,
     author: 'Сергей',
     date: '18 июля 2024',
     rating: 4,
-    verified: false,
     text: 'Хороший сад, хорошие воспитатели. Ребёнку нравится. Единственное — хотелось бы побольше кружков. В целом очень доволен.',
-    avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&fit=crop&auto=format'
-  }
-]
+  },
+])
 
 const filter = ref('Все отзывы')
 const filters = ['Все отзывы', '5 звёзд', '4 звезды', '3 звезды']
@@ -74,11 +62,50 @@ const filters = ['Все отзывы', '5 звёзд', '4 звезды', '3 з�
 const form = ref({
   name: '',
   rating: 0,
-  message: ''
+  message: '',
 })
 
+const totalReviews = computed(() => reviews.value.length)
+
+const filteredReviews = computed(() => {
+  if (filter.value === 'Все отзывы') return reviews.value
+
+  const stars = Number(filter.value.charAt(0))
+  return reviews.value.filter((review) => review.rating === stars)
+})
+
+const averageRating = computed(() => {
+  if (!totalReviews.value) return '0.0'
+
+  const total = reviews.value.reduce((sum, review) => sum + review.rating, 0)
+  return (total / totalReviews.value).toFixed(1)
+})
+
+const ratingDistribution = computed(() =>
+  [5, 4, 3, 2, 1].map((stars) => {
+    const count = reviews.value.filter((review) => review.rating === stars).length
+    const width = totalReviews.value ? `${(count / totalReviews.value) * 100}%` : '0%'
+
+    return { stars, count, width }
+  }),
+)
+
 const submitReview = () => {
-  console.log('Review submitted:', form.value)
+  if (!form.value.rating) return
+
+  reviews.value.unshift({
+    id: Date.now(),
+    author: form.value.name,
+    date: 'только что',
+    rating: form.value.rating,
+    text: form.value.message,
+  })
+
+  form.value = { name: '', rating: 0, message: '' }
+}
+
+const scrollToReviewForm = () => {
+  document.getElementById('write-review')?.scrollIntoView({ behavior: 'smooth' })
 }
 </script>
 
@@ -108,7 +135,7 @@ const submitReview = () => {
             <div class="flex items-center gap-6 mb-8">
               <div class="text-center flex flex-col gap-2">
                 <div class="text-6xl font-second font-black text-primary">
-                  4.8
+                  {{ averageRating }}
                 </div>
                 <div class="flex items-center justify-center gap-0.5">
                   <app-icon
@@ -119,7 +146,7 @@ const submitReview = () => {
                   />
                 </div>
                 <div class="text-xs text-muted-foreground">
-                  49 отзывов
+                  {{ totalReviews }} отзывов
                 </div>
               </div>
               <div class="flex-1 flex flex-col gap-2">
@@ -146,6 +173,7 @@ const submitReview = () => {
             <app-button
               variant="primary"
               size="md-block"
+              @click="scrollToReviewForm"
             >
               Написать отзыв
             </app-button>
@@ -175,7 +203,7 @@ const submitReview = () => {
 
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           <div
-            v-for="(review, index) in reviews"
+            v-for="(review, index) in filteredReviews"
             :key="review.id"
             v-reveal="{ delay: index * 70 }"
             class="group flex flex-col h-full rounded-2xl border border-border bg-background p-6 hover:border-primary hover:shadow-lg hover:shadow-primary/20 transition-all duration-300"
@@ -199,19 +227,12 @@ const submitReview = () => {
             >
               Читать полностью →
             </app-button>
-            <div class="mt-5 pt-4 border-t border-border flex items-center gap-3">
-              <img
-                :src="review.avatar"
-                :alt="review.author"
-                class="w-10 h-10 rounded-full object-cover border-2 border-border"
-              >
-              <div class="flex flex-col gap-0.5">
-                <div class="text-sm font-bold text-foreground">
-                  {{ review.author }}
-                </div>
-                <div class="text-xs text-muted-foreground">
-                  {{ review.date }}
-                </div>
+            <div class="pt-4 border-t border-border flex flex-col gap-0.5">
+              <div class="text-sm font-bold text-foreground">
+                {{ review.author }}
+              </div>
+              <div class="text-xs text-muted-foreground">
+                {{ review.date }}
               </div>
             </div>
           </div>
@@ -241,7 +262,7 @@ const submitReview = () => {
                   ⭐
                 </div>
                 <div class="text-xl font-second font-black text-primary">
-                  4.9
+                  {{ averageRating }}
                 </div>
                 <div class="text-xs text-muted-foreground">
                   средний балл
@@ -252,7 +273,7 @@ const submitReview = () => {
                   💬
                 </div>
                 <div class="text-xl font-second font-black text-primary">
-                  49
+                  {{ totalReviews }}
                 </div>
                 <div class="text-xs text-muted-foreground">
                   отзывов
@@ -361,10 +382,6 @@ const submitReview = () => {
               >
                 Отправить отзыв
               </app-button>
-
-              <p class="text-xs text-muted-foreground text-center">
-                Все отзывы проходят модерацию перед публикацией
-              </p>
             </form>
           </div>
         </div>

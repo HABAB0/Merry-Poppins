@@ -11,8 +11,17 @@ return new class extends Migration
      */
     public function up(): void
     {
+        Schema::create('worker_statuses', function (Blueprint $table) {
+            $table->id()->primary();
+            $table->string('name');
+        });
+
         Schema::create('workers', function (Blueprint $table) {
             $table->uuid('id')->primary();
+
+            $table->foreignId('status_id')
+                ->constrained('worker_statuses')
+                ->restrictOnDelete();
 
             $table->string('name');
             $table->string('surname');

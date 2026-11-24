@@ -5,13 +5,13 @@ export const buttonVariants = tv({
 
   variants: {
     variant: {
-      primary: 'bg-primary text-white hover:bg-orange-600 shadow-lg shadow-orange-200 hover:-translate-y-0.5',
+      primary: 'bg-primary text-white hover:bg-primary/90 shadow-lg shadow-primary/25 hover:-translate-y-0.5',
 
       secondary: 'bg-transparent border-2 border-secondary text-secondary hover:bg-secondary hover:text-white shadow-none',
 
       outline: 'bg-transparent border-2 border-border text-foreground hover:border-primary hover:text-primary shadow-none',
 
-      ghost: 'bg-transparent text-muted-foreground hover:bg-orange-50 hover:text-primary shadow-none',
+      ghost: 'bg-transparent text-muted-foreground hover:bg-primary/10 hover:text-primary shadow-none',
 
       link: 'bg-transparent text-secondary hover:text-primary p-0 h-auto shadow-none hover:-translate-y-0 underline-offset-4 hover:underline',
 

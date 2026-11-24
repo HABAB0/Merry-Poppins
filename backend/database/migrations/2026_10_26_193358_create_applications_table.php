@@ -11,8 +11,17 @@ return new class extends Migration
      */
     public function up(): void
     {
+        Schema::create('application_statuses', function (Blueprint $table) {
+            $table->id()->primary();
+            $table->string('name');
+        });
+
         Schema::create('applications', function (Blueprint $table) {
             $table->id()->primary();
+
+            $table->foreignId('status_id')
+                ->constrained('application_statuses')
+                ->restrictOnDelete();
 
             $table->string('name');
             $table->string('phone');

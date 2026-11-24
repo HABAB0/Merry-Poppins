@@ -26,7 +26,6 @@ withDefaults(defineProps<Props>(), {
   size: 'md',
   error: false,
   required: false,
-  error: undefined,
 })
 
 defineEmits<{
