@@ -1,13 +1,19 @@
 <script setup lang="ts">
-import { Link, router } from '@inertiajs/vue3'
-import { AppIcon, AppButton } from '@/shared'
-import { Routes } from '@/shared/lib'
+import { Link, router, usePage } from '@inertiajs/vue3'
+import { AppIcon, AppButton, Routes } from '@/shared'
 import { computed, ref } from 'vue'
 import { useWindowScroll } from '@vueuse/core'
 
+const page = usePage()
 const { y } = useWindowScroll()
 const menuOpen = ref(false)
 const isPageOnTop = computed(() => y.value === 0)
+const user = computed(() => page.props.auth.user)
+const isAuthenticated = computed(() => !!user.value)
+
+const logout = () => {
+  router.get('/logout')
+}
 </script>
 
 <template>
@@ -20,84 +26,51 @@ const isPageOnTop = computed(() => y.value === 0)
   >
     <div class="flex items-center gap-2 lg:gap-3">
       <Link :href="Routes.home">
-        <img
-          src="@/assets/images/logo.png"
-          alt="логотип"
-          class="w-20 lg:w-24"
-        >
+        <img src="@/assets/images/logo.png" alt="логотип" class="w-20 lg:w-24" />
       </Link>
       <Link
         :href="Routes.home"
         class="flex flex-col items-start font-semibold text-muted-foreground/70"
       >
-        <span class="text-lg lg:text-2xl font-second font-extrabold text-primary leading-tight">Мери Поппинс</span>
+        <span class="text-lg lg:text-2xl font-second font-extrabold text-primary leading-tight"
+          >Мери Поппинс</span
+        >
         <span class="text-xs lg:text-base hidden sm:block">детский сад</span>
       </Link>
     </div>
     <nav class="hidden lg:flex text-xl font-semibold text-foreground/70 gap-6">
-      <Link
-        :href="Routes.home"
-        class="text-foreground/70 link"
-      >
-        Главная
-      </Link>
-      <Link
-        :href="Routes.services"
-        class="text-foreground/70 link"
-      >
-        Услуги
-      </Link>
-      <Link
-        :href="Routes.news"
-        class="text-foreground/70 link"
-      >
-        Новости
-      </Link>
-      <Link
-        :href="Routes.reviews"
-        class="text-foreground/70 link"
-      >
-        Отзывы
-      </Link>
-      <Link
-        :href="Routes.aboutUs"
-        class="text-foreground/70 link"
-      >
-        О нас
-      </Link>
+      <Link :href="Routes.home" class="text-foreground/70 link"> Главная </Link>
+      <Link :href="Routes.services" class="text-foreground/70 link"> Услуги </Link>
+      <Link :href="Routes.news" class="text-foreground/70 link"> Новости </Link>
+      <Link :href="Routes.reviews" class="text-foreground/70 link"> Отзывы </Link>
+      <Link :href="Routes.aboutUs" class="text-foreground/70 link"> О нас </Link>
     </nav>
     <div class="flex items-center gap-2">
       <app-button
+        v-if="isAuthenticated"
+        variant="secondary"
+        size="sm-block"
+        class="px-3"
+        @click="logout"
+      >
+        <app-icon name="logout" size="20" />
+      </app-button>
+      <app-button
+        v-if="!isAuthenticated"
         class="hidden lg:flex"
         variant="secondary"
         size="sm"
         @click="router.visit(Routes.login)"
       >
-        <app-icon
-          class="w-3 lg:w-6"
-          name="profile"
-        />
+        <app-icon class="w-3 lg:w-6" name="profile" />
         Войти
       </app-button>
-      <app-button
-        class="hidden lg:flex"
-        variant="primary"
-        size="sm"
-      >
+      <app-button class="hidden lg:flex" variant="primary" size="sm">
         Записаться
-        <app-icon
-          class="w-4 lg:w-8"
-          name="arrow-right"
-        />
+        <app-icon class="w-4 lg:w-8" name="arrow-right" />
       </app-button>
-      <button
-        class="lg:hidden p-2"
-        @click="menuOpen = !menuOpen"
-      >
-        <app-icon
-          :name="menuOpen ? '' : 'menu'"
-          class="w-6 h-6 text-foreground"
-        />
+      <button class="lg:hidden p-2" @click="menuOpen = !menuOpen">
+        <app-icon :name="menuOpen ? '' : 'menu'" class="w-6 h-6 text-foreground" />
       </button>
     </div>
     <div
@@ -145,16 +118,14 @@ const isPageOnTop = computed(() => y.value === 0)
           variant="secondary"
           size="sm-block"
           class="lg:hidden"
-          @click="menuOpen = false; router.visit(Routes.login)"
+          @click="
+            menuOpen = false;
+            router.visit(Routes.login)
+          "
         >
           Войти
         </app-button>
-        <app-button
-          variant="primary"
-          size="sm-block"
-          class="lg:hidden"
-          @click="menuOpen = false"
-        >
+        <app-button variant="primary" size="sm-block" class="lg:hidden" @click="menuOpen = false">
           Записаться
         </app-button>
       </nav>

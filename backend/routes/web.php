@@ -81,3 +81,4 @@ Route::prefix('admin')->name('admin.')->group(function () {
 // Auth
 
 Route::post('/login', [AuthController::class, 'login']);
+Route::get('/logout', [AuthController::class, 'logout']);

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Auth;
 
+use App\Http\Actions\Auth\LogoutAction;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\User\LoginUserRequest;
 use Illuminate\Http\RedirectResponse;
@@ -25,10 +26,7 @@ class AuthController extends Controller
     }
     public function logout(): RedirectResponse
     {
-        Auth::logout();
-
-        request()->session()->invalidate();
-        request()->session()->regenerateToken();
+        LogoutAction::execute();
 
         return redirect('/');
     }
