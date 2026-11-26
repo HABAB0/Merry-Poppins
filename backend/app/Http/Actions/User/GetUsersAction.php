@@ -11,6 +11,6 @@ class GetUsersAction
      */
     public function execute()
     {
-        return User::all();
+        return User::with('role')->latest()->get();
     }
 }

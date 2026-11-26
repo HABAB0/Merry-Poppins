@@ -9,7 +9,7 @@ class DeleteUserAction
     /**
      * Create a new class instance.
      */
-    public function execute(int $id)
+    public function execute(string $id)
     {
         return User::destroy($id);
     }

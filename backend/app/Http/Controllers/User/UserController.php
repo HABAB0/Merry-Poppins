@@ -10,9 +10,10 @@ use App\Http\Actions\User\UpdateUserAction;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\User\CreateUserRequest;
 use App\Http\Requests\User\UpdateUserRequest;
+use App\Models\Role;
 use App\Models\User;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
+use Illuminate\Http\RedirectResponse;
 use Inertia\Inertia;
 
 class UserController extends Controller
@@ -26,31 +27,29 @@ class UserController extends Controller
 
         return Inertia::render('admin/UsersPage', [
             'users' => $users,
+            'roles' => Role::orderBy('name')->get(['id', 'name']),
         ]);
     }
+
     /**
      * Store a newly created resource in storage.
      */
-    public function create(CreateUserRequest $request, CreateUserAction $action): JsonResponse
+    public function create(CreateUserRequest $request, CreateUserAction $action): RedirectResponse
     {
-        $user= $action->execute($request->validated());
+        $action->execute($request->validated());
 
-        return response()->json([
-            'message' => 'Пользователь создан',
-            'user' => $user,
-        ], 201);
+        return redirect()->route('admin.users');
     }
 
     /**
      * Display the specified resource.
      */
-    public function show(User $user, GetUserAction $action)
+    public function show(User $user, GetUserAction $action): JsonResponse
     {
-        return Inertia::render('Admin/Users/Show', [
+        return response()->json([
             'user' => $action->execute($user),
         ]);
     }
-
 
     /**
      * Update the specified resource in storage.
@@ -59,24 +58,19 @@ class UserController extends Controller
         UpdateUserRequest $request,
         User $user,
         UpdateUserAction $action
-    ) {
+    ): RedirectResponse {
         $action->execute($user, $request->validated());
 
-        return response()->json([
-            'message' => 'Пользователь обновлён',
-            'user' => $user,
-        ]);
+        return redirect()->route('admin.users');
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function delete(DeleteUserAction $action, string $id): JsonResponse
+    public function delete(DeleteUserAction $action, string $id): RedirectResponse
     {
         $action->execute($id);
 
-        return response()->json([
-            'message' => 'Пользователь удалён',
-        ]);
+        return redirect()->route('admin.users');
     }
 }

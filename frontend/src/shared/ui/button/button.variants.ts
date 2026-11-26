@@ -7,6 +7,8 @@ export const buttonVariants = tv({
     variant: {
       primary: 'bg-primary text-white hover:bg-primary/90 shadow-lg shadow-primary/25 hover:-translate-y-0.5',
 
+      destructive: 'bg-destructive text-white hover:bg-destructive/90 shadow-lg shadow-destructive/25 hover:-translate-y-0.5',
+
       secondary: 'bg-transparent border-2 border-secondary text-secondary hover:bg-secondary hover:text-white shadow-none',
 
       outline: 'bg-transparent border-2 border-border text-foreground hover:border-primary hover:text-primary shadow-none',

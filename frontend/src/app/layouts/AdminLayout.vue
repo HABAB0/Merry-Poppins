@@ -7,6 +7,8 @@ const sidebarOpen = ref(false)
 
 <template>
   <div class="min-h-screen bg-muted/40 text-foreground">
+    <div id="modals" />
+
     <admin-sidebar
       :open="sidebarOpen"
       @close="sidebarOpen = false"

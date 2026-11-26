@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\User\UserController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -41,9 +42,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         return Inertia::render('admin/NewsPage');
     })->name('news');
 
-    Route::get('/users', function () {
-        return Inertia::render('admin/UsersPage');
-    })->name('users');
+    Route::get('/users', [UserController::class, 'index'])->name('users');
 
     Route::get('/reviews', function () {
         return Inertia::render('admin/ReviewsPage');
@@ -82,3 +81,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
 Route::post('/login', [AuthController::class, 'login']);
 Route::get('/logout', [AuthController::class, 'logout']);
+
+// Users
+
+Route::post('/admin/users', [UserController::class, 'create'])->name('admin.users.store');
+Route::get('/admin/users/{user}', [UserController::class, 'show'])->name('admin.users.show');
+Route::put('/admin/users/{user}', [UserController::class, 'update'])->name('admin.users.update');
+Route::delete('/admin/users/{user}', [UserController::class, 'delete'])->name('admin.users.delete');

@@ -23,12 +23,12 @@ class CreateUserRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'role_id' => ['required', 'uuid', 'exists:roles,id',],
-            'name' => ['required', 'string', 'max:255',],
-            'surname' => ['required', 'string', 'max:255',],
-            'patronymic' => ['nullable', 'string', 'max:255',],
-            'login' => ['required', 'string', 'min:6', 'max:255', 'unique:users,login',],
-            'email' => ['nullable', 'email', 'max:255', 'unique:users,email',],
+            'role_id' => ['required', 'uuid', 'exists:roles,id'],
+            'name' => ['required', 'string', 'max:255'],
+            'surname' => ['required', 'string', 'max:255'],
+            'patronymic' => ['nullable', 'string', 'max:255'],
+            'login' => ['required', 'string', 'min:6', 'max:255', 'unique:users,login'],
+            'email' => ['nullable', 'email', 'max:255', 'unique:users,email'],
             'password' => ['required', 'string', 'min:6'],
         ];
     }

@@ -11,6 +11,6 @@ class GetUserAction
      */
     public function execute(User $user): User
     {
-        return $user;
+        return $user->load('role');
     }
 }
