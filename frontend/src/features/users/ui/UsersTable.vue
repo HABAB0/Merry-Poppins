@@ -1,33 +1,61 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { ref, watch } from 'vue'
 import { router } from '@inertiajs/vue3'
+import { useDebounceFn } from '@vueuse/core'
 import {
   AppBadge,
   AppButton,
   AppIcon,
   AppInput,
+  inputVariants,
   useModal,
+  type Role,
   type User,
 } from '@/shared'
 import { AdminRoutes } from '@/shared/lib'
 import { AdminCard } from '@/widgets/admin-shell'
-import { filterUsers, formatDate, fullName, roleLabel } from '../model/format'
+import { formatDate, fullName, roleLabel } from '../model/format'
 import DeleteUserModal from './DeleteUserModal.vue'
 
-const props = defineProps<{ users: User[] }>()
+interface Props {
+  users: User[]
+  roles: Role[]
+  initialSearch?: string
+  initialRoleId?: string
+}
+
+const props = defineProps<Props>()
 
 const emit = defineEmits<{
   view: [user: User]
   edit: [user: User]
 }>()
 
-const search = ref('')
+const search = ref(props.initialSearch ?? '')
+const roleId = ref(props.initialRoleId ?? '')
 const pageError = ref('')
 const userToDelete = ref<User | null>(null)
 
 const { openModal } = useModal()
 
-const filteredRows = computed(() => filterUsers(props.users, search.value))
+const runSearch = useDebounceFn((value: string, role: string): void => {
+  pageError.value = ''
+
+  router.get(
+    AdminRoutes.users,
+    { search: value, role_id: role },
+    {
+      preserveState: true,
+      preserveScroll: true,
+      replace: true,
+      only: ['users', 'filters'],
+    },
+  )
+}, 300)
+
+watch([search, roleId], ([value, role]) => {
+  runSearch(value, role)
+})
 
 const requestDelete = (user: User): void => {
   userToDelete.value = user
@@ -58,13 +86,34 @@ const confirmDelete = (): void => {
     :padded="false"
   >
     <template #actions>
-      <div class="w-full sm:w-[240px]">
-        <app-input
-          v-model="search"
-          size="sm"
-          leading-icon="search"
-          placeholder="Поиск пользователя..."
-        />
+      <div class="flex w-full flex-col gap-2 sm:flex-row">
+        <div class="w-full sm:w-[240px]">
+          <app-input
+            v-model="search"
+            size="sm"
+            leading-icon="search"
+            placeholder="Поиск пользователя..."
+          />
+        </div>
+
+        <div class="w-full sm:w-[180px]">
+          <select
+            v-model="roleId"
+            :class="inputVariants({ size: 'sm' })"
+            aria-label="Фильтр по роли"
+          >
+            <option value="">
+              Все роли
+            </option>
+            <option
+              v-for="role in roles"
+              :key="role.id"
+              :value="role.id"
+            >
+              {{ roleLabel(role) }}
+            </option>
+          </select>
+        </div>
       </div>
     </template>
 
@@ -101,7 +150,7 @@ const confirmDelete = (): void => {
 
         <div>
           <div
-            v-for="user in filteredRows"
+            v-for="user in users"
             :key="user.id"
             class="grid grid-cols-5 items-center border-t border-border"
           >
@@ -170,7 +219,7 @@ const confirmDelete = (): void => {
 
     <div class="flex flex-col gap-2 px-5 py-3 sm:flex-row sm:items-center sm:justify-between">
       <p class="text-xs text-muted-foreground">
-        Показано {{ filteredRows.length }} из {{ users.length }} пользователей
+        Показано {{ users.length }} пользователей
       </p>
       <div class="flex items-center gap-2">
         <app-button

@@ -15,6 +15,7 @@ interface UsersPageProps extends App.PageProps {
   [key: string]: unknown
   users: App.Models.User[]
   roles: App.Models.Role[]
+  filters?: { search: string; role_id: string }
 }
 
 const page = usePage<UsersPageProps>()
@@ -84,6 +85,9 @@ const openShow = (user: App.Models.User): void => {
 
     <users-table
       :users="users"
+      :roles="roles"
+      :initial-search="page.props.filters?.search ?? ''"
+      :initial-role-id="page.props.filters?.role_id ?? ''"
       @view="openShow"
       @edit="openEdit"
     />

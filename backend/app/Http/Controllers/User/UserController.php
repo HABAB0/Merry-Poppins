@@ -5,7 +5,7 @@ namespace App\Http\Controllers\User;
 use App\Http\Actions\User\CreateUserAction;
 use App\Http\Actions\User\DeleteUserAction;
 use App\Http\Actions\User\GetUserAction;
-use App\Http\Actions\User\GetUsersAction;
+use App\Http\Actions\User\SearchUsersAction;
 use App\Http\Actions\User\UpdateUserAction;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\User\CreateUserRequest;
@@ -14,6 +14,7 @@ use App\Models\Role;
 use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Inertia\Inertia;
 
 class UserController extends Controller
@@ -21,13 +22,20 @@ class UserController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index(GetUsersAction $action)
+    public function index(Request $request, SearchUsersAction $action)
     {
-        $users = $action->execute();
+        $search = (string) $request->input('search', '');
+        $roleId = (string) $request->input('role_id', '');
+
+        $users = $action->execute($search, $roleId);
 
         return Inertia::render('admin/UsersPage', [
             'users' => $users,
             'roles' => Role::orderBy('name')->get(['id', 'name']),
+            'filters' => [
+                'search' => $search,
+                'role_id' => $roleId,
+            ],
         ]);
     }
 

@@ -18,14 +18,3 @@ export const formatDate = (value: string): string =>
     month: 'long',
     year: 'numeric',
   }).format(new Date(value))
-
-export const filterUsers = (users: User[], query: string): User[] => {
-  const search = query.trim().toLowerCase()
-  if (!search) return users
-
-  return users.filter((user) =>
-    [fullName(user), user.login, user.email ?? '', roleLabel(user.role)].some((value) =>
-      value.toLowerCase().includes(search),
-    ),
-  )
-}
