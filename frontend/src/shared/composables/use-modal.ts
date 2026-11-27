@@ -9,6 +9,8 @@ type Modal =
   | 'delete-review'
   | 'show-review'
   | 'application'
+  | 'kid'
+  | 'delete-kid'
 
 const currentModal = ref<Modal | null>(null)
 

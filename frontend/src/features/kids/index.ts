@@ -1,0 +1,5 @@
+export { default as DeleteKidModal } from './ui/DeleteKidModal.vue'
+export { default as KidModal } from './ui/KidModal.vue'
+export { default as KidsStats } from './ui/KidsStats.vue'
+export { default as KidsTable } from './ui/KidsTable.vue'
+export type { KidForm, KidModalMode } from './model/types'

@@ -3,6 +3,7 @@
 use App\Http\Controllers\Application\ApplicationController;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Commentary\CommentaryController;
+use App\Http\Controllers\Kid\KidController;
 use App\Http\Controllers\News\NewsController;
 use App\Http\Controllers\User\UserController;
 use Illuminate\Support\Facades\Route;
@@ -49,9 +50,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
     Route::get('/applications', [ApplicationController::class, 'index'])->name('applications');
 
-    Route::get('/kids', function () {
-        return Inertia::render('admin/KidsPage');
-    })->name('kids');
+    Route::get('/kids', [KidController::class, 'index'])->name('kids');
 
     Route::get('/groups', function () {
         return Inertia::render('admin/GroupsPage');
@@ -99,6 +98,13 @@ Route::post('/admin/applications', [ApplicationController::class, 'create'])->na
 Route::get('/admin/applications/{application}', [ApplicationController::class, 'show'])->name('admin.applications.show');
 Route::put('/admin/applications/{application}', [ApplicationController::class, 'update'])->name('admin.applications.update');
 Route::delete('/admin/applications/{application}', [ApplicationController::class, 'delete'])->name('admin.applications.delete');
+
+// Kids
+
+Route::post('/admin/kids', [KidController::class, 'create'])->name('admin.kids.store');
+Route::get('/admin/kids/{kid}', [KidController::class, 'show'])->name('admin.kids.show');
+Route::put('/admin/kids/{kid}', [KidController::class, 'update'])->name('admin.kids.update');
+Route::delete('/admin/kids/{kid}', [KidController::class, 'delete'])->name('admin.kids.delete');
 
 // Commentaries
 
