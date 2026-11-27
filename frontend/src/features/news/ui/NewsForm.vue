@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref } from 'vue'
-import { useForm } from '@inertiajs/vue3'
+import { router } from '@inertiajs/vue3'
+import { useForm } from 'vee-validate'
 import {
   AppButton,
   AppInput,
@@ -9,7 +10,7 @@ import {
   type News,
 } from '@/shared'
 import { AdminRoutes } from '@/shared/lib'
-import type { NewsForm as NewsFormData } from '../model/types'
+import { newsSchema, type NewsFormValues } from '../lib/validation'
 import CategoryMultiSelect from './CategoryMultiSelect.vue'
 
 interface Props {
@@ -24,26 +25,44 @@ const emit = defineEmits<{
   cancel: []
 }>()
 
-const form = useForm<NewsFormData>({
-  name: props.news?.name ?? '',
-  description: props.news?.description ?? '',
-  images: props.news?.images ?? '',
-  category_ids: props.news?.categories?.map((category) => category.id) ?? [],
-  image_file: null,
+const processing = ref(false)
+
+const { defineField, handleSubmit, errors, setErrors, setFieldValue } = useForm({
+  validationSchema: newsSchema,
+  initialValues: {
+    name: props.news?.name ?? '',
+    description: props.news?.description ?? '',
+    images: props.news?.images ?? '',
+    category_ids: props.news?.categories?.map((category) => category.id) ?? [],
+    image_file: null,
+  },
+})
+
+const [name, nameAttrs] = defineField('name')
+const [description, descriptionAttrs] = defineField('description')
+const [images, imagesAttrs] = defineField('images')
+const [category_ids] = defineField('category_ids')
+const [image_file] = defineField('image_file')
+
+const selectedCategoryIds = computed({
+  get: () => category_ids.value ?? [],
+  set: (value: number[]) => {
+    category_ids.value = value
+  },
 })
 
 const objectUrl = ref<string | null>(null)
 const previewUrl = ref<string | null>(null)
 
 const imageSrc = computed(() =>
-  form.image_file ? previewUrl.value : form.images || previewUrl.value,
+  image_file.value ? previewUrl.value : images.value || previewUrl.value,
 )
 
 const onImageChange = (event: Event): void => {
   const input = event.target as HTMLInputElement
   const file = input.files?.[0] ?? null
 
-  form.image_file = file
+  setFieldValue('image_file', file)
 
   if (objectUrl.value) {
     URL.revokeObjectURL(objectUrl.value)
@@ -54,8 +73,8 @@ const onImageChange = (event: Event): void => {
 }
 
 const clearImage = (): void => {
-  form.images = ''
-  form.image_file = null
+  setFieldValue('images', '')
+  setFieldValue('image_file', null)
   previewUrl.value = null
 
   if (objectUrl.value) {
@@ -64,28 +83,42 @@ const clearImage = (): void => {
   }
 }
 
-const submit = (): void => {
-  const options = {
-    preserveScroll: true,
-    onSuccess: () => emit('saved'),
+const buildPayload = (values: NewsFormValues): FormData => {
+  const payload = new FormData()
+
+  payload.append('name', values.name)
+  payload.append('description', values.description)
+  payload.append('images', values.images)
+
+  values.category_ids.forEach((id) => {
+    payload.append('category_ids[]', String(id))
+  })
+
+  if (values.image_file) {
+    payload.append('image_file', values.image_file)
   }
 
   if (props.news) {
-    const url = `${AdminRoutes.news}/${props.news.id}`
-
-    if (form.image_file) {
-      form
-        .transform((data) => ({ ...data, _method: 'PUT' }))
-        .post(url, options)
-      return
-    }
-
-    form.transform((data) => data).put(url, options)
-    return
+    payload.append('_method', 'PUT')
   }
 
-  form.post(AdminRoutes.news, options)
+  return payload
 }
+
+const submit = handleSubmit((values) => {
+  processing.value = true
+
+  const url = props.news ? `${AdminRoutes.news}/${props.news.id}` : AdminRoutes.news
+
+  router.post(url, buildPayload(values), {
+    preserveScroll: true,
+    onSuccess: () => emit('saved'),
+    onError: (serverErrors: Record<string, string>) => setErrors(serverErrors),
+    onFinish: () => {
+      processing.value = false
+    },
+  })
+})
 
 onBeforeUnmount(() => {
   if (objectUrl.value) {
@@ -108,9 +141,10 @@ onBeforeUnmount(() => {
       </label>
       <app-input
         id="news-name"
-        v-model="form.name"
+        v-model="name"
+        v-bind="nameAttrs"
         size="sm"
-        :error="form.errors.name"
+        :error="errors.name"
         placeholder="Заголовок новости"
       />
     </div>
@@ -124,18 +158,19 @@ onBeforeUnmount(() => {
       </label>
       <textarea
         id="news-description"
-        v-model="form.description"
+        v-model="description"
+        v-bind="descriptionAttrs"
         :class="[
-          inputVariants({ size: 'sm', error: !!form.errors.description }),
+          inputVariants({ size: 'sm', error: !!errors.description }),
           'h-auto min-h-28 py-2',
         ]"
         placeholder="Описание новости"
       />
       <p
-        v-if="form.errors.description"
+        v-if="errors.description"
         class="mt-1 text-xs text-destructive"
       >
-        {{ form.errors.description }}
+        {{ errors.description }}
       </p>
     </div>
 
@@ -148,15 +183,15 @@ onBeforeUnmount(() => {
       </label>
       <category-multi-select
         id="news-categories"
-        v-model="form.category_ids"
+        v-model="selectedCategoryIds"
         :categories="categories"
-        :error="form.errors.category_ids"
+        :error="errors.category_ids"
       />
       <p
-        v-if="form.errors.category_ids"
+        v-if="errors.category_ids"
         class="mt-1 text-xs text-destructive"
       >
-        {{ form.errors.category_ids }}
+        {{ errors.category_ids }}
       </p>
     </div>
 
@@ -171,7 +206,7 @@ onBeforeUnmount(() => {
       >
         <img
           :src="imageSrc"
-          :alt="form.name"
+          :alt="name"
           class="max-h-72 w-full object-contain"
         >
       </div>
@@ -187,16 +222,16 @@ onBeforeUnmount(() => {
         type="file"
         accept="image/*"
         :class="[
-          inputVariants({ size: 'sm', error: !!form.errors.image_file }),
+          inputVariants({ size: 'sm', error: !!errors.image_file }),
           'h-auto py-2 file:mr-3 file:rounded-lg file:border-0 file:bg-primary/10 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-primary',
         ]"
         @change="onImageChange"
       >
       <p
-        v-if="form.errors.image_file"
+        v-if="errors.image_file"
         class="mt-1 text-xs text-destructive"
       >
-        {{ form.errors.image_file }}
+        {{ errors.image_file }}
       </p>
 
       <div class="mt-3 flex flex-wrap items-center gap-3">
@@ -208,10 +243,11 @@ onBeforeUnmount(() => {
         </label>
         <app-input
           id="news-images"
-          v-model="form.images"
+          v-model="images"
+          v-bind="imagesAttrs"
           size="sm"
           class="max-w-md"
-          :error="form.errors.images"
+          :error="errors.images"
           placeholder="/images/news/..."
         />
         <app-button
@@ -225,10 +261,10 @@ onBeforeUnmount(() => {
         </app-button>
       </div>
       <p
-        v-if="form.errors.images"
+        v-if="errors.images"
         class="mt-1 text-xs text-destructive"
       >
-        {{ form.errors.images }}
+        {{ errors.images }}
       </p>
     </div>
 
@@ -236,7 +272,7 @@ onBeforeUnmount(() => {
       <app-button
         type="submit"
         size="sm"
-        :disabled="form.processing"
+        :disabled="processing"
       >
         Сохранить
       </app-button>

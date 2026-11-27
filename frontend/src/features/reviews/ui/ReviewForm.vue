@@ -1,8 +1,11 @@
 <script setup lang="ts">
-import { useForm } from '@inertiajs/vue3'
+import { ref } from 'vue'
+import { router } from '@inertiajs/vue3'
+import { useForm } from 'vee-validate'
 import { AppButton, inputVariants, type Commentary } from '@/shared'
 import { AdminRoutes } from '@/shared/lib'
-import type { ReviewAuthor, ReviewForm as ReviewFormData } from '../model/types'
+import { reviewSchema } from '../lib/validation'
+import type { ReviewAuthor } from '../model/types'
 
 interface Props {
   users: ReviewAuthor[]
@@ -16,28 +19,44 @@ const emit = defineEmits<{
   cancel: []
 }>()
 
-const form = useForm<ReviewFormData>({
-  user_id: props.commentary?.user_id
-    ?? props.users.find((user) => user.login === 'parent')?.id
-    ?? props.users[0]?.id
-    ?? '',
-  text: props.commentary?.text ?? '',
-  rating: props.commentary?.rating ?? 5,
+const processing = ref(false)
+
+const { defineField, handleSubmit, errors, setErrors } = useForm({
+  validationSchema: reviewSchema,
+  initialValues: {
+    user_id:
+      props.commentary?.user_id
+      ?? props.users.find((user) => user.login === 'parent')?.id
+      ?? props.users[0]?.id
+      ?? '',
+    text: props.commentary?.text ?? '',
+    rating: props.commentary?.rating ?? 5,
+  },
 })
 
-const submit = (): void => {
+const [user_id, userIdAttrs] = defineField('user_id')
+const [rating, ratingAttrs] = defineField('rating')
+const [text, textAttrs] = defineField('text')
+
+const submit = handleSubmit((values) => {
+  processing.value = true
+
   const options = {
     preserveScroll: true,
     onSuccess: () => emit('saved'),
+    onError: (serverErrors: Record<string, string>) => setErrors(serverErrors),
+    onFinish: () => {
+      processing.value = false
+    },
   }
 
   if (props.commentary) {
-    form.put(`${AdminRoutes.reviews}/${props.commentary.id}`, options)
+    router.put(`${AdminRoutes.reviews}/${props.commentary.id}`, values, options)
     return
   }
 
-  form.post(AdminRoutes.reviews, options)
-}
+  router.post(AdminRoutes.reviews, values, options)
+})
 </script>
 
 <template>
@@ -54,8 +73,9 @@ const submit = (): void => {
       </label>
       <select
         id="review-user"
-        v-model="form.user_id"
-        :class="inputVariants({ size: 'sm', error: !!form.errors.user_id })"
+        v-model="user_id"
+        v-bind="userIdAttrs"
+        :class="inputVariants({ size: 'sm', error: !!errors.user_id })"
       >
         <option
           v-for="user in users"
@@ -66,10 +86,10 @@ const submit = (): void => {
         </option>
       </select>
       <p
-        v-if="form.errors.user_id"
+        v-if="errors.user_id"
         class="mt-1 text-xs text-destructive"
       >
-        {{ form.errors.user_id }}
+        {{ errors.user_id }}
       </p>
       <p
         v-if="!users.length"
@@ -88,22 +108,23 @@ const submit = (): void => {
       </label>
       <select
         id="review-rating"
-        v-model.number="form.rating"
-        :class="inputVariants({ size: 'sm', error: !!form.errors.rating })"
+        v-model="rating"
+        v-bind="ratingAttrs"
+        :class="inputVariants({ size: 'sm', error: !!errors.rating })"
       >
         <option
-          v-for="rating in 5"
-          :key="rating"
-          :value="rating"
+          v-for="value in 5"
+          :key="value"
+          :value="value"
         >
-          {{ rating }} из 5
+          {{ value }} из 5
         </option>
       </select>
       <p
-        v-if="form.errors.rating"
+        v-if="errors.rating"
         class="mt-1 text-xs text-destructive"
       >
-        {{ form.errors.rating }}
+        {{ errors.rating }}
       </p>
     </div>
 
@@ -116,18 +137,19 @@ const submit = (): void => {
       </label>
       <textarea
         id="review-text"
-        v-model="form.text"
+        v-model="text"
+        v-bind="textAttrs"
         :class="[
-          inputVariants({ size: 'sm', error: !!form.errors.text }),
+          inputVariants({ size: 'sm', error: !!errors.text }),
           'h-auto min-h-32 py-2',
         ]"
         placeholder="Текст отзыва"
       />
       <p
-        v-if="form.errors.text"
+        v-if="errors.text"
         class="mt-1 text-xs text-destructive"
       >
-        {{ form.errors.text }}
+        {{ errors.text }}
       </p>
     </div>
 
@@ -135,7 +157,7 @@ const submit = (): void => {
       <app-button
         type="submit"
         size="sm"
-        :disabled="form.processing"
+        :disabled="processing"
       >
         Сохранить
       </app-button>

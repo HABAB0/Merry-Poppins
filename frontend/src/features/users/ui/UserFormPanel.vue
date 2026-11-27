@@ -1,9 +1,11 @@
 <script setup lang="ts">
-import { useForm } from '@inertiajs/vue3'
+import { computed, ref } from 'vue'
+import { router } from '@inertiajs/vue3'
+import { useForm } from 'vee-validate'
 import { AppButton, AppInput, inputVariants, type Role, type User } from '@/shared'
 import { AdminRoutes } from '@/shared/lib'
 import { roleLabel } from '../model/format'
-import type { UserForm } from '../model/types'
+import { userSchema } from '../lib/validation'
 import UserPanel from './UserPanel.vue'
 
 interface Props {
@@ -15,35 +17,54 @@ const props = defineProps<Props>()
 
 const emit = defineEmits<{ close: [] }>()
 
-const form = useForm<UserForm>({
-  role_id: props.user?.role_id ?? '',
-  name: props.user?.name ?? '',
-  surname: props.user?.surname ?? '',
-  patronymic: props.user?.patronymic ?? '',
-  login: props.user?.login ?? '',
-  email: props.user?.email ?? '',
-  password: '',
+const processing = ref(false)
+
+const { defineField, handleSubmit, errors, setErrors } = useForm({
+  validationSchema: computed(() => userSchema(Boolean(props.user))),
+  initialValues: {
+    role_id: props.user?.role_id ?? '',
+    name: props.user?.name ?? '',
+    surname: props.user?.surname ?? '',
+    patronymic: props.user?.patronymic ?? '',
+    login: props.user?.login ?? '',
+    email: props.user?.email ?? '',
+    password: '',
+  },
 })
 
-const submit = (): void => {
-  form.transform((data) => {
-    const payload: Record<string, string> = { ...data }
-    if (props.user && !payload.password) delete payload.password
-    return payload
-  })
+const [role_id, roleAttrs] = defineField('role_id')
+const [login, loginAttrs] = defineField('login')
+const [name, nameAttrs] = defineField('name')
+const [surname, surnameAttrs] = defineField('surname')
+const [patronymic, patronymicAttrs] = defineField('patronymic')
+const [email, emailAttrs] = defineField('email')
+const [password, passwordAttrs] = defineField('password')
+
+const submit = handleSubmit((values) => {
+  const payload: Record<string, string> = { ...values }
+
+  if (props.user && !payload.password) {
+    delete payload.password
+  }
+
+  processing.value = true
 
   const options = {
     preserveScroll: true,
     onSuccess: () => emit('close'),
+    onError: (serverErrors: Record<string, string>) => setErrors(serverErrors),
+    onFinish: () => {
+      processing.value = false
+    },
   }
 
   if (props.user) {
-    form.put(`${AdminRoutes.users}/${props.user.id}`, options)
+    router.put(`${AdminRoutes.users}/${props.user.id}`, payload, options)
     return
   }
 
-  form.post(AdminRoutes.users, options)
-}
+  router.post(AdminRoutes.users, payload, options)
+})
 </script>
 
 <template>
@@ -65,9 +86,9 @@ const submit = (): void => {
         </label>
         <select
           id="user-role"
-          :value="form.role_id"
-          :class="inputVariants({ size: 'sm', error: !!form.errors.role_id })"
-          @change="form.role_id = ($event.target as HTMLSelectElement).value"
+          v-model="role_id"
+          v-bind="roleAttrs"
+          :class="inputVariants({ size: 'sm', error: !!errors.role_id })"
         >
           <option
             value=""
@@ -84,10 +105,10 @@ const submit = (): void => {
           </option>
         </select>
         <p
-          v-if="form.errors.role_id"
+          v-if="errors.role_id"
           class="mt-1 text-xs text-destructive"
         >
-          {{ form.errors.role_id }}
+          {{ errors.role_id }}
         </p>
       </div>
 
@@ -100,9 +121,10 @@ const submit = (): void => {
         </label>
         <app-input
           id="user-login"
-          v-model="form.login"
+          v-model="login"
+          v-bind="loginAttrs"
           size="sm"
-          :error="form.errors.login"
+          :error="errors.login"
           placeholder="Логин"
         />
       </div>
@@ -116,9 +138,10 @@ const submit = (): void => {
         </label>
         <app-input
           id="user-name"
-          v-model="form.name"
+          v-model="name"
+          v-bind="nameAttrs"
           size="sm"
-          :error="form.errors.name"
+          :error="errors.name"
           placeholder="Имя"
         />
       </div>
@@ -132,9 +155,10 @@ const submit = (): void => {
         </label>
         <app-input
           id="user-surname"
-          v-model="form.surname"
+          v-model="surname"
+          v-bind="surnameAttrs"
           size="sm"
-          :error="form.errors.surname"
+          :error="errors.surname"
           placeholder="Фамилия"
         />
       </div>
@@ -148,9 +172,10 @@ const submit = (): void => {
         </label>
         <app-input
           id="user-patronymic"
-          v-model="form.patronymic"
+          v-model="patronymic"
+          v-bind="patronymicAttrs"
           size="sm"
-          :error="form.errors.patronymic"
+          :error="errors.patronymic"
           placeholder="Необязательно"
         />
       </div>
@@ -164,10 +189,11 @@ const submit = (): void => {
         </label>
         <app-input
           id="user-email"
-          v-model="form.email"
+          v-model="email"
+          v-bind="emailAttrs"
           type="email"
           size="sm"
-          :error="form.errors.email"
+          :error="errors.email"
           placeholder="Необязательно"
         />
       </div>
@@ -181,10 +207,11 @@ const submit = (): void => {
         </label>
         <app-input
           id="user-password"
-          v-model="form.password"
+          v-model="password"
+          v-bind="passwordAttrs"
           type="password"
           size="sm"
-          :error="form.errors.password"
+          :error="errors.password"
           :placeholder="user ? 'Оставьте пустым, чтобы не менять' : 'Пароль'"
         />
       </div>
@@ -193,7 +220,7 @@ const submit = (): void => {
         <app-button
           type="submit"
           size="sm"
-          :disabled="form.processing"
+          :disabled="processing"
         >
           Сохранить
         </app-button>

@@ -1,5 +1,7 @@
 <script setup lang="ts">
-import { useForm } from '@inertiajs/vue3'
+import { ref } from 'vue'
+import { router } from '@inertiajs/vue3'
+import { useForm } from 'vee-validate'
 import {
   AppButton,
   AppInput,
@@ -9,7 +11,7 @@ import {
 } from '@/shared'
 import { AdminRoutes } from '@/shared/lib'
 import { applicationStatusValue, statusLabel } from '../model/format'
-import type { ApplicationForm as ApplicationFormData } from '../model/types'
+import { applicationSchema } from '../lib/validation'
 
 interface Props {
   statuses: ApplicationStatus[]
@@ -23,26 +25,42 @@ const emit = defineEmits<{
   cancel: []
 }>()
 
-const form = useForm<ApplicationFormData>({
-  name: props.application?.name ?? '',
-  phone: props.application?.phone ?? '',
-  comment: props.application?.comment ?? '',
-  status: applicationStatusValue(props.application?.status ?? 'new'),
+const processing = ref(false)
+
+const { defineField, handleSubmit, errors, setErrors } = useForm({
+  validationSchema: applicationSchema,
+  initialValues: {
+    name: props.application?.name ?? '',
+    phone: props.application?.phone ?? '',
+    comment: props.application?.comment ?? '',
+    status: applicationStatusValue(props.application?.status ?? 'new'),
+  },
 })
 
-const submit = (): void => {
+const [name, nameAttrs] = defineField('name')
+const [phone, phoneAttrs] = defineField('phone')
+const [comment, commentAttrs] = defineField('comment')
+const [status, statusAttrs] = defineField('status')
+
+const submit = handleSubmit((values) => {
+  processing.value = true
+
   const options = {
     preserveScroll: true,
     onSuccess: () => emit('saved'),
+    onError: (serverErrors: Record<string, string>) => setErrors(serverErrors),
+    onFinish: () => {
+      processing.value = false
+    },
   }
 
   if (props.application) {
-    form.put(`${AdminRoutes.applications}/${props.application.id}`, options)
+    router.put(`${AdminRoutes.applications}/${props.application.id}`, values, options)
     return
   }
 
-  form.post(AdminRoutes.applications, options)
-}
+  router.post(AdminRoutes.applications, values, options)
+})
 </script>
 
 <template>
@@ -59,9 +77,10 @@ const submit = (): void => {
       </label>
       <app-input
         id="application-name"
-        v-model="form.name"
+        v-model="name"
+        v-bind="nameAttrs"
         size="sm"
-        :error="form.errors.name"
+        :error="errors.name"
         placeholder="Имя и фамилия"
       />
     </div>
@@ -75,9 +94,10 @@ const submit = (): void => {
       </label>
       <app-input
         id="application-phone"
-        v-model="form.phone"
+        v-model="phone"
+        v-bind="phoneAttrs"
         size="sm"
-        :error="form.errors.phone"
+        :error="errors.phone"
         placeholder="+7 (999) 000-00-00"
       />
     </div>
@@ -91,23 +111,23 @@ const submit = (): void => {
       </label>
       <select
         id="application-status"
-        :value="form.status"
-        :class="inputVariants({ size: 'sm', error: !!form.errors.status })"
-        @change="form.status = applicationStatusValue(($event.target as HTMLSelectElement).value)"
+        v-model="status"
+        v-bind="statusAttrs"
+        :class="inputVariants({ size: 'sm', error: !!errors.status })"
       >
         <option
-          v-for="status in statuses"
-          :key="status.id"
-          :value="applicationStatusValue(status.name)"
+          v-for="item in statuses"
+          :key="item.id"
+          :value="applicationStatusValue(item.name)"
         >
-          {{ statusLabel(status.name) }}
+          {{ statusLabel(item.name) }}
         </option>
       </select>
       <p
-        v-if="form.errors.status"
+        v-if="errors.status"
         class="mt-1 text-xs text-destructive"
       >
-        {{ form.errors.status }}
+        {{ errors.status }}
       </p>
     </div>
 
@@ -120,18 +140,19 @@ const submit = (): void => {
       </label>
       <textarea
         id="application-comment"
-        v-model="form.comment"
+        v-model="comment"
+        v-bind="commentAttrs"
         :class="[
-          inputVariants({ size: 'sm', error: !!form.errors.comment }),
+          inputVariants({ size: 'sm', error: !!errors.comment }),
           'h-auto min-h-32 py-2',
         ]"
         placeholder="Комментарий к заявке"
       />
       <p
-        v-if="form.errors.comment"
+        v-if="errors.comment"
         class="mt-1 text-xs text-destructive"
       >
-        {{ form.errors.comment }}
+        {{ errors.comment }}
       </p>
     </div>
 
@@ -139,7 +160,7 @@ const submit = (): void => {
       <app-button
         type="submit"
         size="sm"
-        :disabled="form.processing"
+        :disabled="processing"
       >
         Сохранить
       </app-button>

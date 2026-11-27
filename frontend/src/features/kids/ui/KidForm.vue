@@ -1,5 +1,7 @@
 <script setup lang="ts">
-import { useForm } from '@inertiajs/vue3'
+import { ref } from 'vue'
+import { router } from '@inertiajs/vue3'
+import { useForm } from 'vee-validate'
 import {
   AppButton,
   AppInput,
@@ -11,7 +13,7 @@ import {
 } from '@/shared'
 import { AdminRoutes } from '@/shared/lib'
 import { userFullName } from '../model/format'
-import type { KidForm as KidFormData } from '../model/types'
+import { kidSchema } from '../lib/validation'
 
 interface Props {
   groups: Group[]
@@ -27,30 +29,49 @@ const emit = defineEmits<{
   cancel: []
 }>()
 
-const form = useForm<KidFormData>({
-  group_id: props.kid?.group_id != null ? String(props.kid.group_id) : null,
-  pricing_plans_id:
-    props.kid?.pricing_plans_id != null ? String(props.kid.pricing_plans_id) : null,
-  name: props.kid?.name ?? '',
-  surname: props.kid?.surname ?? '',
-  patronymic: props.kid?.patronymic ?? '',
-  birth_date: props.kid?.birth_date ?? '',
-  user_ids: props.kid?.users?.map((user) => user.id) ?? [],
+const processing = ref(false)
+
+const { defineField, handleSubmit, errors, setErrors } = useForm({
+  validationSchema: kidSchema,
+  initialValues: {
+    group_id: props.kid?.group_id != null ? String(props.kid.group_id) : null,
+    pricing_plans_id:
+      props.kid?.pricing_plans_id != null ? String(props.kid.pricing_plans_id) : null,
+    name: props.kid?.name ?? '',
+    surname: props.kid?.surname ?? '',
+    patronymic: props.kid?.patronymic ?? '',
+    birth_date: props.kid?.birth_date ?? '',
+    user_ids: props.kid?.users?.map((user) => user.id) ?? [],
+  },
 })
 
-const submit = (): void => {
+const [name, nameAttrs] = defineField('name')
+const [surname, surnameAttrs] = defineField('surname')
+const [patronymic, patronymicAttrs] = defineField('patronymic')
+const [birth_date, birthDateAttrs] = defineField('birth_date')
+const [group_id, groupAttrs] = defineField('group_id')
+const [pricing_plans_id, pricingPlanAttrs] = defineField('pricing_plans_id')
+const [user_ids, userIdsAttrs] = defineField('user_ids')
+
+const submit = handleSubmit((values) => {
+  processing.value = true
+
   const options = {
     preserveScroll: true,
     onSuccess: () => emit('saved'),
+    onError: (serverErrors: Record<string, string>) => setErrors(serverErrors),
+    onFinish: () => {
+      processing.value = false
+    },
   }
 
   if (props.kid) {
-    form.put(`${AdminRoutes.kids}/${props.kid.id}`, options)
+    router.put(`${AdminRoutes.kids}/${props.kid.id}`, values, options)
     return
   }
 
-  form.post(AdminRoutes.kids, options)
-}
+  router.post(AdminRoutes.kids, values, options)
+})
 </script>
 
 <template>
@@ -67,9 +88,10 @@ const submit = (): void => {
       </label>
       <app-input
         id="kid-name"
-        v-model="form.name"
+        v-model="name"
+        v-bind="nameAttrs"
         size="sm"
-        :error="form.errors.name"
+        :error="errors.name"
         placeholder="Имя"
       />
     </div>
@@ -83,9 +105,10 @@ const submit = (): void => {
       </label>
       <app-input
         id="kid-surname"
-        v-model="form.surname"
+        v-model="surname"
+        v-bind="surnameAttrs"
         size="sm"
-        :error="form.errors.surname"
+        :error="errors.surname"
         placeholder="Фамилия"
       />
     </div>
@@ -99,9 +122,10 @@ const submit = (): void => {
       </label>
       <app-input
         id="kid-patronymic"
-        v-model="form.patronymic"
+        v-model="patronymic"
+        v-bind="patronymicAttrs"
         size="sm"
-        :error="form.errors.patronymic"
+        :error="errors.patronymic"
         placeholder="Необязательно"
       />
     </div>
@@ -115,16 +139,16 @@ const submit = (): void => {
       </label>
       <input
         id="kid-birth-date"
-        :value="form.birth_date"
-        :class="inputVariants({ size: 'sm', error: !!form.errors.birth_date })"
+        v-model="birth_date"
+        v-bind="birthDateAttrs"
+        :class="inputVariants({ size: 'sm', error: !!errors.birth_date })"
         type="date"
-        @input="form.birth_date = ($event.target as HTMLInputElement).value"
       >
       <p
-        v-if="form.errors.birth_date"
+        v-if="errors.birth_date"
         class="mt-1 text-xs text-destructive"
       >
-        {{ form.errors.birth_date }}
+        {{ errors.birth_date }}
       </p>
     </div>
 
@@ -137,9 +161,9 @@ const submit = (): void => {
       </label>
       <select
         id="kid-group"
-        :value="form.group_id ?? ''"
-        :class="inputVariants({ size: 'sm', error: !!form.errors.group_id })"
-        @change="form.group_id = ($event.target as HTMLSelectElement).value || null"
+        v-model="group_id"
+        v-bind="groupAttrs"
+        :class="inputVariants({ size: 'sm', error: !!errors.group_id })"
       >
         <option value="">
           Без группы
@@ -147,16 +171,16 @@ const submit = (): void => {
         <option
           v-for="group in groups"
           :key="group.id"
-          :value="group.id"
+          :value="String(group.id)"
         >
           {{ group.name }}
         </option>
       </select>
       <p
-        v-if="form.errors.group_id"
+        v-if="errors.group_id"
         class="mt-1 text-xs text-destructive"
       >
-        {{ form.errors.group_id }}
+        {{ errors.group_id }}
       </p>
     </div>
 
@@ -169,11 +193,9 @@ const submit = (): void => {
       </label>
       <select
         id="kid-plan"
-        :value="form.pricing_plans_id ?? ''"
-        :class="inputVariants({ size: 'sm', error: !!form.errors.pricing_plans_id })"
-        @change="
-          form.pricing_plans_id = ($event.target as HTMLSelectElement).value || null
-        "
+        v-model="pricing_plans_id"
+        v-bind="pricingPlanAttrs"
+        :class="inputVariants({ size: 'sm', error: !!errors.pricing_plans_id })"
       >
         <option value="">
           Без тарифа
@@ -181,16 +203,16 @@ const submit = (): void => {
         <option
           v-for="plan in pricingPlans"
           :key="plan.id"
-          :value="plan.id"
+          :value="String(plan.id)"
         >
           {{ plan.name }}
         </option>
       </select>
       <p
-        v-if="form.errors.pricing_plans_id"
+        v-if="errors.pricing_plans_id"
         class="mt-1 text-xs text-destructive"
       >
-        {{ form.errors.pricing_plans_id }}
+        {{ errors.pricing_plans_id }}
       </p>
     </div>
 
@@ -203,10 +225,11 @@ const submit = (): void => {
       </label>
       <select
         id="kid-parents"
-        v-model="form.user_ids"
+        v-model="user_ids"
+        v-bind="userIdsAttrs"
         multiple
         :class="[
-          inputVariants({ size: 'sm', error: !!form.errors.user_ids }),
+          inputVariants({ size: 'sm', error: !!errors.user_ids }),
           'h-auto min-h-28 py-2',
         ]"
       >
@@ -219,10 +242,10 @@ const submit = (): void => {
         </option>
       </select>
       <p
-        v-if="form.errors.user_ids"
+        v-if="errors.user_ids"
         class="mt-1 text-xs text-destructive"
       >
-        {{ form.errors.user_ids }}
+        {{ errors.user_ids }}
       </p>
     </div>
 
@@ -230,7 +253,7 @@ const submit = (): void => {
       <app-button
         type="submit"
         size="sm"
-        :disabled="form.processing"
+        :disabled="processing"
       >
         Сохранить
       </app-button>
