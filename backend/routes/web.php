@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\News\NewsController;
 use App\Http\Controllers\User\UserController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -38,9 +39,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         return Inertia::render('admin/DashboardPage');
     })->name('dashboard');
 
-    Route::get('/news', function () {
-        return Inertia::render('admin/NewsPage');
-    })->name('news');
+    Route::get('/news', [NewsController::class, 'index'])->name('news');
 
     Route::get('/users', [UserController::class, 'index'])->name('users');
 
@@ -88,3 +87,10 @@ Route::post('/admin/users', [UserController::class, 'create'])->name('admin.user
 Route::get('/admin/users/{user}', [UserController::class, 'show'])->name('admin.users.show');
 Route::put('/admin/users/{user}', [UserController::class, 'update'])->name('admin.users.update');
 Route::delete('/admin/users/{user}', [UserController::class, 'delete'])->name('admin.users.delete');
+
+// News
+
+Route::post('/admin/news', [NewsController::class, 'create'])->name('admin.news.store');
+Route::get('/admin/news/{news}', [NewsController::class, 'show'])->name('admin.news.show');
+Route::put('/admin/news/{news}', [NewsController::class, 'update'])->name('admin.news.update');
+Route::delete('/admin/news/{news}', [NewsController::class, 'delete'])->name('admin.news.delete');
