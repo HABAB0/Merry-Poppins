@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\Commentary\CommentaryController;
 use App\Http\Controllers\News\NewsController;
 use App\Http\Controllers\User\UserController;
 use Illuminate\Support\Facades\Route;
@@ -43,9 +44,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
     Route::get('/users', [UserController::class, 'index'])->name('users');
 
-    Route::get('/reviews', function () {
-        return Inertia::render('admin/ReviewsPage');
-    })->name('reviews');
+    Route::get('/reviews', [CommentaryController::class, 'index'])->name('reviews');
 
     Route::get('/applications', function () {
         return Inertia::render('admin/ApplicationsPage');
@@ -94,3 +93,10 @@ Route::post('/admin/news', [NewsController::class, 'create'])->name('admin.news.
 Route::get('/admin/news/{news}', [NewsController::class, 'show'])->name('admin.news.show');
 Route::put('/admin/news/{news}', [NewsController::class, 'update'])->name('admin.news.update');
 Route::delete('/admin/news/{news}', [NewsController::class, 'delete'])->name('admin.news.delete');
+
+// Commentaries
+
+Route::post('/admin/reviews', [CommentaryController::class, 'create'])->name('admin.reviews.store');
+Route::get('/admin/reviews/{commentary}', [CommentaryController::class, 'show'])->name('admin.reviews.show');
+Route::put('/admin/reviews/{commentary}', [CommentaryController::class, 'update'])->name('admin.reviews.update');
+Route::delete('/admin/reviews/{commentary}', [CommentaryController::class, 'delete'])->name('admin.reviews.delete');
