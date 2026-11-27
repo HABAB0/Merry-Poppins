@@ -11,6 +11,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Commentary\CreateCommentaryRequest;
 use App\Http\Requests\Commentary\UpdateCommentaryRequest;
 use App\Models\Commentary;
+use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -27,6 +28,7 @@ class CommentaryController extends Controller
 
         return Inertia::render('admin/ReviewsPage', [
             'commentaries' => $action->execute($sort),
+            'users' => User::orderBy('surname')->get(['id', 'name', 'surname', 'login']),
             'filters' => [
                 'sort' => $sort,
             ],
