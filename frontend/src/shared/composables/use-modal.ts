@@ -3,6 +3,8 @@ import { ref } from 'vue'
 type Modal =
   | 'change-password'
   | 'delete-user'
+  | 'delete-news'
+  | 'show-news'
 
 const currentModal = ref<Modal | null>(null)
 

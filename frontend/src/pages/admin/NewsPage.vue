@@ -1,116 +1,37 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { AppBadge, AppButton, AppIcon, AppInput, type BadgeVariants } from '@/shared'
-import { AdminRoutes } from '@/shared/lib'
-import { AdminCard, AdminPageHeader } from '@/widgets/admin-shell'
-import { AdminStatCard, type AdminStat } from '@/widgets/admin-dashboard'
+import { usePage } from '@inertiajs/vue3'
+import { AppButton, AppIcon } from '@/shared'
+import { AdminPageHeader } from '@/widgets/admin-shell'
+import {
+  NewsFormPanel,
+  NewsStats,
+  NewsTable,
+  type NewsPanelMode,
+} from '@/features/news'
 
-interface NewsRow {
-  id: number
-  title: string
-  category: string
-  date: string
-  author: string
-  status: 'published' | 'pending' | 'draft'
+interface NewsPageProps extends App.PageProps {
+  [key: string]: unknown
+  news: App.Models.News[]
+  categories: App.Models.Category[]
+  filters?: { search: string; category_id: string }
 }
 
-const search = ref('')
+const page = usePage<NewsPageProps>()
 
-const stats: AdminStat[] = [
-  {
-    label: 'Всего новостей',
-    value: '36',
-    icon: 'newspaper',
-    trend: 'за всё время',
-    tone: 'primary',
-    trendVariant: 'neutral',
-  },
-  {
-    label: 'Опубликовано',
-    value: '28',
-    icon: 'circle-check',
-    trend: '+4 за месяц',
-    tone: 'success',
-    trendVariant: 'success',
-  },
-  {
-    label: 'На проверке',
-    value: '5',
-    icon: 'clock',
-    trend: 'ожидают',
-    tone: 'warning',
-    trendVariant: 'warning',
-  },
-  {
-    label: 'Черновики',
-    value: '3',
-    icon: 'pencil',
-    trend: 'в работе',
-    tone: 'secondary',
-    trendVariant: 'secondary',
-  },
-]
+const news = computed(() => page.props.news)
+const categories = computed(() => page.props.categories)
 
-const rows: NewsRow[] = [
-  {
-    id: 1,
-    title: 'Осенний утренник: как это было',
-    category: 'События',
-    date: '18 ноября 2026',
-    author: 'Ольга Волкова',
-    status: 'published',
-  },
-  {
-    id: 2,
-    title: 'Открыт набор в группу «Почемучки»',
-    category: 'Набор',
-    date: '15 ноября 2026',
-    author: 'Мария Козлова',
-    status: 'published',
-  },
-  {
-    id: 3,
-    title: 'Новое меню и расписание питания',
-    category: 'Объявления',
-    date: '12 ноября 2026',
-    author: 'Ирина Белова',
-    status: 'pending',
-  },
-  {
-    id: 4,
-    title: 'День открытых дверей в декабре',
-    category: 'Анонсы',
-    date: '10 ноября 2026',
-    author: 'Ольга Волкова',
-    status: 'draft',
-  },
-  {
-    id: 5,
-    title: 'Как подготовить ребёнка к детскому саду',
-    category: 'Советы',
-    date: '6 ноября 2026',
-    author: 'Анна Смирнова',
-    status: 'published',
-  },
-]
+const mode = ref<NewsPanelMode>(null)
 
-const statusMap: Record<NewsRow['status'], { label: string; variant: BadgeVariants['variant'] }> = {
-  published: { label: 'Опубликовано', variant: 'success' },
-  pending: { label: 'На проверке', variant: 'warning' },
-  draft: { label: 'Черновик', variant: 'neutral' },
+const closePanel = (): void => {
+  mode.value = null
 }
 
-const filteredRows = computed(() => {
-  const query = search.value.trim().toLowerCase()
-  if (!query) return rows
+const openCreate = (): void => {
+  mode.value = 'create'
+}
 
-  return rows.filter(
-    (row) =>
-      row.title.toLowerCase().includes(query) ||
-      row.category.toLowerCase().includes(query) ||
-      row.author.toLowerCase().includes(query),
-  )
-})
 </script>
 
 <template>
@@ -121,8 +42,8 @@ const filteredRows = computed(() => {
     >
       <template #actions>
         <app-button
-          :to="AdminRoutes.news"
           size="sm"
+          @click="openCreate"
         >
           <app-icon
             name="plus"
@@ -133,135 +54,19 @@ const filteredRows = computed(() => {
       </template>
     </admin-page-header>
 
-    <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-      <admin-stat-card
-        v-for="stat in stats"
-        :key="stat.label"
-        :stat="stat"
-      />
-    </div>
+    <news-stats :news="news" />
 
-    <admin-card
-      title="Все публикации"
-      description="Управление новостями сайта"
-      :padded="false"
-    >
-      <template #actions>
-        <div class="w-full sm:w-[240px]">
-          <app-input
-            v-model="search"
-            size="sm"
-            leading-icon="search"
-            placeholder="Поиск новости..."
-          />
-        </div>
-      </template>
+    <news-form-panel
+      v-if="mode === 'create'"
+      :categories="categories"
+      @close="closePanel"
+    />
 
-      <div class="overflow-x-auto">
-        <div class="w-full min-w-[760px] text-left text-sm">
-          <div>
-            <div class="grid grid-cols-5 items-center text-[11px] uppercase tracking-wider text-muted-foreground">
-              <div class="min-w-0 px-5 py-3 font-bold">
-                Новость
-              </div>
-              <div class="min-w-0 px-5 py-3 font-bold">
-                Дата
-              </div>
-              <div class="min-w-0 px-5 py-3 font-bold">
-                Автор
-              </div>
-              <div class="min-w-0 px-5 py-3 font-bold">
-                Статус
-              </div>
-              <div class="min-w-0 px-5 py-3 text-right font-bold">
-                Действия
-              </div>
-            </div>
-          </div>
-
-          <div>
-            <div
-              v-for="row in filteredRows"
-              :key="row.id"
-              class="grid grid-cols-5 items-center border-t border-border"
-            >
-              <div class="min-w-0 px-5 py-3">
-                <div class="flex items-center gap-3">
-                  <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                    <app-icon
-                      name="newspaper"
-                      :size="17"
-                    />
-                  </span>
-                  <div class="flex min-w-0 flex-col gap-0.5">
-                    <p class="truncate font-semibold text-foreground">
-                      {{ row.title }}
-                    </p>
-                    <p class="text-xs text-muted-foreground">
-                      {{ row.category }}
-                    </p>
-                  </div>
-                </div>
-              </div>
-              <div class="min-w-0 px-5 py-3 text-muted-foreground">
-                {{ row.date }}
-              </div>
-              <div class="min-w-0 px-5 py-3 text-muted-foreground">
-                {{ row.author }}
-              </div>
-              <div class="min-w-0 px-5 py-3">
-                <app-badge :variant="statusMap[row.status].variant">
-                  {{ statusMap[row.status].label }}
-                </app-badge>
-              </div>
-              <div class="min-w-0 px-5 py-3">
-                <div class="flex items-center justify-end gap-1">
-                  <app-button
-                    variant="ghost"
-                    size="icon-sm"
-                    aria-label="Редактировать"
-                  >
-                    <app-icon
-                      name="pencil"
-                      :size="16"
-                    />
-                  </app-button>
-                  <app-button
-                    variant="ghost"
-                    size="icon-sm"
-                    aria-label="Удалить"
-                  >
-                    <app-icon
-                      name="trash-2"
-                      :size="16"
-                    />
-                  </app-button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="flex flex-col gap-2 px-5 py-3 sm:flex-row sm:items-center sm:justify-between">
-        <p class="text-xs text-muted-foreground">
-          Показано {{ filteredRows.length }} из {{ rows.length }} публикаций
-        </p>
-        <div class="flex items-center gap-2">
-          <app-button
-            variant="outline"
-            size="sm"
-          >
-            Назад
-          </app-button>
-          <app-button
-            variant="outline"
-            size="sm"
-          >
-            Вперёд
-          </app-button>
-        </div>
-      </div>
-    </admin-card>
+    <news-table
+      :news="news"
+      :categories="categories"
+      :initial-search="page.props.filters?.search ?? ''"
+      :initial-category-id="page.props.filters?.category_id ?? ''"
+    />
   </div>
 </template>

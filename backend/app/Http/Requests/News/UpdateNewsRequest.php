@@ -26,6 +26,7 @@ class UpdateNewsRequest extends FormRequest
             'name' => ['sometimes', 'required', 'string', 'max:255'],
             'description' => ['sometimes', 'nullable', 'string'],
             'images' => ['sometimes', 'nullable', 'string'],
+            'image_file' => ['nullable', 'image', 'max:5120'],
             'category_ids' => ['sometimes', 'nullable', 'array'],
             'category_ids.*' => ['exists:categories,id'],
         ];
@@ -36,6 +37,9 @@ class UpdateNewsRequest extends FormRequest
         return [
             'name.required' => 'Введите заголовок новости.',
             'name.max' => 'Заголовок не должен превышать 255 символов.',
+
+            'image_file.image' => 'Загрузите изображение в формате JPG, PNG, GIF или WebP.',
+            'image_file.max' => 'Размер изображения не должен превышать 5 МБ.',
 
             'category_ids.array' => 'Некорректный список категорий.',
             'category_ids.*.exists' => 'Выбранная категория не существует.',
