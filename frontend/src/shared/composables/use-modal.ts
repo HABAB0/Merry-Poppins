@@ -5,8 +5,10 @@ type Modal =
   | 'delete-user'
   | 'delete-news'
   | 'show-news'
+  | 'delete-application'
   | 'delete-review'
   | 'show-review'
+  | 'application'
 
 const currentModal = ref<Modal | null>(null)
 
