@@ -3,6 +3,7 @@
 use App\Http\Controllers\Application\ApplicationController;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Commentary\CommentaryController;
+use App\Http\Controllers\Group\GroupController;
 use App\Http\Controllers\Kid\KidController;
 use App\Http\Controllers\News\NewsController;
 use App\Http\Controllers\User\UserController;
@@ -77,9 +78,11 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'userIsAdmin'])->gro
     Route::put('/kids/{kid}', [KidController::class, 'update'])->name('kids.update');
     Route::delete('/kids/{kid}', [KidController::class, 'delete'])->name('kids.delete');
 
-    Route::get('/groups', function () {
-        return Inertia::render('admin/GroupsPage');
-    })->name('groups');
+    Route::get('/groups', [GroupController::class, 'index'])->name('groups');
+    Route::post('/groups', [GroupController::class, 'create'])->name('groups.store');
+    Route::get('/groups/{group}', [GroupController::class, 'show'])->name('groups.show');
+    Route::put('/groups/{group}', [GroupController::class, 'update'])->name('groups.update');
+    Route::delete('/groups/{group}', [GroupController::class, 'delete'])->name('groups.delete');
 
     Route::get('/lessons', function () {
         return Inertia::render('admin/LessonsPage');
