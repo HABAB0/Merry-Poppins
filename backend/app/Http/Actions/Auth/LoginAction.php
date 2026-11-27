@@ -2,6 +2,8 @@
 
 namespace App\Http\Actions\Auth;
 
+use Illuminate\Support\Facades\Auth;
+
 class LoginAction
 {
     /**

@@ -7,13 +7,12 @@ use App\Http\Actions\Auth\LogoutAction;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\User\LoginUserRequest;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Support\Facades\Auth;
 
 class AuthController extends Controller
 {
-    public function login(LoginAction $request, LoginUserRequest $action): RedirectResponse
+    public function login(LoginUserRequest $request, LoginAction $action): RedirectResponse
     {
-        if (!$action->execute($request->validated())) {
+        if (! $action->execute($request->validated())) {
             return back()->withErrors([
                 'login' => 'Неверный логин или пароль',
             ]);
@@ -23,6 +22,7 @@ class AuthController extends Controller
 
         return redirect()->intended('/');
     }
+
     public function logout(): RedirectResponse
     {
         LogoutAction::execute();

@@ -35,22 +35,47 @@ Route::get('/login', function () {
     return Inertia::render('auth/AuthPage');
 })->name('login');
 
+// Auth
+
+Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:login');
+Route::get('/logout', [AuthController::class, 'logout']);
+
 // Admin
 
-Route::prefix('admin')->name('admin.')->group(function () {
+Route::prefix('admin')->name('admin.')->middleware(['auth', 'userIsAdmin'])->group(function () {
     Route::get('/', function () {
         return Inertia::render('admin/DashboardPage');
     })->name('dashboard');
 
     Route::get('/news', [NewsController::class, 'index'])->name('news');
+    Route::post('/news', [NewsController::class, 'create'])->name('news.store');
+    Route::get('/news/{news}', [NewsController::class, 'show'])->name('news.show');
+    Route::put('/news/{news}', [NewsController::class, 'update'])->name('news.update');
+    Route::delete('/news/{news}', [NewsController::class, 'delete'])->name('news.delete');
 
     Route::get('/users', [UserController::class, 'index'])->name('users');
+    Route::post('/users', [UserController::class, 'create'])->name('users.store');
+    Route::get('/users/{user}', [UserController::class, 'show'])->name('users.show');
+    Route::put('/users/{user}', [UserController::class, 'update'])->name('users.update');
+    Route::delete('/users/{user}', [UserController::class, 'delete'])->name('users.delete');
 
     Route::get('/reviews', [CommentaryController::class, 'index'])->name('reviews');
+    Route::post('/reviews', [CommentaryController::class, 'create'])->name('reviews.store');
+    Route::get('/reviews/{commentary}', [CommentaryController::class, 'show'])->name('reviews.show');
+    Route::put('/reviews/{commentary}', [CommentaryController::class, 'update'])->name('reviews.update');
+    Route::delete('/reviews/{commentary}', [CommentaryController::class, 'delete'])->name('reviews.delete');
 
     Route::get('/applications', [ApplicationController::class, 'index'])->name('applications');
+    Route::post('/applications', [ApplicationController::class, 'create'])->name('applications.store');
+    Route::get('/applications/{application}', [ApplicationController::class, 'show'])->name('applications.show');
+    Route::put('/applications/{application}', [ApplicationController::class, 'update'])->name('applications.update');
+    Route::delete('/applications/{application}', [ApplicationController::class, 'delete'])->name('applications.delete');
 
     Route::get('/kids', [KidController::class, 'index'])->name('kids');
+    Route::post('/kids', [KidController::class, 'create'])->name('kids.store');
+    Route::get('/kids/{kid}', [KidController::class, 'show'])->name('kids.show');
+    Route::put('/kids/{kid}', [KidController::class, 'update'])->name('kids.update');
+    Route::delete('/kids/{kid}', [KidController::class, 'delete'])->name('kids.delete');
 
     Route::get('/groups', function () {
         return Inertia::render('admin/GroupsPage');
@@ -72,43 +97,3 @@ Route::prefix('admin')->name('admin.')->group(function () {
         return Inertia::render('admin/SettingsPage');
     })->name('settings');
 });
-
-// Auth
-
-Route::post('/login', [AuthController::class, 'login']);
-Route::get('/logout', [AuthController::class, 'logout']);
-
-// Users
-
-Route::post('/admin/users', [UserController::class, 'create'])->name('admin.users.store');
-Route::get('/admin/users/{user}', [UserController::class, 'show'])->name('admin.users.show');
-Route::put('/admin/users/{user}', [UserController::class, 'update'])->name('admin.users.update');
-Route::delete('/admin/users/{user}', [UserController::class, 'delete'])->name('admin.users.delete');
-
-// News
-
-Route::post('/admin/news', [NewsController::class, 'create'])->name('admin.news.store');
-Route::get('/admin/news/{news}', [NewsController::class, 'show'])->name('admin.news.show');
-Route::put('/admin/news/{news}', [NewsController::class, 'update'])->name('admin.news.update');
-Route::delete('/admin/news/{news}', [NewsController::class, 'delete'])->name('admin.news.delete');
-
-// Applications
-
-Route::post('/admin/applications', [ApplicationController::class, 'create'])->name('admin.applications.store');
-Route::get('/admin/applications/{application}', [ApplicationController::class, 'show'])->name('admin.applications.show');
-Route::put('/admin/applications/{application}', [ApplicationController::class, 'update'])->name('admin.applications.update');
-Route::delete('/admin/applications/{application}', [ApplicationController::class, 'delete'])->name('admin.applications.delete');
-
-// Kids
-
-Route::post('/admin/kids', [KidController::class, 'create'])->name('admin.kids.store');
-Route::get('/admin/kids/{kid}', [KidController::class, 'show'])->name('admin.kids.show');
-Route::put('/admin/kids/{kid}', [KidController::class, 'update'])->name('admin.kids.update');
-Route::delete('/admin/kids/{kid}', [KidController::class, 'delete'])->name('admin.kids.delete');
-
-// Commentaries
-
-Route::post('/admin/reviews', [CommentaryController::class, 'create'])->name('admin.reviews.store');
-Route::get('/admin/reviews/{commentary}', [CommentaryController::class, 'show'])->name('admin.reviews.show');
-Route::put('/admin/reviews/{commentary}', [CommentaryController::class, 'update'])->name('admin.reviews.update');
-Route::delete('/admin/reviews/{commentary}', [CommentaryController::class, 'delete'])->name('admin.reviews.delete');
