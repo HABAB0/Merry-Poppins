@@ -5,7 +5,8 @@ use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Commentary\CommentaryController;
 use App\Http\Controllers\Group\GroupController;
 use App\Http\Controllers\Kid\KidController;
-use App\Http\Controllers\News\NewsController;
+use App\Http\Controllers\News\NewsController as AdminNewsController;
+use App\Http\Controllers\Site\NewsController as SiteNewsController;
 use App\Http\Controllers\User\UserController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -20,9 +21,7 @@ Route::get('/about', function () {
     return Inertia::render('aboutUs/AboutUsPage');
 })->name('about');
 
-Route::get('/news', function () {
-    return Inertia::render('news/NewsPage');
-})->name('news');
+Route::get('/news', [SiteNewsController::class, 'index'])->name('news');
 
 Route::get('/reviews', function () {
     return Inertia::render('reviews/ReviewsPage');
@@ -48,11 +47,11 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'userIsAdmin'])->gro
         return Inertia::render('admin/DashboardPage');
     })->name('dashboard');
 
-    Route::get('/news', [NewsController::class, 'index'])->name('news');
-    Route::post('/news', [NewsController::class, 'create'])->name('news.store');
-    Route::get('/news/{news}', [NewsController::class, 'show'])->name('news.show');
-    Route::put('/news/{news}', [NewsController::class, 'update'])->name('news.update');
-    Route::delete('/news/{news}', [NewsController::class, 'delete'])->name('news.delete');
+    Route::get('/news', [AdminNewsController::class, 'index'])->name('news');
+    Route::post('/news', [AdminNewsController::class, 'create'])->name('news.store');
+    Route::get('/news/{news}', [AdminNewsController::class, 'show'])->name('news.show');
+    Route::put('/news/{news}', [AdminNewsController::class, 'update'])->name('news.update');
+    Route::delete('/news/{news}', [AdminNewsController::class, 'delete'])->name('news.delete');
 
     Route::get('/users', [UserController::class, 'index'])->name('users');
     Route::post('/users', [UserController::class, 'create'])->name('users.store');

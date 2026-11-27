@@ -1,49 +1,66 @@
 <script setup lang="ts">
-import {AppButton, AppIcon} from "@/shared";
-import {BackgroundShapes} from "@/widgets/background-shapes";
+import { computed, ref } from 'vue'
+import { router, usePage } from '@inertiajs/vue3'
+import {
+  AppButton,
+  AppIcon,
+  AppModal,
+  useModal,
+  type Category,
+  type News,
+} from '@/shared'
+import { Routes } from '@/shared/lib'
+import { categoryLabel, formatDate, newsDescription } from '@/features/news'
+import { BackgroundShapes } from '@/widgets/background-shapes'
+import placeholderImage from '@/assets/icons/placeholder.svg?url'
 
-const newsList = [
-  {
-    category: 'Праздник',
-    date: '10 октября 2024',
-    readTime: '2 мин чтения',
-    title: 'Осенний бал в саду',
-    description: 'Яркий праздник с театральными костюмами, танцами и осенними поделками от наших малышей.',
-    image: 'https://images.unsplash.com/photo-1560969184-10fe8719e047?w=560&h=380&fit=crop&auto=format'
-  },
-  {
-    category: 'Мероприятие',
-    date: '2 ноября 2024',
-    readTime: '2 мин чтения',
-    title: 'День открытых дверей',
-    description: 'Приглашаем родителей познакомиться с нашими воспитателями и посетить занятия вместе с детьми.',
-    image: 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=560&h=380&fit=crop&auto=format'
-  },
-  {
-    category: 'Творчество',
-    date: '15 ноября 2024',
-    readTime: '2 мин чтения',
-    title: 'Мастер-класс по лепке из глины',
-    description: 'Совместно с приглашённым художником дети создали удивительные скульптуры из натуральной глины.',
-    image: 'https://images.unsplash.com/photo-1587654780291-39c9404d746b?w=560&h=380&fit=crop&auto=format'
-  },
-  {
-    category: 'Спорт',
-    date: '28 ноября 2024',
-    readTime: '3 мин чтения',
-    title: 'Спортивный праздник «Зимние старты»',
-    description: 'Весёлые эстафеты, прыжки в мешках и перетягивание каната — дети провели яркий спортивный день.',
-    image: 'https://images.unsplash.com/photo-1516627145497-ae6968895b74?w=560&h=380&fit=crop&auto=format'
-  },
-  {
-    category: 'Проект',
-    date: '5 декабря 2024',
-    readTime: '2 мин чтения',
-    title: 'Новогодние украшения своими руками',
-    description: 'Готовимся к Новому году! Дети мастерят гирлянды, снежинки и игрушки для украшения группы.',
-    image: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?w=560&h=380&fit=crop&auto=format'
-  }
-]
+interface NewsPageProps extends App.PageProps {
+  [key: string]: unknown
+  news: News[]
+  categories: Category[]
+  filters?: { category_id: string }
+}
+
+const page = usePage<NewsPageProps>()
+
+const news = computed(() => page.props.news ?? [])
+const categories = computed(() => page.props.categories ?? [])
+const activeCategory = computed(() => page.props.filters?.category_id ?? '')
+
+const featuredNews = computed(() => news.value[0] ?? null)
+const otherNews = computed(() => news.value.slice(1))
+
+const { openModal, closeModal } = useModal()
+const selectedNews = ref<News | null>(null)
+
+const imageSrc = (item: News): string => item.images?.trim() || placeholderImage
+
+const readingTime = (item: News): string => {
+  const minutes = Math.max(1, Math.ceil((item.description?.length ?? 0) / 700))
+
+  return `${minutes} мин чтения`
+}
+
+const selectCategory = (id: string): void => {
+  if (id === activeCategory.value) return
+
+  router.get(Routes.news, id ? { category_id: id } : {}, {
+    preserveState: true,
+    preserveScroll: true,
+    replace: true,
+    only: ['news', 'filters'],
+  })
+}
+
+const openNews = (item: News): void => {
+  selectedNews.value = item
+  openModal('public-news')
+}
+
+const closeNews = (): void => {
+  closeModal()
+  selectedNews.value = null
+}
 </script>
 
 <template>
@@ -63,43 +80,46 @@ const newsList = [
       </div>
     </section>
 
-    <section class="py-12 bg-background">
+    <section
+      v-if="featuredNews"
+      class="py-12 bg-background"
+    >
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div
+        <article
           v-reveal
-          class="group relative rounded-3xl overflow-hidden shadow-xl border border-border cursor-pointer hover:shadow-2xl transition-shadow duration-300"
+          class="group relative rounded-3xl overflow-hidden shadow-xl border border-border hover:shadow-2xl transition-shadow duration-300"
         >
           <div class="grid lg:grid-cols-2">
-            <div
-              class="relative overflow-hidden"
-              style="min-height: 280px;"
-            >
+            <div class="relative overflow-hidden min-h-[280px] bg-muted">
               <img
-                src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=900&h=500&fit=crop&auto=format"
-                alt="Проект «Мир вокруг нас»"
+                :src="imageSrc(featuredNews)"
+                :alt="featuredNews.name"
                 class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
               >
               <div class="absolute inset-0 bg-gradient-to-r from-transparent to-black/10" />
               <div class="absolute top-5 left-5">
-                <span class="bg-secondary text-background text-xs font-bold px-3 py-1.5 rounded-full">Проект</span>
+                <span class="bg-secondary text-background text-xs font-bold px-3 py-1.5 rounded-full">
+                  {{ categoryLabel(featuredNews) }}
+                </span>
               </div>
             </div>
             <div class="p-8 lg:p-12 flex flex-col justify-center bg-background">
               <div class="flex items-center gap-3 mb-4">
-                <span class="text-xs text-muted-foreground">23 сентября 2024</span>
+                <span class="text-xs text-muted-foreground">{{ formatDate(featuredNews.created_at) }}</span>
                 <span class="text-muted-foreground">·</span>
-                <span class="text-xs text-muted-foreground">3 мин чтения</span>
+                <span class="text-xs text-muted-foreground">{{ readingTime(featuredNews) }}</span>
               </div>
               <h2 class="text-2xl lg:text-3xl font-second font-black text-foreground mb-4 leading-tight group-hover:text-primary transition-colors">
-                Проект «Мир вокруг нас»
+                {{ featuredNews.name }}
               </h2>
               <p class="text-sm text-muted-foreground leading-relaxed mb-6 line-clamp-3">
-                В октябре 2024 года мы в детском саду «Мери Поппинс» запустили захватывающий проект «Мир вокруг нас». В ходе проекта наши воспитанники отправились в увлекательное путешествие по окружающей природе — изучали растения, насекомых, птиц и явления природы. Дети проводили мини-исследования, рисовали наблюдения и делились открытиями с друзьями.
+                {{ newsDescription(featuredNews) }}
               </p>
               <app-button
                 variant="ghost"
                 size="sm"
                 class="self-start text-primary hover:text-primary-hover p-0 h-auto"
+                @click="openNews(featuredNews)"
               >
                 Читать полностью
                 <app-icon
@@ -109,7 +129,7 @@ const newsList = [
               </app-button>
             </div>
           </div>
-        </div>
+        </article>
       </div>
     </section>
 
@@ -123,83 +143,74 @@ const newsList = [
             variant="primary"
             size="sm"
             class="rounded-full"
+            @click="selectCategory('')"
           >
             Все
           </app-button>
           <app-button
-            variant="outline"
+            v-for="category in categories"
+            :key="category.id"
+            :variant="activeCategory === String(category.id) ? 'primary' : 'outline'"
             size="sm"
             class="rounded-full"
+            @click="selectCategory(String(category.id))"
           >
-            Проект
-          </app-button>
-          <app-button
-            variant="outline"
-            size="sm"
-            class="rounded-full"
-          >
-            Праздник
-          </app-button>
-          <app-button
-            variant="outline"
-            size="sm"
-            class="rounded-full"
-          >
-            Мероприятие
-          </app-button>
-          <app-button
-            variant="outline"
-            size="sm"
-            class="rounded-full"
-          >
-            Творчество
-          </app-button>
-          <app-button
-            variant="outline"
-            size="sm"
-            class="rounded-full"
-          >
-            Спорт
+            {{ category.name }}
           </app-button>
         </div>
 
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div
+          v-if="!news.length"
+          class="rounded-3xl border border-border bg-background px-6 py-16 text-center"
+        >
+          <p class="font-second text-xl font-black text-foreground">
+            Новости пока не добавлены
+          </p>
+          <p class="mt-2 text-sm text-muted-foreground">
+            Загляните сюда позже — обязательно появится что-то интересное.
+          </p>
+        </div>
+
+        <div
+          v-else
+          class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"
+        >
           <article
-            v-for="(news, index) in newsList"
-            :key="news.title"
+            v-for="(item, index) in otherNews"
+            :key="item.id"
             v-reveal="{ delay: index * 80 }"
-            class="group flex flex-col h-full rounded-2xl overflow-hidden border border-border bg-background hover:shadow-lg hover:shadow-primary/20 hover:-translate-y-1 transition-all duration-300 cursor-pointer"
+            class="group flex flex-col h-full rounded-2xl overflow-hidden border border-border bg-background hover:shadow-lg hover:shadow-primary/20 hover:-translate-y-1 transition-all duration-300"
           >
-            <div
-              class="relative overflow-hidden"
-              style="aspect-ratio: 3 / 2;"
-            >
+            <div class="relative overflow-hidden aspect-[3/2] bg-muted">
               <img
-                :src="news.image"
-                :alt="news.title"
+                :src="imageSrc(item)"
+                :alt="item.name"
                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
               >
               <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
               <div class="absolute top-3 left-3">
-                <span class="bg-primary text-background text-xs font-bold px-3 py-1.5 rounded-full">{{ news.category }}</span>
+                <span class="bg-primary text-background text-xs font-bold px-3 py-1.5 rounded-full">
+                  {{ categoryLabel(item) }}
+                </span>
               </div>
             </div>
             <div class="p-5 flex flex-col flex-1 gap-2">
               <div class="flex items-center gap-2">
-                <span class="text-xs text-muted-foreground">{{ news.date }}</span>
+                <span class="text-xs text-muted-foreground">{{ formatDate(item.created_at) }}</span>
                 <span class="text-muted-foreground text-xs">·</span>
-                <span class="text-xs text-muted-foreground">{{ news.readTime }}</span>
+                <span class="text-xs text-muted-foreground">{{ readingTime(item) }}</span>
               </div>
               <h3 class="font-second font-black text-foreground leading-snug group-hover:text-primary transition-colors">
-                {{ news.title }}
+                {{ item.name }}
               </h3>
               <p class="text-sm text-muted-foreground leading-relaxed line-clamp-2 flex-1">
-                {{ news.description }}
+                {{ newsDescription(item) }}
               </p>
               <app-button
                 variant="ghost"
                 size="sm"
                 class="self-start text-secondary hover:text-primary p-0 h-auto mt-2"
+                @click="openNews(item)"
               >
                 Читать далее
                 <app-icon
@@ -210,23 +221,50 @@ const newsList = [
             </div>
           </article>
         </div>
+      </div>
+    </section>
 
-        <div
-          v-reveal
-          class="flex justify-center mt-12"
-        >
+    <app-modal
+      v-if="selectedNews"
+      name="public-news"
+    >
+      <div class="max-h-[88vh] w-[min(92vw,720px)] overflow-y-auto rounded-3xl border border-border bg-background p-6 shadow-2xl">
+        <div class="mb-4 flex items-start justify-between gap-4">
+          <span class="rounded-full bg-primary/10 px-3 py-1.5 text-xs font-bold text-primary">
+            {{ categoryLabel(selectedNews) }}
+          </span>
           <app-button
-            variant="outline"
-            size="md"
+            variant="ghost"
+            size="icon-sm"
+            aria-label="Закрыть новость"
+            @click="closeNews"
           >
-            Загрузить ещё
             <app-icon
-              name="arrow-right"
-              class="w-4 h-4"
+              name="x"
+              :size="18"
             />
           </app-button>
         </div>
+
+        <img
+          :src="imageSrc(selectedNews)"
+          :alt="selectedNews.name"
+          class="mb-5 max-h-80 w-full rounded-2xl object-cover"
+        >
+
+        <div class="flex items-center gap-3 text-xs text-muted-foreground">
+          <span>{{ formatDate(selectedNews.created_at) }}</span>
+          <span>·</span>
+          <span>{{ readingTime(selectedNews) }}</span>
+        </div>
+
+        <h2 class="mt-2 font-second text-2xl font-black text-foreground sm:text-3xl">
+          {{ selectedNews.name }}
+        </h2>
+        <p class="mt-4 whitespace-pre-line text-sm leading-relaxed text-muted-foreground">
+          {{ newsDescription(selectedNews) }}
+        </p>
       </div>
-    </section>
+    </app-modal>
   </div>
 </template>

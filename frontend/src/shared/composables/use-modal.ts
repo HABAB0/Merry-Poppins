@@ -13,6 +13,7 @@ type Modal =
   | 'delete-kid'
   | 'group'
   | 'delete-group'
+  | 'public-news'
 
 const currentModal = ref<Modal | null>(null)
 
