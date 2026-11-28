@@ -29,30 +29,6 @@
    docker compose exec backend php artisan db:seed --force
    ```
 
-> Важно: не открывайте `http://localhost:5173` и не запускайте `npm run dev` вместе с Docker. Порт Vite отдаёт только пустой `index.html`; страницы Inertia существуют только в ответе Laravel. Dev-сервер ещё создаёт `backend/public/hot` и ломает прод-ассеты.
-
-
-## Локальная разработка без Docker
-
-Потребуется PHP 8.3+, Composer и Node 22+.
-
-```powershell
-cd backend
-composer install
-Copy-Item .env.example .env
-php artisan key:generate
-# для SQLite: создайте файл БД и укажите DB_CONNECTION=sqlite, SESSION_DRIVER=file в backend/.env
-php artisan migrate
-php artisan serve
-
-# в другом терминале
-cd frontend
-npm ci
-npm run dev
-```
-
-Открывайте **http://localhost:8000** (адрес Laravel), а не порт Vite. Не используйте этот режим одновременно с запущенным Docker-стеком.
-
 ## Структура deploy/
 
 - `docker-compose.yml` — nginx, Laravel (PHP-FPM), MySQL, phpMyAdmin;
