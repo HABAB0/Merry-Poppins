@@ -2,6 +2,11 @@
 import { AppButton, AppIcon } from '@/shared'
 import { BackgroundShapes } from '@/widgets/background-shapes'
 
+const mapLat = '56.4780348'
+const mapLon = '84.9739043'
+const mapEmbedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=84.9639%2C56.4730%2C84.9839%2C56.4830&layer=mapnik&marker=${mapLat}%2C${mapLon}`
+const mapRouteUrl = `https://www.openstreetmap.org/?mlat=${mapLat}&mlon=${mapLon}#map=17/${mapLat}/${mapLon}`
+
 const principles = [
   {
     icon: 'baby',
@@ -233,8 +238,8 @@ const history = [
               style="aspect-ratio: 4 / 3"
             >
               <iframe
-                title="Карта — детский сад Мери Поппинс"
-                src="https://www.openstreetmap.org/export/embed.html?bbox=82.90%2C54.97%2C82.98%2C55.01&layer=mapnik"
+                title="Карта — детский сад Мери Поппинс, ул. Никитина, 56, Томск"
+                :src="mapEmbedUrl"
                 class="w-full h-full border-0"
                 loading="lazy"
               />
@@ -259,12 +264,16 @@ const history = [
                 </p>
               </div>
               <a
-                href="https://www.openstreetmap.org/?mlat=54.99&mlon=82.94#map=14/54.99/82.94"
+                :href="mapRouteUrl"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="ml-auto flex-shrink-0 text-xs font-semibold text-primary hover:underline"
+                class="ml-auto inline-flex flex-shrink-0 items-center gap-1 text-xs font-semibold text-primary hover:underline"
               >
-                Маршрут →
+                Маршрут
+                <app-icon
+                  name="arrow-right"
+                  :size="12"
+                />
               </a>
             </div>
           </div>
@@ -365,9 +374,13 @@ const history = [
                     member.experience
                   }}</span>
                   <button
-                    class="text-xs font-semibold text-secondary hover:text-primary transition-colors cursor-pointer"
+                    class="inline-flex items-center gap-1 text-xs font-semibold text-secondary hover:text-primary transition-colors cursor-pointer"
                   >
-                    Подробнее →
+                    Подробнее
+                    <app-icon
+                      name="arrow-right"
+                      :size="12"
+                    />
                   </button>
                 </div>
               </div>

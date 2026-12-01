@@ -225,7 +225,11 @@ const scrollToReviewForm = () => {
               size="sm"
               class="self-start text-secondary hover:text-primary p-0 h-auto mt-2"
             >
-              Читать полностью →
+              Читать полностью
+              <app-icon
+                name="arrow-right"
+                class="w-3 h-3"
+              />
             </app-button>
             <div class="pt-4 border-t border-border flex flex-col gap-0.5">
               <div class="text-sm font-bold text-foreground">
@@ -258,9 +262,11 @@ const scrollToReviewForm = () => {
             </p>
             <div class="grid grid-cols-3 gap-4">
               <div class="text-center p-4 bg-background rounded-2xl border border-border flex flex-col items-center gap-1">
-                <div class="text-2xl">
-                  ⭐
-                </div>
+                <app-icon
+                  name="star"
+                  :size="26"
+                  class="fill-accent text-accent"
+                />
                 <div class="text-xl font-second font-black text-primary">
                   {{ averageRating }}
                 </div>
@@ -269,9 +275,11 @@ const scrollToReviewForm = () => {
                 </div>
               </div>
               <div class="text-center p-4 bg-background rounded-2xl border border-border flex flex-col items-center gap-1">
-                <div class="text-2xl">
-                  💬
-                </div>
+                <app-icon
+                  name="message-square-text"
+                  :size="24"
+                  class="text-primary"
+                />
                 <div class="text-xl font-second font-black text-primary">
                   {{ totalReviews }}
                 </div>
@@ -280,9 +288,11 @@ const scrollToReviewForm = () => {
                 </div>
               </div>
               <div class="text-center p-4 bg-background rounded-2xl border border-border flex flex-col items-center gap-1">
-                <div class="text-2xl">
-                  👍
-                </div>
+                <app-icon
+                  name="circle-check"
+                  :size="24"
+                  class="text-primary"
+                />
                 <div class="text-xl font-second font-black text-primary">
                   98%
                 </div>

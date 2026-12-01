@@ -4,12 +4,51 @@ import { AppIcon, AppButton, Routes } from '@/shared'
 import { computed, ref } from 'vue'
 import { useWindowScroll } from '@vueuse/core'
 
+interface NavItem {
+  label: string
+  href: string
+  exact?: boolean
+}
+
 const page = usePage()
 const { y } = useWindowScroll()
 const menuOpen = ref(false)
 const isPageOnTop = computed(() => y.value === 0)
 const user = computed(() => page.props.auth.user)
 const isAuthenticated = computed(() => !!user.value)
+
+const navItems: NavItem[] = [
+  { label: 'Главная', href: Routes.home, exact: true },
+  { label: 'Услуги', href: Routes.services },
+  { label: 'Новости', href: Routes.news },
+  { label: 'Отзывы', href: Routes.reviews },
+  { label: 'О нас', href: Routes.aboutUs },
+]
+
+const currentPath = computed(() => {
+  const path = (page.url ?? '').split('?')[0] ?? ''
+
+  return path.split('#')[0] ?? ''
+})
+
+const isActive = (item: NavItem): boolean =>
+  item.exact
+    ? currentPath.value === item.href
+    : currentPath.value === item.href || currentPath.value.startsWith(`${item.href}/`)
+
+const desktopLinkClass = (item: NavItem): string[] => [
+  'link border-b-2 border-transparent transition-colors',
+  isActive(item)
+    ? 'border-primary text-primary font-bold'
+    : 'text-foreground/70 hover:text-primary',
+]
+
+const mobileLinkClass = (item: NavItem): string[] => [
+  'rounded-xl px-3 py-2 transition-colors',
+  isActive(item)
+    ? 'bg-primary/10 text-primary font-bold'
+    : 'text-foreground/70 hover:text-primary',
+]
 
 const logout = () => {
   router.get('/logout')
@@ -39,11 +78,14 @@ const logout = () => {
       </Link>
     </div>
     <nav class="hidden lg:flex text-xl font-semibold text-foreground/70 gap-6">
-      <Link :href="Routes.home" class="text-foreground/70 link"> Главная </Link>
-      <Link :href="Routes.services" class="text-foreground/70 link"> Услуги </Link>
-      <Link :href="Routes.news" class="text-foreground/70 link"> Новости </Link>
-      <Link :href="Routes.reviews" class="text-foreground/70 link"> Отзывы </Link>
-      <Link :href="Routes.aboutUs" class="text-foreground/70 link"> О нас </Link>
+      <Link
+        v-for="item in navItems"
+        :key="item.href"
+        :href="item.href"
+        :class="desktopLinkClass(item)"
+      >
+        {{ item.label }}
+      </Link>
     </nav>
     <div class="flex items-center gap-2">
       <app-button
@@ -77,41 +119,15 @@ const logout = () => {
       v-if="menuOpen"
       class="absolute h-screen top-full left-0 right-0 bg-background/95 backdrop-blur-md shadow-lg lg:hidden"
     >
-      <nav class="flex flex-col p-4 gap-4 text-lg font-semibold text-foreground/70">
+      <nav class="flex flex-col p-4 gap-2 text-lg font-semibold text-foreground/70">
         <Link
-          :href="Routes.home"
-          class="text-foreground/70 hover:text-primary"
-          @click="menuOpen = !menuOpen"
+          v-for="item in navItems"
+          :key="item.href"
+          :href="item.href"
+          :class="mobileLinkClass(item)"
+          @click="menuOpen = false"
         >
-          Главная
-        </Link>
-        <Link
-          :href="Routes.services"
-          class="text-foreground/70 hover:text-primary"
-          @click="menuOpen = !menuOpen"
-        >
-          Услуги
-        </Link>
-        <Link
-          :href="Routes.news"
-          class="text-foreground/70 hover:text-primary"
-          @click="menuOpen = !menuOpen"
-        >
-          Новости
-        </Link>
-        <Link
-          :href="Routes.reviews"
-          class="text-foreground/70 hover:text-primary"
-          @click="menuOpen = !menuOpen"
-        >
-          Отзывы
-        </Link>
-        <Link
-          :href="Routes.aboutUs"
-          class="text-foreground/70 hover:text-primary"
-          @click="menuOpen = !menuOpen"
-        >
-          О нас
+          {{ item.label }}
         </Link>
 
         <app-button
