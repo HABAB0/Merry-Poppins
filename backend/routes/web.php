@@ -6,16 +6,16 @@ use App\Http\Controllers\Commentary\CommentaryController;
 use App\Http\Controllers\Group\GroupController;
 use App\Http\Controllers\Kid\KidController;
 use App\Http\Controllers\News\NewsController as AdminNewsController;
+use App\Http\Controllers\Site\HomeController as SiteHomeController;
 use App\Http\Controllers\Site\NewsController as SiteNewsController;
+use App\Http\Controllers\Site\ReviewsController as SiteReviewsController;
 use App\Http\Controllers\User\UserController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
 // Pages
 
-Route::get('/', function () {
-    return Inertia::render('home/HomePage');
-})->name('home');
+Route::get('/', [SiteHomeController::class, 'index'])->name('home');
 
 Route::get('/about', function () {
     return Inertia::render('aboutUs/AboutUsPage');
@@ -23,9 +23,8 @@ Route::get('/about', function () {
 
 Route::get('/news', [SiteNewsController::class, 'index'])->name('news');
 
-Route::get('/reviews', function () {
-    return Inertia::render('reviews/ReviewsPage');
-})->name('reviews');
+Route::get('/reviews', [SiteReviewsController::class, 'index'])->name('reviews');
+Route::post('/reviews', [SiteReviewsController::class, 'store'])->middleware('auth')->name('reviews.store');
 
 Route::get('/services', function () {
     return Inertia::render('services/ServicesPage');

@@ -1,69 +1,32 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { AppButton, AppIcon } from '@/shared'
+import { router, usePage } from '@inertiajs/vue3'
+import {
+  AppButton,
+  AppIcon,
+  type Commentary,
+  Routes,
+} from '@/shared'
+import {
+  authorName,
+  formatDate,
+  reviewText,
+  SiteReviewForm,
+} from '@/features/reviews'
 import { BackgroundShapes } from '@/widgets/background-shapes'
 
-interface Review {
-  id: number
-  author: string
-  date: string
-  rating: number
-  text: string
+interface ReviewsPageProps extends App.PageProps {
+  [key: string]: unknown
+  reviews: Commentary[]
 }
 
-const reviews = ref<Review[]>([
-  {
-    id: 1,
-    author: 'Олег',
-    date: '3 октября 2024',
-    rating: 5,
-    text: 'Мы с женой ходим в детский сад с 12 месяцев, с октября 2020. В сад попали случайно — друзья посоветовали другой сад. За время посещения нам всё очень нравилось, хотя иногда бывали замечания. С радостью с сада, идёт вместе. Всем рекомендуем этот сад.',
-  },
-  {
-    id: 2,
-    author: 'Инна',
-    date: '15 сентября 2024',
-    rating: 5,
-    text: 'Мой ребёнок уже 2 месяца посещает детский сад. Очень нравится. С 2 лет с занятиями: в группе с воспитателем несколько занятий — с ними занимаются и с развитием чтения. Разнообразные занятия и хорошая кормёжка, помогли раскрыться моему ребёнку. Я рада, что нашла этот сад.',
-  },
-  {
-    id: 3,
-    author: 'Анжелика',
-    date: '1 сентября 2024',
-    rating: 5,
-    text: 'Я забираю каждого ребёнка довольной и счастливой. У нас в группе постоянно проводятся мероприятия. Я часто отправляю дочку в Большой, помогу Насте Максимовой в образовательный и культурный центр. Своё уже, что ты занимаешься любимым делом!',
-  },
-  {
-    id: 4,
-    author: 'Дмитрий',
-    date: '20 августа 2024',
-    rating: 5,
-    text: 'Очень доволен выбором детского сада. Дочка ходит с удовольствием, развивается на глазах. Педагоги внимательные и любящие детей. Рекомендую всем родителям!',
-  },
-  {
-    id: 5,
-    author: 'Марина',
-    date: '5 августа 2024',
-    rating: 5,
-    text: 'Замечательный коллектив, чистота и порядок, вкусное питание. Сын с удовольствием идёт в сад каждый день. Особенно нравятся занятия по рисованию и хореография.',
-  },
-  {
-    id: 6,
-    author: 'Сергей',
-    date: '18 июля 2024',
-    rating: 4,
-    text: 'Хороший сад, хорошие воспитатели. Ребёнку нравится. Единственное — хотелось бы побольше кружков. В целом очень доволен.',
-  },
-])
+const page = usePage<ReviewsPageProps>()
+
+const reviews = computed(() => page.props.reviews ?? [])
+const currentUser = computed(() => page.props.auth.user)
 
 const filter = ref('Все отзывы')
 const filters = ['Все отзывы', '5 звёзд', '4 звезды', '3 звезды']
-
-const form = ref({
-  name: '',
-  rating: 0,
-  message: '',
-})
 
 const totalReviews = computed(() => reviews.value.length)
 
@@ -89,20 +52,6 @@ const ratingDistribution = computed(() =>
     return { stars, count, width }
   }),
 )
-
-const submitReview = () => {
-  if (!form.value.rating) return
-
-  reviews.value.unshift({
-    id: Date.now(),
-    author: form.value.name,
-    date: 'только что',
-    rating: form.value.rating,
-    text: form.value.message,
-  })
-
-  form.value = { name: '', rating: 0, message: '' }
-}
 
 const scrollToReviewForm = () => {
   document.getElementById('write-review')?.scrollIntoView({ behavior: 'smooth' })
@@ -201,7 +150,22 @@ const scrollToReviewForm = () => {
           </app-button>
         </div>
 
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div
+          v-if="!filteredReviews.length"
+          class="rounded-3xl border border-border bg-background px-6 py-16 text-center"
+        >
+          <p class="font-second text-xl font-black text-foreground">
+            Отзывов пока нет
+          </p>
+          <p class="mt-2 text-sm text-muted-foreground">
+            Станьте первым, кто поделится опытом посещения нашего сада.
+          </p>
+        </div>
+
+        <div
+          v-else
+          class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"
+        >
           <div
             v-for="(review, index) in filteredReviews"
             :key="review.id"
@@ -217,26 +181,15 @@ const scrollToReviewForm = () => {
                 class="w-4 h-4"
               />
             </div>
-            <p class="text-sm text-muted-foreground leading-relaxed flex-1 line-clamp-4">
-              "{{ review.text }}"
+            <p class="text-sm text-muted-foreground leading-relaxed flex-1">
+              "{{ reviewText(review) }}"
             </p>
-            <app-button
-              variant="ghost"
-              size="sm"
-              class="self-start text-secondary hover:text-primary p-0 h-auto mt-2"
-            >
-              Читать полностью
-              <app-icon
-                name="arrow-right"
-                class="w-3 h-3"
-              />
-            </app-button>
-            <div class="pt-4 border-t border-border flex flex-col gap-0.5">
+            <div class="pt-4 border-t border-border flex flex-col gap-0.5 mt-4">
               <div class="text-sm font-bold text-foreground">
-                {{ review.author }}
+                {{ authorName(review.user) }}
               </div>
               <div class="text-xs text-muted-foreground">
-                {{ review.date }}
+                {{ formatDate(review.created_at) }}
               </div>
             </div>
           </div>
@@ -333,66 +286,30 @@ const scrollToReviewForm = () => {
               </p>
             </div>
 
-            <form
-              class="flex flex-col gap-5"
-              @submit.prevent="submitReview"
+            <site-review-form
+              v-if="currentUser"
+              :user="currentUser"
+            />
+
+            <div
+              v-else
+              class="flex flex-col items-start gap-4 rounded-xl bg-muted p-5"
             >
-              <div class="flex flex-col gap-2">
-                <label class="text-sm font-semibold text-foreground">Имя</label>
-                <input
-                  v-model="form.name"
-                  type="text"
-                  placeholder="Как вас зовут?"
-                  required
-                  class="w-full px-4 py-3.5 rounded-xl border-2 border-border bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary transition-colors duration-200 text-sm"
-                >
-              </div>
-
-              <div class="flex flex-col gap-3">
-                <label class="text-sm font-semibold text-foreground">Оценка</label>
-                <div class="flex items-center gap-2">
-                  <button
-                    v-for="n in 5"
-                    :key="n"
-                    type="button"
-                    class="cursor-pointer transition-transform duration-100 hover:scale-110"
-                    @click="form.rating = n"
-                  >
-                    <app-icon
-                      name="star"
-                      :class="n <= form.rating ? 'fill-accent text-accent' : 'text-muted-foreground/30'"
-                      class="w-8 h-8 transition-colors duration-150"
-                    />
-                  </button>
-                </div>
-                <p class="text-xs text-muted-foreground">
-                  Нажмите на звезду, чтобы поставить оценку
-                </p>
-              </div>
-
-              <div class="flex flex-col gap-2">
-                <label class="text-sm font-semibold text-foreground">Ваше сообщение</label>
-                <textarea
-                  v-model="form.message"
-                  placeholder="Расскажите о своём опыте — что понравилось, что можно улучшить..."
-                  required
-                  rows="5"
-                  class="w-full px-4 py-3.5 rounded-xl border-2 border-border bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary transition-colors duration-200 text-sm resize-none"
-                />
-                <p class="text-xs text-muted-foreground text-right">
-                  {{ form.message.length }}/500
-                </p>
-              </div>
-
+              <p class="text-sm text-muted-foreground">
+                Чтобы оставить отзыв, войдите в аккаунт. Мы публикуем отзывы только от наших родителей.
+              </p>
               <app-button
-                type="submit"
                 variant="primary"
-                size="md-block"
-                :disabled="form.rating === 0 || !form.name || !form.message"
+                size="sm"
+                @click="router.visit(Routes.login)"
               >
-                Отправить отзыв
+                Войти
+                <app-icon
+                  name="arrow-right"
+                  class="w-4 h-4"
+                />
               </app-button>
-            </form>
+            </div>
           </div>
         </div>
       </div>
