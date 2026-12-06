@@ -18,7 +18,7 @@ class NewsController extends Controller
         $categoryId = (string) $request->input('category_id', '');
 
         return Inertia::render('news/NewsPage', [
-            'news' => $action->execute('', $categoryId),
+            'news' => $action->paginate('', $categoryId, 6),
             'categories' => Category::orderBy('name')->get(['id', 'name']),
             'filters' => [
                 'category_id' => $categoryId,

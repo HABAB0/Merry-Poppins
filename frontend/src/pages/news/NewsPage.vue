@@ -5,9 +5,11 @@ import {
   AppButton,
   AppIcon,
   AppModal,
+  AppPagination,
   useModal,
   type Category,
   type News,
+  type PaginatedResponse,
 } from '@/shared'
 import { Routes } from '@/shared/lib'
 import { categoryLabel, formatDate, newsDescription } from '@/features/news'
@@ -16,19 +18,21 @@ import placeholderImage from '@/assets/icons/placeholder.svg?url'
 
 interface NewsPageProps extends App.PageProps {
   [key: string]: unknown
-  news: News[]
+  news: PaginatedResponse<News>
   categories: Category[]
   filters?: { category_id: string }
 }
 
 const page = usePage<NewsPageProps>()
 
-const news = computed(() => page.props.news ?? [])
+const news = computed(() => page.props.news?.data ?? [])
+const paginationLinks = computed(() => page.props.news?.links ?? [])
 const categories = computed(() => page.props.categories ?? [])
 const activeCategory = computed(() => page.props.filters?.category_id ?? '')
 
-const featuredNews = computed(() => news.value[0] ?? null)
-const otherNews = computed(() => news.value.slice(1))
+const isFirstPage = computed(() => (page.props.news?.current_page ?? 1) === 1)
+const featuredNews = computed(() => (isFirstPage.value ? (news.value[0] ?? null) : null))
+const otherNews = computed(() => (isFirstPage.value ? news.value.slice(1) : news.value))
 
 const { openModal, closeModal } = useModal()
 const selectedNews = ref<News | null>(null)
@@ -48,7 +52,7 @@ const selectCategory = (id: string): void => {
     preserveState: true,
     preserveScroll: true,
     replace: true,
-    only: ['news', 'filters'],
+    only: ['news', 'filters', 'categories'],
   })
 }
 
@@ -221,6 +225,12 @@ const closeNews = (): void => {
             </div>
           </article>
         </div>
+
+        <app-pagination
+          v-if="news.length"
+          :links="paginationLinks"
+          class="mt-10"
+        />
       </div>
     </section>
 

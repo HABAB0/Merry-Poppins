@@ -1,10 +1,12 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed } from 'vue'
 import { router, usePage } from '@inertiajs/vue3'
 import {
   AppButton,
   AppIcon,
+  AppPagination,
   type Commentary,
+  type PaginatedResponse,
   Routes,
 } from '@/shared'
 import {
@@ -17,41 +19,39 @@ import { BackgroundShapes } from '@/widgets/background-shapes'
 
 interface ReviewsPageProps extends App.PageProps {
   [key: string]: unknown
-  reviews: Commentary[]
+  reviews: PaginatedResponse<Commentary>
+  filters?: { rating: number | null }
+  reviewStats?: { total: number; average: number }
+  ratingDistribution?: { stars: number; count: number; width: number }[]
 }
 
 const page = usePage<ReviewsPageProps>()
 
-const reviews = computed(() => page.props.reviews ?? [])
+const reviews = computed(() => page.props.reviews?.data ?? [])
+const paginationLinks = computed(() => page.props.reviews?.links ?? [])
 const currentUser = computed(() => page.props.auth.user)
+const activeRating = computed(() => page.props.filters?.rating ?? null)
+const totalReviews = computed(() => page.props.reviewStats?.total ?? page.props.reviews?.total ?? 0)
+const averageRating = computed(() => Number(page.props.reviewStats?.average ?? 0).toFixed(1))
+const ratingDistribution = computed(() => page.props.ratingDistribution ?? [5, 4, 3, 2, 1].map((stars) => ({ stars, count: 0, width: 0 })))
 
-const filter = ref('Все отзывы')
-const filters = ['Все отзывы', '5 звёзд', '4 звезды', '3 звезды']
+const filters = [
+  { label: 'Все отзывы', value: null },
+  { label: '5 звёзд', value: 5 },
+  { label: '4 звезды', value: 4 },
+  { label: '3 звезды', value: 3 },
+] as const
 
-const totalReviews = computed(() => reviews.value.length)
+const selectRating = (rating: number | null): void => {
+  if (rating === activeRating.value) return
 
-const filteredReviews = computed(() => {
-  if (filter.value === 'Все отзывы') return reviews.value
-
-  const stars = Number(filter.value.charAt(0))
-  return reviews.value.filter((review) => review.rating === stars)
-})
-
-const averageRating = computed(() => {
-  if (!totalReviews.value) return '0.0'
-
-  const total = reviews.value.reduce((sum, review) => sum + review.rating, 0)
-  return (total / totalReviews.value).toFixed(1)
-})
-
-const ratingDistribution = computed(() =>
-  [5, 4, 3, 2, 1].map((stars) => {
-    const count = reviews.value.filter((review) => review.rating === stars).length
-    const width = totalReviews.value ? `${(count / totalReviews.value) * 100}%` : '0%'
-
-    return { stars, count, width }
-  }),
-)
+  router.get(Routes.reviews, rating ? { rating } : {}, {
+    preserveState: true,
+    preserveScroll: true,
+    replace: true,
+    only: ['reviews', 'filters', 'reviewStats', 'ratingDistribution'],
+  })
+}
 
 const scrollToReviewForm = () => {
   document.getElementById('write-review')?.scrollIntoView({ behavior: 'smooth' })
@@ -112,7 +112,7 @@ const scrollToReviewForm = () => {
                   <div class="flex-1 bg-muted rounded-full h-2 overflow-hidden">
                     <div
                       class="bg-accent h-full rounded-full transition-all duration-700"
-                      :style="{ width: item.width }"
+                      :style="{ width: `${item.width}%` }"
                     />
                   </div>
                   <span class="text-xs text-muted-foreground w-6">{{ item.count }}</span>
@@ -128,6 +128,12 @@ const scrollToReviewForm = () => {
             </app-button>
           </div>
         </div>
+
+        <app-pagination
+          v-if="reviews.length"
+          :links="paginationLinks"
+          class="mt-10"
+        />
       </div>
     </section>
 
@@ -140,18 +146,18 @@ const scrollToReviewForm = () => {
           <span class="text-sm font-semibold text-muted-foreground">Фильтр:</span>
           <app-button
             v-for="f in filters"
-            :key="f"
-            :variant="filter === f ? 'primary' : 'outline'"
+            :key="f.label"
+            :variant="activeRating === f.value ? 'primary' : 'outline'"
             size="sm"
             class="rounded-full"
-            @click="filter = f"
+            @click="selectRating(f.value)"
           >
-            {{ f }}
+            {{ f.label }}
           </app-button>
         </div>
 
         <div
-          v-if="!filteredReviews.length"
+          v-if="!reviews.length"
           class="rounded-3xl border border-border bg-background px-6 py-16 text-center"
         >
           <p class="font-second text-xl font-black text-foreground">
@@ -167,7 +173,7 @@ const scrollToReviewForm = () => {
           class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"
         >
           <div
-            v-for="(review, index) in filteredReviews"
+            v-for="(review, index) in reviews"
             :key="review.id"
             v-reveal="{ delay: index * 70 }"
             class="group flex flex-col h-full rounded-2xl border border-border bg-background p-6 hover:border-primary hover:shadow-lg hover:shadow-primary/20 transition-all duration-300"
