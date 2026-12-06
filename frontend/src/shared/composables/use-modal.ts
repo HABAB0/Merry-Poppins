@@ -9,6 +9,7 @@ type Modal =
   | 'delete-review'
   | 'show-review'
   | 'application'
+  | 'application-signup'
   | 'kid'
   | 'delete-kid'
   | 'group'

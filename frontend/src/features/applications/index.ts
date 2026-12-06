@@ -1,4 +1,6 @@
 export { default as ApplicationModal } from './ui/ApplicationModal.vue'
+export { default as ApplicationSignupForm } from './ui/ApplicationSignupForm.vue'
+export { default as ApplicationSignupModal } from './ui/ApplicationSignupModal.vue'
 export { default as ApplicationsStats } from './ui/ApplicationsStats.vue'
 export { default as ApplicationsTable } from './ui/ApplicationsTable.vue'
 export { default as DeleteApplicationModal } from './ui/DeleteApplicationModal.vue'

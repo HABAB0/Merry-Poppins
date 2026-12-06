@@ -1,6 +1,12 @@
 <script setup lang="ts">
-import { AppButton, AppIcon } from '@/shared'
+import { AppButton, AppIcon, useModal } from '@/shared'
 import { BackgroundShapes } from '@/widgets/background-shapes'
+
+const { openModal } = useModal()
+
+const openSignup = (): void => {
+  openModal('application-signup')
+}
 
 const mapLat = '56.4780348'
 const mapLon = '84.9739043'
@@ -478,6 +484,7 @@ const history = [
               <app-button
                 variant="secondary"
                 class="bg-background text-primary font-bold px-8 py-4 rounded-2xl hover:bg-muted border-transparent text-sm shadow-lg"
+                @click="openSignup"
               >
                 Записаться на экскурсию
                 <app-icon

@@ -1,5 +1,8 @@
 <template>
-  <teleport to="#modals">
+  <teleport
+    to="#modals"
+    defer
+  >
     <transition name="fade">
       <div
         v-if="currentModal === name"

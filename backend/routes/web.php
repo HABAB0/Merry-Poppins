@@ -6,6 +6,7 @@ use App\Http\Controllers\Commentary\CommentaryController;
 use App\Http\Controllers\Group\GroupController;
 use App\Http\Controllers\Kid\KidController;
 use App\Http\Controllers\News\NewsController as AdminNewsController;
+use App\Http\Controllers\Site\ApplicationsController as SiteApplicationsController;
 use App\Http\Controllers\Site\HomeController as SiteHomeController;
 use App\Http\Controllers\Site\NewsController as SiteNewsController;
 use App\Http\Controllers\Site\ReviewsController as SiteReviewsController;
@@ -25,6 +26,8 @@ Route::get('/news', [SiteNewsController::class, 'index'])->name('news');
 
 Route::get('/reviews', [SiteReviewsController::class, 'index'])->name('reviews');
 Route::post('/reviews', [SiteReviewsController::class, 'store'])->middleware('auth')->name('reviews.store');
+
+Route::post('/applications', [SiteApplicationsController::class, 'store'])->name('applications.store');
 
 Route::get('/services', function () {
     return Inertia::render('services/ServicesPage');

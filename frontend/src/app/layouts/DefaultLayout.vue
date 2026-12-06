@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { ApplicationSignupModal } from '@/features/applications'
 import { AppFooter } from '@/widgets/footer'
 import { AppHeader} from '@/widgets/header'
 </script>
@@ -14,5 +15,7 @@ import { AppHeader} from '@/widgets/header'
     </main>
 
     <app-footer />
+
+    <application-signup-modal />
   </div>
 </template>

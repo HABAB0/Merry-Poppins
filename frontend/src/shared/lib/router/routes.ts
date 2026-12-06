@@ -4,6 +4,7 @@ export const Routes = {
   aboutUs: '/about',
   news: '/news',
   reviews: '/reviews',
+  applicationSignup: '/applications',
   login: '/login',
 } as const
 

@@ -1,6 +1,12 @@
 <script setup lang="ts">
-import { AppButton, AppIcon, Routes } from '@/shared'
+import { AppButton, AppIcon, Routes, useModal } from '@/shared'
 import { BackgroundShapes } from '@/widgets/background-shapes'
+
+const { openModal } = useModal()
+
+const openSignup = (): void => {
+  openModal('application-signup')
+}
 </script>
 
 <template>
@@ -29,7 +35,12 @@ import { BackgroundShapes } from '@/widgets/background-shapes'
             и разнообразные программы развития.
           </p>
           <div class="flex flex-col sm:flex-row gap-3 lg:gap-4">
-            <app-button :to="'#form'" variant="primary" size="md" class="w-full sm:w-auto">
+            <app-button
+              variant="primary"
+              size="md"
+              class="w-full sm:w-auto"
+              @click="openSignup"
+            >
               Записаться на экскурсию
               <app-icon class="w-10" name="arrow-right" />
             </app-button>

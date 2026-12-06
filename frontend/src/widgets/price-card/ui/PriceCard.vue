@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import {AppButton, AppIcon} from "@/shared";
+import {AppButton, AppIcon, useModal} from "@/shared";
 
 interface Feature {
   text: string
 }
 
-const props = defineProps<{
+defineProps<{
   isPopular?: boolean
   icon: string
   title: string
@@ -13,6 +13,12 @@ const props = defineProps<{
   price: string
   features: Feature[]
 }>()
+
+const { openModal } = useModal()
+
+const openSignup = (): void => {
+  openModal('application-signup')
+}
 </script>
 
 <template>
@@ -68,7 +74,7 @@ const props = defineProps<{
     <app-button
       :variant="isPopular ? 'primary' : 'outline'"
       size="sm-block"
-      to="#form"
+      @click="openSignup"
     >
       Записаться
     </app-button>

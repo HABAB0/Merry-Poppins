@@ -1,22 +1,5 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-import { AppButton } from '@/shared'
-
-interface ContactForm {
-  name: string
-  phone: string
-  comment: string
-}
-
-const form = ref<ContactForm>({
-  name: '',
-  phone: '',
-  comment: '',
-})
-
-const handleSubmit = () => {
-  console.log('Form submitted:', form.value)
-}
+import { ApplicationSignupForm } from '@/features/applications'
 </script>
 
 <template>
@@ -54,49 +37,7 @@ const handleSubmit = () => {
             <p class="text-sm text-muted-foreground">Мы свяжемся с вами в течение дня</p>
           </div>
 
-          <form class="flex flex-col gap-4" @submit.prevent="handleSubmit">
-            <label class="flex flex-col gap-2 text-sm font-semibold text-foreground">
-              <span>Ваше имя</span>
-              <input
-                v-model="form.name"
-                type="text"
-                placeholder="Например: Анна Иванова"
-                required
-                class="w-full px-4 py-3.5 rounded-xl border-2 border-border bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary transition-colors duration-200 text-sm"
-              />
-            </label>
-
-            <label class="flex flex-col gap-2 text-sm font-semibold text-foreground">
-              <span>Телефон</span>
-              <input
-                v-model="form.phone"
-                type="tel"
-                placeholder="+7 (000) 000-00-00"
-                required
-                class="w-full px-4 py-3.5 rounded-xl border-2 border-border bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary transition-colors duration-200 text-sm"
-              />
-            </label>
-
-            <div class="flex flex-col gap-2">
-              <label class="text-sm font-semibold text-foreground">
-                <span>Дополнительный комментарий</span>
-                <textarea
-                  v-model="form.comment"
-                  placeholder="Расскажите подробнее о вашем вопросе или пожеланиях."
-                  required
-                  class="resize-none min-h-30 w-full px-4 py-3.5 rounded-xl border-2 border-border bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary transition-colors duration-200 text-sm"
-                />
-              </label>
-            </div>
-
-            <app-button type="submit" variant="primary" size="md-block">
-              Записаться на экскурсию
-            </app-button>
-
-            <p class="text-xs text-muted-foreground text-center">
-              Нажимая кнопку, вы соглашаетесь с обработкой персональных данных
-            </p>
-          </form>
+          <application-signup-form submit-label="Записаться на экскурсию" />
         </div>
       </div>
     </div>

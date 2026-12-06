@@ -1,7 +1,14 @@
 <script setup lang="ts">
-import { AppButton, AppIcon } from '@/shared'
+import { AppButton, AppIcon, useModal } from '@/shared'
+import { ApplicationSignupForm } from '@/features/applications'
 import HeroSection from '@/widgets/services-page/hero/ui/HeroSection.vue'
 import { PriceCard } from '@/widgets/price-card'
+
+const { openModal } = useModal()
+
+const openSignup = (): void => {
+  openModal('application-signup')
+}
 
 interface PricingFeature {
   text: string
@@ -113,9 +120,6 @@ const plans: PricingPlan[] = [
   },
 ]
 
-const handleSubmit = () => {
-  console.log('Form submitted')
-}
 </script>
 
 <template>
@@ -162,7 +166,10 @@ const handleSubmit = () => {
           <p class="text-background/80 mb-6 text-sm leading-relaxed">
             Погружение в языковую среду с носителями. Игровой метод, подходящий для детей от 2 лет.
           </p>
-          <app-button variant="primary">
+          <app-button
+            variant="primary"
+            @click="openSignup"
+          >
             Записаться
             <app-icon
               name="arrow-right"
@@ -256,6 +263,7 @@ const handleSubmit = () => {
             <app-button
               variant="primary"
               size="sm-block"
+              @click="openSignup"
             >
               Записаться
             </app-button>
@@ -358,59 +366,7 @@ const handleSubmit = () => {
             Расскажем обо всех программах подробно
           </p>
 
-          <form
-            class="flex flex-col gap-4"
-            @submit.prevent="handleSubmit"
-          >
-            <div class="flex flex-col gap-2">
-              <label class="text-sm font-semibold text-foreground">Ваше имя</label>
-              <input
-                type="text"
-                placeholder="Например: Анна Иванова"
-                required
-                class="w-full px-4 py-3.5 rounded-xl border-2 border-border bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary transition-colors duration-200 text-sm"
-              >
-            </div>
-
-            <div class="flex flex-col gap-2">
-              <label class="text-sm font-semibold text-foreground">Телефон</label>
-              <input
-                type="tel"
-                placeholder="+7 (000) 000-00-00"
-                required
-                class="w-full px-4 py-3.5 rounded-xl border-2 border-border bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary transition-colors duration-200 text-sm"
-              >
-            </div>
-
-            <div class="flex flex-col gap-2">
-              <label class="text-sm font-semibold text-foreground">Интересующая услуга</label>
-              <select
-                class="w-full px-4 py-3.5 rounded-xl border-2 border-border bg-background text-foreground focus:outline-none focus:border-primary transition-colors duration-200 text-sm appearance-none cursor-pointer"
-              >
-                <option value="">
-                  Выберите услугу
-                </option>
-                <option>Полный день</option>
-                <option>Сокращённый день</option>
-                <option>Логопед</option>
-                <option>Хореография</option>
-                <option>Рисование песком</option>
-                <option>Изучение языков</option>
-              </select>
-            </div>
-
-            <app-button
-              type="submit"
-              variant="primary"
-              size="md-block"
-            >
-              Отправить заявку
-            </app-button>
-
-            <p class="text-xs text-muted-foreground text-center">
-              Нажимая кнопку, вы соглашаетесь с обработкой персональных данных
-            </p>
-          </form>
+          <application-signup-form submit-label="Отправить заявку" />
         </div>
       </div>
     </div>

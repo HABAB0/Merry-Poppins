@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Link, router, usePage } from '@inertiajs/vue3'
-import { AppIcon, AppButton, Routes } from '@/shared'
+import { AppIcon, AppButton, Routes, useModal } from '@/shared'
 import { computed, ref } from 'vue'
 import { useWindowScroll } from '@vueuse/core'
 
@@ -13,6 +13,7 @@ interface NavItem {
 const page = usePage()
 const { y } = useWindowScroll()
 const menuOpen = ref(false)
+const { openModal } = useModal()
 const isPageOnTop = computed(() => y.value === 0)
 const user = computed(() => page.props.auth.user)
 const isAuthenticated = computed(() => !!user.value)
@@ -52,6 +53,11 @@ const mobileLinkClass = (item: NavItem): string[] => [
 
 const logout = () => {
   router.get('/logout')
+}
+
+const openSignup = (): void => {
+  menuOpen.value = false
+  openModal('application-signup')
 }
 </script>
 
@@ -107,7 +113,12 @@ const logout = () => {
         <app-icon class="w-3 lg:w-6" name="profile" />
         Войти
       </app-button>
-      <app-button class="hidden lg:flex" variant="primary" size="sm">
+      <app-button
+        class="hidden lg:flex"
+        variant="primary"
+        size="sm"
+        @click="openSignup"
+      >
         Записаться
         <app-icon class="w-4 lg:w-8" name="arrow-right" />
       </app-button>
@@ -141,7 +152,7 @@ const logout = () => {
         >
           Войти
         </app-button>
-        <app-button variant="primary" size="sm-block" class="lg:hidden" @click="menuOpen = false">
+        <app-button variant="primary" size="sm-block" class="lg:hidden" @click="openSignup">
           Записаться
         </app-button>
       </nav>
