@@ -1,6 +1,6 @@
-﻿export { default as WorkerDetailsPanel } from './ui/WorkerDetailsPanel.vue'
+export { default as WorkerDetailsPanel } from './ui/WorkerDetailsPanel.vue'
 export { default as WorkerFormPanel } from './ui/WorkerFormPanel.vue'
 export { default as WorkersStats } from './ui/WorkersStats.vue'
 export { default as WorkersTable } from './ui/WorkersTable.vue'
-export type { WorkerPanelMode, WorkerFormValues } from './model/types'
+export type { WorkerPanelMode } from './model/types'
 export * from './lib/validation'

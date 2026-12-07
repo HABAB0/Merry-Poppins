@@ -1,15 +1,3 @@
-export interface ApiResponse<T> {
-  data: T
-  message?: string
-  status: number
-}
-
-export interface ApiError {
-  message: string
-  code: string
-  status: number
-}
-
 export interface PaginationLink {
   url: string | null
   label: string
@@ -30,9 +18,4 @@ export interface PaginatedResponse<T> {
   prev_page_url: string | null
   to: number | null
   total: number
-}
-
-export interface PaginationParams {
-  page?: number
-  limit?: number
 }
