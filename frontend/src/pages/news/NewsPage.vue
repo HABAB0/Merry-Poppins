@@ -36,13 +36,22 @@ const otherNews = computed(() => (isFirstPage.value ? news.value.slice(1) : news
 
 const { openModal, closeModal } = useModal()
 const selectedNews = ref<News | null>(null)
+const isAuthenticated = computed(() => Boolean(page.props.auth?.user))
 
 const imageSrc = (item: News): string => item.images?.trim() || placeholderImage
 
 const readingTime = (item: News): string => {
   const minutes = Math.max(1, Math.ceil((item.description?.length ?? 0) / 700))
 
-  return `${minutes} мин чтения`
+  const mod10 = minutes % 10
+  const mod100 = minutes % 100
+  let unit = 'минут'
+  if (mod100 < 11 || mod100 > 14) {
+    if (mod10 === 1) unit = 'минута'
+    else if (mod10 >= 2 && mod10 <= 4) unit = 'минуты'
+  }
+
+  return `${minutes} ${unit} чтения`
 }
 
 const selectCategory = (id: string): void => {
@@ -57,6 +66,11 @@ const selectCategory = (id: string): void => {
 }
 
 const openNews = (item: News): void => {
+  if (!isAuthenticated.value) {
+    router.visit(Routes.login)
+    return
+  }
+
   selectedNews.value = item
   openModal('public-news')
 }

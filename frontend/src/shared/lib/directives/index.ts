@@ -1,1 +1,1 @@
-export { vReveal, type RevealDirection, type RevealOptions } from './reveal'
+export { vReveal } from './reveal'
