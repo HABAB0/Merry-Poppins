@@ -1,4 +1,4 @@
-## Запуск через Docker (рекомендуемый)
+## Запуск через Docker
 
 Нужны Docker Desktop и Docker Compose. Локально PHP, Composer и Node **не нужны** — всё ставится и собирается внутри образов.
 

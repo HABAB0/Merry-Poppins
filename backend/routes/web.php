@@ -6,11 +6,13 @@ use App\Http\Controllers\Commentary\CommentaryController;
 use App\Http\Controllers\Group\GroupController;
 use App\Http\Controllers\Kid\KidController;
 use App\Http\Controllers\News\NewsController as AdminNewsController;
+use App\Http\Controllers\Site\AboutController as SiteAboutController;
 use App\Http\Controllers\Site\ApplicationsController as SiteApplicationsController;
 use App\Http\Controllers\Site\HomeController as SiteHomeController;
 use App\Http\Controllers\Site\NewsController as SiteNewsController;
 use App\Http\Controllers\Site\ReviewsController as SiteReviewsController;
 use App\Http\Controllers\User\UserController;
+use App\Http\Controllers\Worker\WorkerController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -18,9 +20,7 @@ use Inertia\Inertia;
 
 Route::get('/', [SiteHomeController::class, 'index'])->name('home');
 
-Route::get('/about', function () {
-    return Inertia::render('aboutUs/AboutUsPage');
-})->name('about');
+Route::get('/about', [SiteAboutController::class, 'index'])->name('about');
 
 Route::get('/news', [SiteNewsController::class, 'index'])->name('news');
 
@@ -93,9 +93,11 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'userIsAdmin'])->gro
         return Inertia::render('admin/PricingPage');
     })->name('pricing');
 
-    Route::get('/staff', function () {
-        return Inertia::render('admin/StaffPage');
-    })->name('staff');
+    Route::get('/staff', [WorkerController::class, 'index'])->name('staff');
+    Route::post('/staff', [WorkerController::class, 'create'])->name('staff.store');
+    Route::get('/staff/{worker}', [WorkerController::class, 'show'])->name('staff.show');
+    Route::put('/staff/{worker}', [WorkerController::class, 'update'])->name('staff.update');
+    Route::delete('/staff/{worker}', [WorkerController::class, 'delete'])->name('staff.delete');
 
     Route::get('/settings', function () {
         return Inertia::render('admin/SettingsPage');

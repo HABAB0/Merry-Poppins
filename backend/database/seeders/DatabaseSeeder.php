@@ -21,6 +21,7 @@ class DatabaseSeeder extends Seeder
             NewsSeeder::class,
             CommentarySeeder::class,
             ApplicationSeeder::class,
+            WorkerSeeder::class,
         ]);
     }
 }

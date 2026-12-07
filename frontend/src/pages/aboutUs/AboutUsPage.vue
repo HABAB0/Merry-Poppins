@@ -1,5 +1,8 @@
 <script setup lang="ts">
-import { AppButton, AppIcon, useModal } from '@/shared'
+import { computed } from 'vue'
+import { usePage } from '@inertiajs/vue3'
+import { AppButton, AppIcon, useModal, type Worker } from '@/shared'
+import placeholderImage from '@/assets/icons/placeholder.svg?url'
 import { BackgroundShapes } from '@/widgets/background-shapes'
 
 const { openModal } = useModal()
@@ -8,10 +11,18 @@ const openSignup = (): void => {
   openModal('application-signup')
 }
 
+interface AboutPageProps extends App.PageProps {
+  [key: string]: unknown
+  workers: Worker[]
+}
+
+const page = usePage<AboutPageProps>()
+const workers = computed(() => page.props.workers ?? [])
+
 const mapLat = '56.4780348'
 const mapLon = '84.9739043'
-const mapEmbedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=84.9639%2C56.4730%2C84.9839%2C56.4830&layer=mapnik&marker=${mapLat}%2C${mapLon}`
-const mapRouteUrl = `https://www.openstreetmap.org/?mlat=${mapLat}&mlon=${mapLon}#map=17/${mapLat}/${mapLon}`
+const mapEmbedUrl = `https://yandex.ru/map-widget/v1/?ll=${mapLon}%2C${mapLat}&z=17&pt=${mapLon},${mapLat},pm2rdm`
+const mapRouteUrl = `https://yandex.ru/maps/?pt=${mapLon},${mapLat}&z=17&l=map&ll=${mapLon}%2C${mapLat}`
 
 const principles = [
   {
@@ -40,50 +51,40 @@ const principles = [
   },
 ]
 
-const team = [
-  {
-    name: 'Анна Викторовна',
-    position: 'Заведующая',
-    experience: '18 лет опыта',
-    image:
-      'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&h=400&fit=crop&auto=format',
-  },
-  {
-    name: 'Елена Сергеевна',
-    position: 'Старший воспитатель',
-    experience: '12 лет опыта',
-    image:
-      'https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=400&h=400&fit=crop&auto=format',
-  },
-  {
-    name: 'Ирина Николаевна',
-    position: 'Воспитатель',
-    experience: '8 лет опыта',
-    image:
-      'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&h=400&fit=crop&auto=format',
-  },
-  {
-    name: 'Марина Дмитриевна',
-    position: 'Логопед',
-    experience: '10 лет опыта',
-    image:
-      'https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=400&h=400&fit=crop&auto=format',
-  },
-  {
-    name: 'Светлана Олеговна',
-    position: 'Педагог-психолог',
-    experience: '9 лет опыта',
-    image:
-      'https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=400&h=400&fit=crop&auto=format',
-  },
-  {
-    name: 'Ольга Павловна',
-    position: 'Хореограф',
-    experience: '7 лет опыта',
-    image:
-      'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400&h=400&fit=crop&auto=format',
-  },
-]
+const fullName = (worker: Worker): string =>
+  [worker.surname, worker.name, worker.patronymic].filter(Boolean).join(' ')
+
+const experienceLabel = (years: number): string => {
+  const abs = Math.abs(years)
+  const mod10 = abs % 10
+  const mod100 = abs % 100
+  if (mod100 >= 11 && mod100 <= 14) return `${years} лет опыта`
+  if (mod10 === 1) return `${years} год опыта`
+  if (mod10 >= 2 && mod10 <= 4) return `${years} года опыта`
+  return `${years} лет опыта`
+}
+
+const avatarByIndex = (index: number): string => {
+  const images = [
+    'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&h=400&fit=crop&auto=format',
+    'https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=400&h=400&fit=crop&auto=format',
+    'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&h=400&fit=crop&auto=format',
+    'https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=400&h=400&fit=crop&auto=format',
+    'https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=400&h=400&fit=crop&auto=format',
+    'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400&h=400&fit=crop&auto=format',
+  ]
+  return images[index % images.length] ?? placeholderImage
+}
+
+const team = computed(() =>
+  workers.value.map((worker, index) => ({
+    id: worker.id,
+    name: fullName(worker),
+    position: worker.post,
+    experience: experienceLabel(worker.experience ?? 0),
+    image: avatarByIndex(index),
+  })),
+)
 
 const history = [
   {
@@ -446,62 +447,6 @@ const history = [
                 </div>
                 <div class="hidden md:block md:w-1/2" />
               </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="py-16 bg-muted">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div
-          v-reveal
-          class="relative flex flex-col items-center rounded-3xl overflow-hidden bg-gradient-to-br from-primary to-orange-600 p-10 lg:p-16 text-center shadow-xl"
-        >
-          <div
-            class="absolute inset-0 opacity-10"
-            style="
-              background-image: radial-gradient(circle, white 1px, transparent 1px);
-              background-size: 24px 24px;
-            "
-          />
-          <div
-            class="absolute top-[15%] left-[5%] w-[55px] h-[55px] opacity-15 bg-background rounded-full"
-          />
-          <div
-            class="absolute right-[6%] bottom-[15%] w-0 h-0 opacity-15 border-l-[20px] border-r-[20px] border-b-[40px] border-l-transparent border-r-transparent border-b-background"
-          />
-
-          <div class="relative z-10 flex flex-col items-center gap-8">
-            <h2 class="text-2xl lg:text-4xl font-second font-black text-background">
-              Хотите познакомиться лично?
-            </h2>
-            <p class="text-background/85 mb-8 max-w-lg leading-relaxed">
-              Запишитесь на бесплатную экскурсию — покажем сад, познакомим с командой и ответим на
-              все вопросы
-            </p>
-            <div class="flex flex-col sm:flex-row gap-4">
-              <app-button
-                variant="secondary"
-                class="bg-background text-primary font-bold px-8 py-4 rounded-2xl hover:bg-muted border-transparent text-sm shadow-lg"
-                @click="openSignup"
-              >
-                Записаться на экскурсию
-                <app-icon
-                  name="arrow-right"
-                  class="w-4 h-4"
-                />
-              </app-button>
-              <a
-                href="tel:+78049044545"
-                class="inline-flex items-center justify-center gap-2 border-2 border-background/60 text-background font-bold px-8 py-4 rounded-2xl hover:bg-background/10 transition-colors duration-200 cursor-pointer text-sm"
-              >
-                <app-icon
-                  name="phone"
-                  size="20"
-                />
-                Позвонить
-              </a>
             </div>
           </div>
         </div>
